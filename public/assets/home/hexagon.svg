@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="92" height="92" viewBox="0 0 92 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 2147228668">
+<mask id="stroke0_0_6" fill="white">
+<path d="M46.168 0L86.0051 23V69L46.168 92L6.3308 69V23L46.168 0Z"/>
+</mask>
+<path id="Polygon 1" d="M46.168 0L86.0051 23V69L46.168 92L6.3308 69V23L46.168 0Z" stroke-width="2" stroke="#2537FF" mask="url(#stroke0_0_6)"/>
+<mask id="stroke1_0_6" fill="white">
+<path d="M53.592 0.603309L89.1939 29.7324L81.7684 75.1291L38.7409 91.3967L3.13896 62.2676L10.5645 16.8709L53.592 0.603309Z"/>
+</mask>
+<path id="Polygon 2" d="M53.592 0.603309L89.1939 29.7324L81.7684 75.1291L38.7409 91.3967L3.13896 62.2676L10.5645 16.8709L53.592 0.603309Z" stroke-width="2" stroke="#2537FF" mask="url(#stroke1_0_6)"/>
+</g>
+</svg>

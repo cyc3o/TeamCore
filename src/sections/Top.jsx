@@ -1,0 +1,176 @@
+import { useEffect, useRef, useState } from 'react'
+import { ArrowLeft, ArrowRight, X } from 'lucide-react'
+import ProductCard from '../components/ProductCard.jsx'
+import LineNav from '../components/LineNav.jsx'
+import { a, services, work, why } from '../data.js'
+import { Button, Eyebrow, Head } from '../components/ui.jsx'
+
+const logoRows = [
+  ['agency', 'company', 'enterprise', 'startup', 'venture'],
+  ['startup', 'enterprise', 'venture', 'agency', 'company'],
+]
+
+export const Partners = () => (
+  <section className="paper partners">
+    <div className="wrap split">
+      <div><Eyebrow>Your technology partner</Eyebrow><h2>More than a software provider. A partner in your digital growth.</h2></div>
+      <div className="marquee">
+        {logoRows.map((row, r) => (
+          <div key={r}>
+            {/* The row is repeated so the loop has no gap; only the first copy is read out. */}
+            {[...row, ...row, ...row, ...row].map((n, i) => (
+              <span key={i} aria-hidden={i >= row.length}><img src={a(`${n}-icon.svg`)} alt="" /><img className="word" src={a(`${n}-word.svg`)} alt={n} /></span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)
+
+export const Services = () => (
+  <section className="paper block" id="services">
+    <div className="wrap">
+      <Head eyebrow="WHAT WE DO" title={<>From first thought<br />to full scale.</>}>
+        We bring strategy, design, and technology under one roof—so your product gets to market faster, stronger, and ready to grow.
+      </Head>
+      <div className="grid-services">
+        {services.map(([icon, title, text, link]) => (
+          <article key={title}>
+            <div className="icon">
+              {icon === 'hex' ? <img src={a('hexagon.svg')} alt="" /> : <i className={icon} />}
+            </div>
+            <h3>{title}</h3><p>{text}</p>
+            <a className="more" href="#contact">{link || title}<img src={a('arrow-blue.svg')} width="20" height="20" alt="" /></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)
+
+export function Work() {
+  // pos counts on without end so the slider loops; the card at pos is always in the middle
+  const [pos, setPos] = useState(0)
+  const productAt = (k) => ((k % work.length) + work.length) % work.length
+  const active = productAt(pos)
+  const drag = useRef(null)
+  const wheeled = useRef(0)
+  const rail = useRef(null)
+  const dialog = useRef(null)
+  const progress = useRef(null)
+  const [seen, setSeen] = useState(false)
+  const [demo, setDemo] = useState(null)
+  useEffect(() => {
+    const watch = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting), { threshold: 0.4 })
+    watch.observe(rail.current)
+    return () => watch.disconnect()
+  }, [])
+  useEffect(() => { if (demo) dialog.current.showModal() }, [demo])
+  const go = (step) => setPos((k) => k + step)
+  const onUp = (e) => {
+    if (!drag.current) return
+    const moved = e.clientX - drag.current.x
+    drag.current = { moved }
+    if (Math.abs(moved) > 50) go(moved < 0 ? 1 : -1)
+  }
+  const onWheel = (e) => {
+    if (Math.abs(e.deltaX) < 20 || Math.abs(e.deltaX) < Math.abs(e.deltaY) || e.timeStamp - wheeled.current < 500) return
+    wheeled.current = e.timeStamp
+    go(e.deltaX > 0 ? 1 : -1)
+  }
+  return (
+    <section className="dark glow block">
+      <div className="wrap">
+        <Head eyebrow="SELECTED WORK" title={<>Things we’re building for<br />ourselves.</>}>
+          Software Ryvont builds in the open. Some of it you can use today, and some is still taking shape.
+        </Head>
+      </div>
+      <div className="rail work" ref={rail} role="group" aria-label="Products" tabIndex={0} onWheel={onWheel}
+        onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }}
+        onPointerDown={(e) => { drag.current = { x: e.clientX, moved: 0 } }}
+        onPointerUp={onUp} onPointerLeave={onUp} onPointerCancel={() => { drag.current = null }}>
+        <div className="track">
+          {[-3, -2, -1, 0, 1, 2, 3].map((d) => {
+            const item = work[productAt(pos + d)]
+            return (
+              <ProductCard key={pos + d} item={item} offset={d} on={d === 0} seen={seen && !demo}
+                dragged={() => Math.abs(drag.current?.moved || 0) >= 8} onProgress={(p) => progress.current?.(p)} onOpen={() => setPos(pos + d)} onDemo={() => setDemo(item)} />
+            )
+          })}
+        </div>
+      </div>
+      <LineNav pos={pos} active={active} count={work.length} progress={progress} go={go} />
+      <dialog className="demo" ref={dialog} aria-label={demo ? `${demo.title} demo` : undefined} onClose={() => setDemo(null)} onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}>
+        {demo && (
+          <div>
+            <header><h3>{demo.title}</h3><button aria-label="Close demo" onClick={() => dialog.current.close()}><X size={20} /></button></header>
+            <video src={a(`demo-${demo.slug}.mp4`)} controls autoPlay muted loop playsInline />
+          </div>
+        )}
+      </dialog>
+    </section>
+  )
+}
+
+export function Why() {
+  const [active, setActive] = useState(0)
+  const [auto, setAuto] = useState(true) // cards advance on their own until the visitor takes over
+  const [seen, setSeen] = useState(false)
+  const box = useRef(null)
+  const startX = useRef(null)
+  const show = (n) => setActive((n + why.length) % why.length)
+  const go = (n, e) => {
+    setAuto(false)
+    show(n)
+    // Keyboard users: the pressed button goes away, so move focus into the opened card.
+    if (e?.detail === 0) requestAnimationFrame(() => box.current?.querySelector('.on .arrows button:last-child')?.focus({ preventScroll: true }))
+  }
+  const onUp = (e) => {
+    const moved = startX.current === null ? 0 : e.clientX - startX.current
+    startX.current = null
+    if (Math.abs(moved) > 50) go(active + (moved < 0 ? 1 : -1))
+  }
+  useEffect(() => {
+    const watch = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting), { threshold: 0.35 })
+    watch.observe(box.current)
+    return () => watch.disconnect()
+  }, [])
+  return (
+    <section className="cream block" id="why">
+      <div className="wrap">
+        <div className="head">
+          <div><Eyebrow>Why Ryvont</Eyebrow><h2>Visionary Minds<br />Significant influence.</h2></div>
+          <div className="aside">
+            <p className="lead">We built Ryvont to be the partner we always wanted to work with: senior, direct, fast, and deeply invested.</p>
+            <Button variant="outline" icon="why-arrow.svg">Meet the Studio</Button>
+          </div>
+        </div>
+        <div className={`accordion ${auto ? 'auto' : ''} ${seen ? 'seen' : ''}`} ref={box}
+          onPointerDown={(e) => { startX.current = e.clientX }} onPointerUp={onUp} onPointerCancel={() => { startX.current = null }}>
+          {why.map(([img, title, text], i) => {
+            const on = i === active
+            return (
+              <article key={title} className={`${on ? 'on' : ''} ${i === 0 ? 'why-first' : ''}`}>
+                <div className="photo" style={{ backgroundImage: `url(${a(img)})` }} />
+                <button className="closed" inert={!!on} onClick={(e) => go(i, e)}><i><ArrowRight size={20} /></i><span>{title}</span></button>
+                <div className="open" inert={!on}>
+                  <div className="arrows">
+                    <button onClick={() => go(i - 1)} aria-label="Previous"><ArrowLeft size={20} /></button>
+                    <button onClick={() => go(i + 1)} aria-label="Next"><ArrowRight size={20} /></button>
+                  </div>
+                  <div className="caption">
+                    <h3>{title}</h3><p>{text}</p>
+                    <div className="dots" aria-hidden="true">
+                      {why.map((_, d) => <i key={d} className={d === active ? 'now' : ''} onAnimationEnd={() => on && show(i + 1)} />)}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}

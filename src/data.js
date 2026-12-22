@@ -1,0 +1,95 @@
+const a = (f) => `/assets/home/${f}`
+export { a }
+
+export const nav = [['About Us'], ['Products'], ['Services', true], ['Technologies', true], ['Industries', true], ['Blog']]
+
+export const services = [
+  ['orbit', 'AI-Powered Software Solutions', 'Intelligent products and automations that turn your data into faster decisions and a measurable competitive advantage.'],
+  ['panels', 'Custom Software Development', 'Purpose-built software engineered around your unique workflows, users, and long-term business goals.'],
+  ['hex', 'Blockchain & Web3 Development', 'We create decentralized applications, smart contracts, wallet integrations, and blockchain infrastructure with security and real-world usability in mind.', 'Explore Service'],
+  ['window', 'Web Application Development', 'Fast, resilient web applications built with modern technology and clean, scalable architecture.'],
+  ['diamond', 'Hire Software Developers', 'Add vetted engineers to your team quickly, with flexible engagement models and hands-on technical leadership.'],
+  ['phone', 'Mobile App Development', 'Native-quality mobile products designed for the moments that matter most to your customers.'],
+]
+
+// slug names the cover (soft-*.webp) and the recording (demo-*.mp4); fit is the part of the recording to keep in view
+export const work = [
+  { slug: 'docqora', status: 'Released', title: 'Docqora', repo: 'Docqora', fit: 'top', text: 'A fast native word processor. Opens Word files, writes equations, tracks changes and exports clean PDF.' },
+  { slug: 'mirrorforge', status: 'Released', title: 'MirrorForge', repo: 'MirrorForge', fit: 'center', text: 'Shows how websites, apps and games work, then builds your own version with AI.' },
+  { slug: 'qmetiooma', status: 'Released', title: 'Q-metiooma Browser', repo: 'Q-metiooma-Browser', fit: 'top', text: 'A fast, private desktop web browser with Tor windows, for Windows, macOS and Linux.' },
+  { slug: 'studioultra', status: 'On GitHub', title: 'Studio Ultra', repo: 'StudioUltra', fit: 'top', text: 'A professional video editor written in Rust, with its own H.264, HEVC, ProRes and AAC codecs.' },
+  { slug: 'texelvane', status: 'On GitHub', title: 'Texelvane', repo: 'Texelvane', fit: 'center', text: 'Free, open-source 3D texture painting with GPU path tracing and game-ready PBR export.' },
+]
+
+export const why = [
+  ['why-1.webp', 'Senior by default', 'No handoffs to junior teams. You work directly with experienced strategists, designers, and engineers.'],
+  ['why-2.webp', 'Built for momentum', 'Tight feedback loops, clear priorities and working software early.'],
+  ['why-3.webp', 'Business-minded', 'We tie every technical decision to the outcome it should move.'],
+  ['why-4.webp', 'Partners, not vendors', 'We share the goal, speak up early and stay after launch.'],
+]
+
+// [name, group, what it is]. Kept in group order so each group sits together in the honeycomb.
+export const toolkitGroups = ['Frontend', 'Backend', 'AI & Tools', 'Web3']
+export const toolkit = [
+  ['React', 'Frontend', 'Interfaces built from small, reusable components.'],
+  ['Next.js', 'Frontend', 'React with server rendering, for pages that load fast and rank well.'],
+  ['TypeScript', 'Frontend', 'JavaScript with types, so mistakes surface before release.'],
+  ['Angular', 'Frontend', 'A complete framework for large, structured web apps.'],
+  ['Node.js', 'Backend', 'JavaScript on the server, for APIs and real-time features.'],
+  ['Python', 'Backend', 'A clear language for services, automation and data work.'],
+  ['Laravel', 'Backend', 'A PHP framework with auth, queues and mail ready to use.'],
+  ['PostgreSQL', 'Backend', 'A relational database that keeps critical data consistent.'],
+  ['MongoDB', 'Backend', 'A document database for data that changes shape.'],
+  ['PyTorch', 'AI & Tools', 'A framework for training and running machine learning models.'],
+  ['Docker', 'AI & Tools', 'Packages an app so it runs the same on every machine.'],
+  ['Figma', 'AI & Tools', 'Shared design files, from first wireframe to final screen.'],
+  ['Ethereum', 'Web3', 'The network most smart contracts and tokens run on.'],
+  ['Bitcoin', 'Web3', 'The original network for sending value without a bank.'],
+  ['Polygon', 'Web3', 'Ethereum-compatible, with quicker and cheaper transactions.'],
+  ['Avalanche', 'Web3', 'A smart contract platform with fast confirmation.'],
+  ['Polkadot', 'Web3', 'Connects separate blockchains so they can work together.'],
+  ['Chainlink', 'Web3', 'Brings real-world data into smart contracts.'],
+  ['IPFS', 'Web3', 'Stores files across a network, found by their content.'],
+  ['Filecoin', 'Web3', 'A marketplace for decentralised file storage.'],
+  ['Web3.js', 'Web3', 'Connects a web app to an Ethereum wallet and contracts.'],
+]
+
+export const posts = [
+  ['post-1.webp', "AI won't replace your product team. But it will reshape it."],
+  ['post-2.webp', 'Why your best product decisions start with user research'],
+  ['post-3.webp', 'Building secure software without slowing down delivery'],
+]
+
+// Figures as designed. Confirm each one is true before the site goes live.
+export const stats = [[200, 'Successful Projects'], [130, 'Software Developers'], [9, 'Years of Expertise']]
+
+export const steps = [
+  ['Prototyping', "We assist our clients and their users in visualizing the aesthetics and interactions of the final product before it's built, utilizing design and prototyping tools."],
+  ['Agile Development', 'We combine agile development methods with traditional approaches to guarantee a reliable delivery schedule and high-quality end product.'],
+  ['Software Specifications', 'We create software specifications (design documents) to ensure that customers receive exactly what they expect and have agreed upon regarding functionality, user interface (UI) design, and user experience (UX).'],
+]
+
+export const industries = [
+  ['Healthcare', 'HIPAA-compliant artificial intelligence (AI) for clinical operations, patient interaction, and medical documentation management. Designed for environments where regulatory compliance is paramount.'],
+  ['Education', 'Learning platforms and tools that are clear for students and simple for staff to run.'],
+  ['Retail', 'Commerce, inventory and customer experiences that hold up at peak demand.'],
+  ['Real Estate', 'Listing, deal and property operations brought into one reliable workflow.'],
+]
+
+export const faqs = [
+  ['What types of companies do you work with?', 'We partner with ambitious startups, scale-ups, and enterprise teams across fintech, healthcare, SaaS, commerce, and emerging technology. The common thread is a meaningful problem and a commitment to quality.'],
+  ['How much does a typical project cost?', 'It depends on scope. After a short discovery conversation we give you an estimate with clear assumptions.'],
+  ['How long does it take to build a product?', 'A focused first release usually takes a few months. We agree on milestones before work starts.'],
+  ['Can you work with our existing team?', 'Yes. We can own a workstream or add engineers to your team.'],
+  ['What happens after launch?', 'We can stay on for fixes, monitoring and new features.'],
+]
+
+export const web3 = ['Web3 Product Development', 'Smart Contract Engineering', 'Wallet & Protocol Integration', 'Security-Focused Delivery']
+
+// Placeholders: replace with real, permitted customer quotes before launch.
+export const quotes = [1, 2, 3].map((n) => [`Client quote ${n} goes here. Use a real customer's words, with their permission.`, `Client name ${n}`, 'Role, company'])
+
+export const footer = {
+  'Why Ryvont': ['About Us', 'Services', 'Technologies', 'Case Studies', 'Industries', 'Insights', 'Career'],
+  Solutions: ['AI Product Development', 'Digital Product Engineering', 'Web Application Development', 'Platform Modernization', 'Dedicated Product Teams'],
+}

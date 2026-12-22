@@ -1,0 +1,24 @@
+import express from 'express'
+import { appendFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+
+const app = express()
+const here = (p) => fileURLToPath(new URL(p, import.meta.url))
+app.use(express.json({ limit: '20kb' }))
+
+// Enquiries are appended to server/inbox.jsonl. Swap for email or a database before going live.
+app.post('/api/contact', async (req, res) => {
+  const pick = (k) => String(req.body?.[k] ?? '').trim().slice(0, 4000)
+  const entry = { name: pick('name'), email: pick('email'), company: pick('company'), phone: pick('phone'), details: pick('details') }
+  if (!entry.name || !/^\S+@\S+\.\S+$/.test(entry.email) || !entry.details)
+    return res.status(400).json({ error: 'Name, a valid email and project details are required.' })
+  try {
+    await appendFile(here('./inbox.jsonl'), JSON.stringify({ ...entry, at: new Date().toISOString() }) + '\n')
+    res.json({ ok: true })
+  } catch {
+    res.status(500).json({ error: 'Could not save your message.' })
+  }
+})
+
+app.use(express.static(here('../dist')))
+app.listen(process.env.PORT || 3001, () => console.log(`API on http://localhost:${process.env.PORT || 3001}`))
