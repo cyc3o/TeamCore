@@ -1,22 +1,11 @@
-import { useId } from 'react'
 import { a } from '../data.js'
+import EyebrowMark from './EyebrowMark.jsx'
 
-// Two soft lights in the brand blue drift behind the label, slowly and out of the way of the words.
+// A small blue mark turns beside every section label.
 export const Eyebrow = ({ children }) => {
-  const id = 'eb' + useId().replace(/[^a-z0-9]/gi, '')
   return (
     <p className="eyebrow">
-      <svg className="eb" viewBox="0 0 160 36" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <radialGradient id={id}>
-            <stop offset="0" stopColor="#4971ff" stopOpacity=".5" />
-            <stop offset="1" stopColor="#4971ff" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <ellipse className="a" cx="42" cy="18" rx="44" ry="16" fill={`url(#${id})`} />
-        <ellipse className="b" cx="112" cy="18" rx="36" ry="13" fill={`url(#${id})`} />
-      </svg>
-      <svg className="eb-mark" viewBox="0 0 18 18" aria-hidden="true"><circle className="core" cx="9" cy="9" r="3" /><circle className="orbit" cx="9" cy="9" r="7" /></svg>
+      <EyebrowMark label={children} />
       {children}
     </p>
   )

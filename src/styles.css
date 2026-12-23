@@ -18,17 +18,31 @@ h3 { font-size:20px; line-height:30px; }
 .paper { background:#f4f4f1; } .cream { background:#f6f4ef; } .lilac { background:#d1dbff; }
 .dark { background:#080d20; color:#fff; } .night { background:#0a0826; color:#fff; }
 .glow { background-image:radial-gradient(60% 55% at 100% 0,#283aff38,transparent 70%),radial-gradient(35% 40% at 0 60%,#283aff1f,transparent 70%); }
-.eyebrow { position:relative; isolation:isolate; width:fit-content; display:flex; align-items:center; gap:9px; font-size:14px; font-weight:500; margin-bottom:8px; }
-/* the drifting lights sit behind the dot and the words (Eyebrow in ui.jsx) */
-.eb { position:absolute; left:-16px; top:50%; z-index:-1; width:calc(100% + 32px); height:42px; translate:0 -50%; pointer-events:none; }
-.eb ellipse { transform-box:view-box; } .eb .a { animation:eb-a 9s ease-in-out infinite; } .eb .b { animation:eb-b 11s ease-in-out infinite; }
-@keyframes eb-a { 0%,100% { transform:translateX(0); opacity:.9; } 50% { transform:translateX(16px); opacity:.5; } }
-@keyframes eb-b { 0%,100% { transform:translateX(0); opacity:.55; } 50% { transform:translateX(-14px); opacity:1; } }
-@media (prefers-reduced-motion:reduce) { .eb ellipse,.eb-mark .orbit { animation:none !important; } }
+.eyebrow { position:relative; width:fit-content; display:flex; align-items:center; gap:9px; font-size:13px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; margin-bottom:8px; }
+@media (prefers-reduced-motion:reduce) { .eb-mark * { animation:none !important; } }
 .eyebrow .eb-mark { --m:#2537ff; flex:none; width:18px; height:18px; margin:-2px 0; overflow:visible; }
 .dark .eb-mark,.night .eb-mark { --m:#6b8aff; }
-.eb-mark .core { fill:var(--m); } .eb-mark .orbit { fill:none; stroke:var(--m); stroke-width:1.7; stroke-linecap:round; stroke-dasharray:10 34; transform-box:view-box; transform-origin:9px 9px; animation:mark-spin 3.4s linear infinite; }
-@keyframes mark-spin { to { transform:rotate(360deg); } }
+.eb-mark { fill:none; stroke:var(--m); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; } .eb-mark * { transform-box:view-box; transform-origin:9px 9px; }
+.m-partner .a { --d:1.4px; } .m-partner .b { --d:-1.4px; } .m-partner circle { animation:m-near 3s ease-in-out infinite; }
+.m-do rect { fill:var(--m); stroke:none; transform-origin:50% 14px; animation:m-bar 1.3s ease-in-out infinite alternate; } .m-do .b { animation-delay:.17s; } .m-do .c { animation-delay:.34s; }
+.m-work path { fill:var(--m); stroke:none; animation:m-spin 7s linear infinite; }
+.m-why .core { fill:var(--m); stroke:none; } .m-why .wave { animation:m-ripple 2.4s ease-out infinite; }
+.m-kit rect { fill:var(--m); stroke:none; animation:m-blink 2.6s ease-in-out infinite; } .m-kit .b { animation-delay:.22s; } .m-kit .c { animation-delay:.44s; } .m-kit .d { animation-delay:.66s; }
+.m-journal .last { transform-origin:3px 12.5px; animation:m-write 2.8s ease-in-out infinite; }
+.m-process g { animation:m-spin 3.8s linear infinite; }
+.m-fields circle { fill:var(--m); stroke:none; } .m-fields g { animation:m-spin 5s linear infinite; }
+.m-faq .dot { fill:var(--m); stroke:none; animation:m-blink 1.6s ease-in-out infinite; }
+.m-web3 .b { animation:m-link 2.8s ease-in-out infinite; }
+.m-promise .tick { stroke-dasharray:9.5; animation:m-tick 3.2s ease-in-out infinite; }
+.m-orbit .core { fill:var(--m); stroke:none; } .m-orbit .orbit { stroke-dasharray:10 34; animation:m-spin 3.4s linear infinite; }
+@keyframes m-spin { to { transform:rotate(360deg); } }
+@keyframes m-near { 0%,100% { transform:translateX(0); } 50% { transform:translateX(var(--d)); } }
+@keyframes m-bar { from { transform:scaleY(.34); } to { transform:scaleY(1); } }
+@keyframes m-ripple { 0% { transform:scale(.58); opacity:.9; } 70%,100% { transform:scale(1.5); opacity:0; } }
+@keyframes m-blink { 0%,100% { opacity:.4; } 45% { opacity:1; } }
+@keyframes m-write { 0%,100% { transform:scaleX(.22); } 55% { transform:scaleX(1); } }
+@keyframes m-link { 0%,100% { transform:translateX(0); } 50% { transform:translateX(-1.3px); } }
+@keyframes m-tick { 0%,8% { stroke-dashoffset:9.5; } 42%,88% { stroke-dashoffset:0; } 100% { stroke-dashoffset:9.5; } }
 .head { display:flex; justify-content:space-between; align-items:flex-end; gap:40px; margin-bottom:60px; }
 .lead { max-width:390px; font-size:18px; line-height:27px; opacity:.75; }
 .aside { display:grid; gap:16px; justify-items:start; max-width:445px; }
