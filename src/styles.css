@@ -419,3 +419,9 @@ h1 { font-size:clamp(38px,5vw,72px); }
 @media (min-width:1181px) { .arc { --w:calc(var(--page) * .33); --h:calc(var(--w) * .74); height:calc(var(--h) + 130px); } }
 @media (max-width:480px) { .arc { --h:calc(var(--w) * .96); } .arc article { border-radius:28px; } }
 @media (prefers-reduced-motion:reduce) { .dot.now i::after { transform:none; } }
+
+/* hero: the bottom edge bows like a horizon, with a lit rim */
+.hero { --rx:108%; clip-path:ellipse(var(--rx) 100% at 50% 0); }
+.hero::after { content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(var(--rx) 100% at 50% 0,transparent 94%,#4971ff59 99.5%,#9db3ff 99.75%); -webkit-mask:linear-gradient(90deg,transparent 4%,#000 40%,#000 70%,transparent 96%); mask:linear-gradient(90deg,transparent 4%,#000 40%,#000 70%,transparent 96%); }
+@media (max-width:1180px) { .hero { --rx:130%; } }
+@media (max-width:480px) { .hero { --rx:180%; } }
