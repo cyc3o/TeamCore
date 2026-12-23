@@ -16,6 +16,7 @@ export const Eyebrow = ({ children }) => {
         <ellipse className="a" cx="42" cy="18" rx="44" ry="16" fill={`url(#${id})`} />
         <ellipse className="b" cx="112" cy="18" rx="36" ry="13" fill={`url(#${id})`} />
       </svg>
+      <svg className="eb-mark" viewBox="0 0 18 18" aria-hidden="true"><circle className="core" cx="9" cy="9" r="3" /><circle className="orbit" cx="9" cy="9" r="7" /></svg>
       {children}
     </p>
   )

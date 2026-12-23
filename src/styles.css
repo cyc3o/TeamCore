@@ -18,14 +18,17 @@ h3 { font-size:20px; line-height:30px; }
 .paper { background:#f4f4f1; } .cream { background:#f6f4ef; } .lilac { background:#d1dbff; }
 .dark { background:#080d20; color:#fff; } .night { background:#0a0826; color:#fff; }
 .glow { background-image:radial-gradient(60% 55% at 100% 0,#283aff38,transparent 70%),radial-gradient(35% 40% at 0 60%,#283aff1f,transparent 70%); }
-.eyebrow { position:relative; isolation:isolate; width:fit-content; display:flex; align-items:center; gap:12px; font-size:14px; font-weight:500; margin-bottom:8px; }
+.eyebrow { position:relative; isolation:isolate; width:fit-content; display:flex; align-items:center; gap:9px; font-size:14px; font-weight:500; margin-bottom:8px; }
 /* the drifting lights sit behind the dot and the words (Eyebrow in ui.jsx) */
 .eb { position:absolute; left:-16px; top:50%; z-index:-1; width:calc(100% + 32px); height:42px; translate:0 -50%; pointer-events:none; }
 .eb ellipse { transform-box:view-box; } .eb .a { animation:eb-a 9s ease-in-out infinite; } .eb .b { animation:eb-b 11s ease-in-out infinite; }
 @keyframes eb-a { 0%,100% { transform:translateX(0); opacity:.9; } 50% { transform:translateX(16px); opacity:.5; } }
 @keyframes eb-b { 0%,100% { transform:translateX(0); opacity:.55; } 50% { transform:translateX(-14px); opacity:1; } }
-@media (prefers-reduced-motion:reduce) { .eb ellipse { animation:none !important; } }
-.eyebrow::before { content:''; width:7px; height:7px; border-radius:50%; background:#2537ff; box-shadow:0 0 0 4px #2537ff1c; }
+@media (prefers-reduced-motion:reduce) { .eb ellipse,.eb-mark .orbit { animation:none !important; } }
+.eyebrow .eb-mark { --m:#2537ff; flex:none; width:18px; height:18px; margin:-2px 0; overflow:visible; }
+.dark .eb-mark,.night .eb-mark { --m:#6b8aff; }
+.eb-mark .core { fill:var(--m); } .eb-mark .orbit { fill:none; stroke:var(--m); stroke-width:1.7; stroke-linecap:round; stroke-dasharray:10 34; transform-box:view-box; transform-origin:9px 9px; animation:mark-spin 3.4s linear infinite; }
+@keyframes mark-spin { to { transform:rotate(360deg); } }
 .head { display:flex; justify-content:space-between; align-items:flex-end; gap:40px; margin-bottom:60px; }
 .lead { max-width:390px; font-size:18px; line-height:27px; opacity:.75; }
 .aside { display:grid; gap:16px; justify-items:start; max-width:445px; }
