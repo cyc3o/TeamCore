@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ArrowRight, Building2, Mail, PenLine, Phone, User } from 'lucide-react'
 import { siInstagram, siX } from 'simple-icons'
 import { a, footer } from '../data.js'
 import { Button, Eyebrow, Logo } from '../components/ui.jsx'
@@ -33,11 +34,11 @@ export const Promises = () => (
 )
 
 export function Contact() {
-  const [status, setStatus] = useState({ text: '', busy: false })
+  const [status, setStatus] = useState({ text: '', kind: '' })
   async function submit(e) {
     e.preventDefault()
     const form = e.currentTarget
-    setStatus({ text: 'Sending…', busy: true })
+    setStatus({ text: 'Sending…', kind: 'busy' })
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -47,24 +48,31 @@ export function Contact() {
       const data = await res.json()
       if (!res.ok) throw new Error(data.error)
       form.reset()
-      setStatus({ text: 'Thanks, we got your message.', busy: false })
+      setStatus({ text: 'Thanks — we’ve got it. We’ll reply within one business day.', kind: 'ok' })
     } catch (err) {
-      setStatus({ text: err.message || 'Could not send. Please try again.', busy: false })
+      setStatus({ text: err.message || 'Could not send. Please try again.', kind: 'err' })
     }
   }
+  const busy = status.kind === 'busy'
   return (
     <section className="cream block" id="contact">
       <div className="wrap contact">
         <form onSubmit={submit}>
-          <h3>Have a big idea? Let's make it real.</h3>
-          <p>Tell us what you're working on. We'll get back to you within one business day.</p>
-          <label>Full name<input name="name" required autoComplete="name" placeholder="Your name" /></label>
-          <label>Email<input name="email" type="email" required autoComplete="email" placeholder="you@company.com" /></label>
-          <label>Company<input name="company" autoComplete="organization" placeholder="Company name" /></label>
-          <label>Phone number<input name="phone" type="tel" autoComplete="tel" placeholder="Phone number" /></label>
-          <label className="full">Tell us about your project<textarea name="details" required rows="5" placeholder="Type project details" /></label>
-          <output>{status.text}</output>
-          <button className="btn blue" disabled={status.busy}>Send inquiry →</button>
+          <h3>Have a big idea? Let’s make it real.</h3>
+          <p>Tell us what you’re working on. A senior engineer reads every message and replies within one business day.</p>
+          <div className="row">
+            <label>Full name<span className="field"><User size={18} /><input name="name" required autoComplete="name" placeholder="Your name" /></span></label>
+            <label>Email<span className="field"><Mail size={18} /><input name="email" type="email" required autoComplete="email" placeholder="you@company.com" /></span></label>
+          </div>
+          <div className="row">
+            <label>Company<span className="field"><Building2 size={18} /><input name="company" autoComplete="organization" placeholder="Company name" /></span></label>
+            <label>Phone number<span className="field"><Phone size={18} /><input name="phone" type="tel" autoComplete="tel" placeholder="Phone number" /></span></label>
+          </div>
+          <label>Tell us about your project<span className="field area"><PenLine size={18} /><textarea name="details" required rows="4" placeholder="What are you building, and where are you now?" /></span></label>
+          <div className="form-end">
+            <output className={status.kind} aria-live="polite">{status.text}</output>
+            <button className="btn blue send" disabled={busy}>{busy ? 'Sending…' : <>Send inquiry <ArrowRight size={18} /></>}</button>
+          </div>
         </form>
         <img src={a('contact.webp')} alt="" loading="lazy" />
       </div>

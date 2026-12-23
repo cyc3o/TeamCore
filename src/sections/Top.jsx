@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, X } from 'lucide-react'
 import ProductCard from '../components/ProductCard.jsx'
 import LineNav from '../components/LineNav.jsx'
+import WhyGlyph from '../components/WhyGlyph.jsx'
 import { a, services, work, why } from '../data.js'
 import { Button, Eyebrow, Head } from '../components/ui.jsx'
 import { useSeen } from '../components/useSeen.js'
@@ -122,6 +123,7 @@ export function Why() {
   const [active, setActive] = useState(0)
   const [auto, setAuto] = useState(true) // cards advance on their own until the visitor takes over
   const [seen, setSeen] = useState(false)
+  const [moving, setMoving] = useState(false)
   const box = useRef(null)
   const startX = useRef(null)
   const show = (n) => setActive((n + why.length) % why.length)
@@ -141,6 +143,12 @@ export function Why() {
     watch.observe(box.current)
     return () => watch.disconnect()
   }, [])
+  // The cards take --t to slide across; the little drawings hold still meanwhile, so nothing competes for frames.
+  useEffect(() => {
+    setMoving(true)
+    const done = setTimeout(() => setMoving(false), 950)
+    return () => clearTimeout(done)
+  }, [active])
   return (
     <section className="cream block" id="why">
       <div className="wrap">
@@ -151,7 +159,7 @@ export function Why() {
             <Button variant="outline" icon="why-arrow.svg">Meet the Studio</Button>
           </div>
         </div>
-        <div className="why-box"><div className={`accordion ${auto ? 'auto' : ''} ${seen ? 'seen' : ''}`} ref={box}
+        <div className="why-box"><div className={`accordion ${auto ? 'auto' : ''} ${seen ? 'seen' : ''} ${moving ? 'moving' : ''}`} ref={box}
           onPointerDown={(e) => { startX.current = e.clientX }} onPointerUp={onUp} onPointerCancel={() => { startX.current = null }}>
           {why.map(([img, title, text], i) => {
             const on = i === active
@@ -160,7 +168,8 @@ export function Why() {
                 <div className="slide"><div className="face">
                 {/* The blur is a ready-made picture that fades out; blurring live made the cards stutter. */}
                 <div className="photo"><img src={a(img)} alt="" decoding="async" draggable="false" /><img className="haze" src={a(img.replace('.webp', '-blur.webp'))} alt="" draggable="false" /></div>
-                <button className="closed" inert={!!on} onClick={(e) => go(i, e)}><i><ArrowRight size={20} /></i><span>{title}</span></button>
+                <div className="frost" aria-hidden="true" />
+                <button className="closed" inert={!!on} onClick={(e) => go(i, e)}><i><ArrowRight size={20} /></i><WhyGlyph n={i} /><span className="title">{title}</span></button>
                 <div className="open" inert={!on}>
                   <div className="arrows">
                     <button onClick={() => go(i - 1)} aria-label="Previous"><ArrowLeft size={20} /></button>

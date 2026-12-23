@@ -77,11 +77,11 @@ export const industries = [
 ]
 
 export const faqs = [
-  ['What types of companies do you work with?', 'We partner with ambitious startups, scale-ups, and enterprise teams across fintech, healthcare, SaaS, commerce, and emerging technology. The common thread is a meaningful problem and a commitment to quality.'],
-  ['How much does a typical project cost?', 'It depends on scope. After a short discovery conversation we give you an estimate with clear assumptions.'],
-  ['How long does it take to build a product?', 'A focused first release usually takes a few months. We agree on milestones before work starts.'],
-  ['Can you work with our existing team?', 'Yes. We can own a workstream or add engineers to your team.'],
-  ['What happens after launch?', 'We can stay on for fixes, monitoring and new features.'],
+  ['What types of companies do you work with?', 'We partner with ambitious startups, scale-ups, and enterprise teams across fintech, healthcare, SaaS, commerce, and emerging technology. The common thread is a meaningful problem and a commitment to quality.', ['Fintech', 'Healthcare', 'SaaS', 'Commerce'], 'fa-grid'],
+  ['How much does a typical project cost?', 'It depends on scope. After a short discovery conversation we give you an estimate with clear assumptions.', ['Short call', 'Assumptions', 'Estimate'], 'fa-steps'],
+  ['How long does it take to build a product?', 'A focused first release usually takes a few months. We agree on milestones before work starts.', ['Milestones', 'Build', 'First release'], 'fa-rail'],
+  ['Can you work with our existing team?', 'Yes. We can own a workstream or add engineers to your team.', ['Own a workstream', 'Add engineers'], 'fa-split'],
+  ['What happens after launch?', 'We can stay on for fixes, monitoring and new features.', ['Fixes', 'Monitoring', 'New features'], 'fa-stack'],
 ]
 
 export const web3 = ['Web3 Product Development', 'Smart Contract Engineering', 'Wallet & Protocol Integration', 'Security-Focused Delivery']

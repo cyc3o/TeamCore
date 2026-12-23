@@ -1,4 +1,4 @@
-import { Button, Head } from '../components/ui.jsx'
+import { Button, Eyebrow, Head } from '../components/ui.jsx'
 import Honeycomb from '../components/Honeycomb.jsx'
 import PostSlider from '../components/PostSlider.jsx'
 import StatTiles from '../components/StatTiles.jsx'
@@ -20,7 +20,7 @@ export const Journal = () => (
   <section className="cream block" id="journal">
     <div className="wrap">
       <div className="head">
-        <div><p className="eyebrow">THE JOURNAL</p><h2>Ideas worth sharing.</h2></div>
+        <div><Eyebrow>THE JOURNAL</Eyebrow><h2>Ideas worth sharing.</h2></div>
         <Button variant="outline" icon="why-arrow.svg">Explore All Insights</Button>
       </div>
     </div>
