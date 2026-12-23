@@ -86,8 +86,14 @@ export const faqs = [
 
 export const web3 = ['Web3 Product Development', 'Smart Contract Engineering', 'Wallet & Protocol Integration', 'Security-Focused Delivery']
 
-// Placeholders: replace with real, permitted customer quotes before launch.
-export const quotes = [1, 2, 3].map((n) => [`Client quote ${n} goes here. Use a real customer's words, with their permission.`, `Client name ${n}`, 'Role, company'])
+// Ryvont's own promises, taken from what the site already says. Swap in customer reviews only when they are real and permitted.
+export const promises = [
+  ['You work directly with experienced strategists, designers and engineers. No handoffs to junior teams.', 'Senior people only', 'Our team'],
+  ['We agree on milestones before work starts, and you see working software early.', 'Progress you can see', 'How we build'],
+  ['After a short discovery conversation, you get an estimate with clear assumptions.', 'Clear estimates', 'Pricing'],
+  ['We tie every technical decision to the outcome it should move for your business.', 'Outcomes first', 'How we decide'],
+  ['Launch is not goodbye. We can stay on for fixes, monitoring and new features.', 'Here after launch', 'Support'],
+]
 
 export const footer = {
   'Why Ryvont': ['About Us', 'Services', 'Technologies', 'Case Studies', 'Industries', 'Insights', 'Career'],

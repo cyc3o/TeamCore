@@ -47,7 +47,7 @@ export default function IndustryStage() {
           const Icon = icons[i]
           return (
             <li key={name} className={i === now ? 'on' : ''}>
-              <button aria-expanded={i === now} onClick={() => go(i)}><i><Icon size={22} /></i>{name}</button>
+              <button aria-expanded={i === now} onClick={() => go(i)}><i><Icon size={22} /></i><span>{name}</span></button>
               <div aria-hidden={i !== now}><p>{text}</p></div>
             </li>
           )

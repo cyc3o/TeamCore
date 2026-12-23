@@ -13,8 +13,9 @@ export const Button = ({ href = '#contact', variant = 'light', icon = 'arrow-dar
   <a className={`btn ${variant}`} href={href}>{children}<img src={a(icon)} width="20" height="20" alt="" /></a>
 )
 
-export const Logo = () => (
-  <a className="logo" href="#top" aria-label="Ryvont home">
-    <img src={a('logo-mark.svg')} width="37" height="32" alt="" /><span>yvont</span>
+// The blue mark stands beside the full name; the white mark doubles as its R.
+export const Logo = ({ blue }) => (
+  <a className={blue ? 'logo blue' : 'logo'} href="#top" aria-label="Ryvont home">
+    <img src={a(blue ? 'logo-mark-blue.svg' : 'logo-mark.svg')} width="37" height="32" alt="" /><span>{blue ? 'Ryvont' : 'yvont'}</span>
   </a>
 )

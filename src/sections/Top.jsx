@@ -151,13 +151,15 @@ export function Why() {
             <Button variant="outline" icon="why-arrow.svg">Meet the Studio</Button>
           </div>
         </div>
-        <div className={`accordion ${auto ? 'auto' : ''} ${seen ? 'seen' : ''}`} ref={box}
+        <div className="why-box"><div className={`accordion ${auto ? 'auto' : ''} ${seen ? 'seen' : ''}`} ref={box}
           onPointerDown={(e) => { startX.current = e.clientX }} onPointerUp={onUp} onPointerCancel={() => { startX.current = null }}>
           {why.map(([img, title, text], i) => {
             const on = i === active
             return (
-              <article key={title} className={`${on ? 'on' : ''} ${i === 0 ? 'why-first' : ''}`}>
-                <div className="photo" style={{ backgroundImage: `url(${a(img)})` }} />
+              <article key={title} className={`${on ? 'on' : ''} ${i === 0 ? 'why-first' : ''}`} style={{ '--i': i, '--after': i > active ? 1 : 0 }}>
+                <div className="slide"><div className="face">
+                {/* The blur is a ready-made picture that fades out; blurring live made the cards stutter. */}
+                <div className="photo"><img src={a(img)} alt="" decoding="async" draggable="false" /><img className="haze" src={a(img.replace('.webp', '-blur.webp'))} alt="" draggable="false" /></div>
                 <button className="closed" inert={!!on} onClick={(e) => go(i, e)}><i><ArrowRight size={20} /></i><span>{title}</span></button>
                 <div className="open" inert={!on}>
                   <div className="arrows">
@@ -171,10 +173,11 @@ export function Why() {
                     </div>
                   </div>
                 </div>
+                </div></div>
               </article>
             )
           })}
-        </div>
+        </div></div>
       </div>
     </section>
   )

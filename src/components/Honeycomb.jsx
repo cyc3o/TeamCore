@@ -11,6 +11,11 @@ for (let lane = 0; cells.length < N; lane++) {
   const count = lane % 2 ? 4 : 3
   for (let k = 0; k < count && cells.length < N; k++) cells.push([(lane - 2.5) * 0.866, k - (count - 1) / 2])
 }
+// Filters look like app folders: each shows four of the tools inside it.
+const folders = [
+  [null, 'All', ['React', 'Python', 'Docker', 'Ethereum']],
+  ...toolkitGroups.map((g) => [g, g, toolkit.filter((t) => t[1] === g).slice(0, 4).map(([t]) => t)]),
+]
 const ease = (v) => v * v * (3 - 2 * v)
 
 export default function Honeycomb() {
@@ -126,10 +131,10 @@ export default function Honeycomb() {
           <div className="stack-icon"><TechIcon name={name} size={56} brand /></div>
           <div><small>{kind}</small><h3>{name}</h3><p>{text}</p></div>
         </div>
-        <div className="stack-tabs" role="group" aria-label="Filter technologies">
-          {[null, ...toolkitGroups].map((g) => (
-            <button key={g} aria-pressed={group === g} onClick={() => pick(g)}>
-              {g || 'All'}<i>{g ? toolkit.filter((t) => t[1] === g).length : N}</i>
+        <div className="folders" role="group" aria-label="Filter technologies">
+          {folders.map(([g, label, inside]) => (
+            <button key={label} aria-pressed={group === g} onClick={() => pick(g)}>
+              <i aria-hidden="true">{inside.map((t) => <TechIcon key={t} name={t} size={22} brand />)}</i>{label}
             </button>
           ))}
         </div>

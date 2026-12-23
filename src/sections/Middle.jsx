@@ -1,9 +1,8 @@
-import { useState } from 'react'
-import { a, steps } from '../data.js'
 import { Button, Head } from '../components/ui.jsx'
 import Honeycomb from '../components/Honeycomb.jsx'
 import PostSlider from '../components/PostSlider.jsx'
 import StatTiles from '../components/StatTiles.jsx'
+import ProcessSteps from '../components/ProcessSteps.jsx'
 import IndustryStage from '../components/IndustryStage.jsx'
 
 export const Toolkit = () => (
@@ -38,26 +37,16 @@ export const Stats = () => (
   </section>
 )
 
-export function Process() {
-  const [step, setStep] = useState(0)
-  return (
+export const Process = () => (
   <section className="cream block">
     <div className="wrap">
       <Head eyebrow="HOW WE WORK" title={<>Clear process.<br />Better outcomes.</>}>
         Transparent, collaborative, and designed to keep everyone focused on what matters.
       </Head>
-      <div className="process">
-        <img src={a(`step-${step + 1}.webp`)} alt="" loading="lazy" />
-        <ol>
-          {steps.map(([title, text], i) => (
-            <li key={title} tabIndex={0} onMouseEnter={() => setStep(i)} onFocus={() => setStep(i)} onClick={() => setStep(i)}><header><h3>{title}</h3><span>0{i + 1}</span></header><p>{text}</p></li>
-          ))}
-        </ol>
-      </div>
+      <ProcessSteps />
     </div>
   </section>
-  )
-}
+)
 
 export const Industries = () => (
   <section className="dark glow block" id="industries">
