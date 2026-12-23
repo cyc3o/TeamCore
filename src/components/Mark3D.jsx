@@ -1,5 +1,6 @@
 import { Component, useMemo, useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
+import { useSeen } from './useSeen.js'
 import { ExtrudeGeometry, Box3, Vector3 } from 'three'
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js'
 // Bundled with the code, not fetched, so the logo is there when the page appears.
@@ -54,10 +55,12 @@ class Fallback extends Component {
 }
 
 export default function Mark3D() {
+  const box = useRef(null)
+  const seen = useSeen(box, 0)
   return (
-    <div className="mark3d" aria-hidden="true">
+    <div className="mark3d" ref={box} aria-hidden="true">
       <Fallback>
-        <Canvas flat camera={{ position: [0, 0, 7], fov: 40 }} dpr={[1, 2]} fallback={<Flat />}>
+        <Canvas flat frameloop={seen ? 'always' : 'never'} camera={{ position: [0, 0, 7], fov: 40 }} dpr={[1, 2]} fallback={<Flat />}>
           <Mark />
         </Canvas>
       </Fallback>

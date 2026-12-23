@@ -21,8 +21,10 @@ export default function ProductCard({ item, offset, on, seen, dragged, onOpen, o
     const v = video.current
     if (!v) return
     v.muted = true
-    if (seen && !paused) v.play().catch((e) => e.name === 'NotAllowedError' && setPaused(true))
-    else v.pause()
+    if (!seen || paused) { v.pause(); return }
+    // A card that just opened finishes growing first; decoding the recording at the same time drops frames.
+    const t = setTimeout(() => v.play().catch((e) => e.name === 'NotAllowedError' && setPaused(true)), ready ? 0 : 550)
+    return () => clearTimeout(t)
   }, [on, seen, paused])
 
   const tilt = (e) => {
@@ -39,7 +41,7 @@ export default function ProductCard({ item, offset, on, seen, dragged, onOpen, o
   return (
     <article ref={card} className={on ? 'on' : ''} inert={Math.abs(offset) > 2} style={{ '--d': offset, '--s': Math.sign(offset) }} onClick={() => !dragged() && !on && onOpen()} onPointerMove={tilt} onPointerLeave={flat}>
       <div className="media" onClick={() => on && !dragged() && onDemo()}>
-        <img src={a(`soft-${slug}.webp`)} alt="" loading="lazy" draggable={false} />
+        <img src={a(`soft-${slug}-1700.webp`)} srcSet={`${a(`soft-${slug}-1000.webp`)} 1000w, ${a(`soft-${slug}-1700.webp`)} 1700w, ${a(`soft-${slug}.webp`)} 3200w`} sizes="(min-width: 1181px) min(42vw, 800px), 640px" alt="" decoding="async" draggable={false} />
         {on && (
           <video ref={video} className={ready ? 'ready' : ''} src={a(`demo-${slug}.mp4`)} style={{ objectPosition: fit }} muted loop playsInline preload="metadata" aria-hidden="true"
             onPlaying={() => setReady(true)}

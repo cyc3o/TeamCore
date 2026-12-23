@@ -11,6 +11,7 @@ export default function LineNav({ pos, active, count, progress, go }) {
   const line = useRef(null)
   const fill = useRef(null)
   const dot = useRef(null)
+  const trail = useRef(null)
   const ring = useRef(null)
   const sim = useRef(null)
 
@@ -18,14 +19,12 @@ export default function LineNav({ pos, active, count, progress, go }) {
     const s = sim.current = { w: line.current.clientWidth, front: 0, back: 0, active: 0, p: 0, raf: 0, last: 0, landing: false }
     const goal = () => ((s.active + s.p) / count) * s.w
     const draw = () => {
-      const left = Math.min(s.front, s.back)
-      const long = Math.abs(s.front - s.back)
+      // Only transforms and opacity change here, so nothing is laid out or painted again while it runs.
+      const long = s.front - s.back
       fill.current.style.transform = `scaleX(${s.w ? s.front / s.w : 0})`
-      dot.current.style.transform = `translateX(${left - DOT / 2}px)`
-      dot.current.style.width = `${long + DOT}px`
-      dot.current.style.setProperty('--long', Math.min(1, long / 60))
-      dot.current.style.setProperty('--turn', s.front < s.back ? '270deg' : '90deg')
-      ring.current.style.left = `${s.front}px`
+      dot.current.style.transform = `translateX(${s.front - DOT / 2}px)`
+      trail.current.style.transform = `translateX(${s.back}px) scaleX(${long / 100})`
+      trail.current.style.opacity = Math.min(1, Math.abs(long) / 60)
     }
     const frame = (now) => {
       const dt = Math.min(0.05, (now - s.last) / 1000 || 0.016)
@@ -35,6 +34,7 @@ export default function LineNav({ pos, active, count, progress, go }) {
       draw()
       if (s.landing && Math.abs(s.front - s.back) < 5) {
         s.landing = false
+        ring.current.style.left = `${s.front}px`
         ring.current.animate([{ transform: 'scale(.5)', opacity: 0.9 }, { transform: 'scale(3.4)', opacity: 0 }], { duration: 650, easing: 'cubic-bezier(.2,.7,.2,1)' })
       }
       s.raf = Math.abs(goal() - s.front) + Math.abs(s.front - s.back) > 0.1 ? requestAnimationFrame(frame) : 0
@@ -43,7 +43,16 @@ export default function LineNav({ pos, active, count, progress, go }) {
       if (still()) { s.front = s.back = goal(); s.landing = false; draw(); return }
       if (!s.raf) { s.last = performance.now(); s.raf = requestAnimationFrame(frame) }
     }
-    progress.current = (p) => { s.p = p; s.wake() }
+    // While a recording plays the line creeps on; a CSS transition carries it between updates.
+    const glide = (on) => { for (const el of [fill.current, dot.current]) el.style.transition = on ? 'transform .3s linear' : 'none' }
+    s.glide = glide
+    progress.current = (p) => {
+      s.p = p
+      if (s.raf || s.landing || Math.abs(goal() - s.front) > 30) { glide(false); s.wake(); return }
+      glide(true)
+      s.front = s.back = goal()
+      draw()
+    }
 
     const size = new ResizeObserver(() => { s.w = line.current.clientWidth; s.front = s.back = goal(); draw() })
     size.observe(line.current)
@@ -57,6 +66,7 @@ export default function LineNav({ pos, active, count, progress, go }) {
     s.p = 0
     s.landing = !first.current
     first.current = false
+    s.glide(false)
     s.wake()
   }, [pos])
 
@@ -86,6 +96,7 @@ export default function LineNav({ pos, active, count, progress, go }) {
         <div className="line" ref={line}>
           <div className="line-bar"><i ref={fill} /></div>
           <b className="line-ring" ref={ring} />
+          <b className="line-trail" ref={trail} />
           <b className="line-dot" ref={dot} />
         </div>
       </div>

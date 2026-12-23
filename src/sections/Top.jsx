@@ -4,29 +4,34 @@ import ProductCard from '../components/ProductCard.jsx'
 import LineNav from '../components/LineNav.jsx'
 import { a, services, work, why } from '../data.js'
 import { Button, Eyebrow, Head } from '../components/ui.jsx'
+import { useSeen } from '../components/useSeen.js'
 
 const logoRows = [
   ['agency', 'company', 'enterprise', 'startup', 'venture'],
   ['startup', 'enterprise', 'venture', 'agency', 'company'],
 ]
 
-export const Partners = () => (
+export function Partners() {
+  const row = useRef(null)
+  const seen = useSeen(row, 0)
+  return (
   <section className="paper partners">
     <div className="wrap split">
       <div><Eyebrow>Your technology partner</Eyebrow><h2>More than a software provider. A partner in your digital growth.</h2></div>
-      <div className="marquee">
-        {logoRows.map((row, r) => (
+      <div className={seen ? 'marquee' : 'marquee away'} ref={row}>
+        {logoRows.map((names, r) => (
           <div key={r}>
             {/* The row is repeated so the loop has no gap; only the first copy is read out. */}
-            {[...row, ...row, ...row, ...row].map((n, i) => (
-              <span key={i} aria-hidden={i >= row.length}><img src={a(`${n}-icon.svg`)} alt="" /><img className="word" src={a(`${n}-word.svg`)} alt={n} /></span>
+            {[...names, ...names, ...names, ...names].map((n, i) => (
+              <span key={i} aria-hidden={i >= names.length}><img src={a(`${n}-icon.svg`)} alt="" /><img className="word" src={a(`${n}-word.svg`)} alt={n} /></span>
             ))}
           </div>
         ))}
       </div>
     </div>
   </section>
-)
+  )
+}
 
 export const Services = () => (
   <section className="paper block" id="services">
