@@ -11,7 +11,7 @@ export default function Blog() {
   const shown = pick === blogCategories[0] ? articles : articles.filter((p) => p.category === pick)
   return (
     <>
-      <PageTop crumb="Blog" title="Ideas for Building What's Next."
+      <PageTop pic="blog" crumb="Blog" title="Ideas for Building What's Next."
         lead="Practical perspectives on software, product strategy, emerging technology and the decisions that turn ambitious ideas into meaningful products." />
       <main>
         <section className="paper block">

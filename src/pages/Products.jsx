@@ -7,7 +7,7 @@ import { Cards, Lead } from './parts.jsx'
 export default function Products() {
   return (
     <>
-      <PageTop crumb="Products" title="Useful Software, Shaped Around Real Work."
+      <PageTop pic="products" crumb="Products" title="Useful Software, Shaped Around Real Work."
         lead="A Growing Collection Of Focused Tools We Build For Ourselves — And Release When They Are Good Enough To Hand To Someone Else." />
       <main>
         <section className="paper block">

@@ -13,7 +13,7 @@ export default function BlogPost({ slug }) {
   const more = articles.filter((x) => x.slug !== slug).slice(0, 3)
   return (
     <>
-      <PageTop crumb="Blog" title={p.title} lead={p.lead}>
+      <PageTop pic="blog" crumb="Blog" title={p.title} lead={p.lead}>
         <p className="page-tag">{p.category} · {p.read}</p>
       </PageTop>
       <main>

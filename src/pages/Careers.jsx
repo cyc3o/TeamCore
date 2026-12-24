@@ -12,7 +12,7 @@ export default function Careers() {
   const shown = pick === teams[0] ? roles : roles.filter((r) => r.team === pick)
   return (
     <>
-      <PageTop crumb="Careers" title="Build software that matters."
+      <PageTop pic="careers" crumb="Careers" title="Build software that matters."
         lead="Join a software studio where strategy, design and engineering work together to solve meaningful problems." />
       <main>
         <section className="paper block">

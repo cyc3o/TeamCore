@@ -20,7 +20,7 @@ export default function ProductDetail({ slug }) {
   }
   return (
     <>
-      <PageTop crumb={p.title} title={p.title} lead={p.text}>
+      <PageTop pic="products" crumb={p.title} title={p.title} lead={p.text}>
         <p className="page-tag">{p.status}</p>
         <div className="actions">
           <a className="btn light" href={`https://github.com/TeamRyvont/${p.repo}`} target="_blank" rel="noreferrer">

@@ -12,7 +12,7 @@ export default function IndustryDetail({ slug }) {
   if (!d) return <NotFound />
   return (
     <>
-      <PageTop crumb={d.name} title={d.title} lead={d.lead} />
+      <PageTop pic="industries" crumb={d.name} title={d.title} lead={d.lead} />
       <main>
         <section className="paper block">
           <div className="wrap">

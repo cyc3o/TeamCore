@@ -9,7 +9,7 @@ import { Lead, PlainCards } from './parts.jsx'
 export default function Services() {
   return (
     <>
-      <PageTop crumb="Services" title="Technology That Moves Your Business Forward."
+      <PageTop pic="services" crumb="Services" title="Technology That Moves Your Business Forward."
         lead="From the first idea to a fully developed digital product, we bring together strategy, design and engineering to create solutions that solve real challenges and open new opportunities." />
       <main>
         <section className="paper block">

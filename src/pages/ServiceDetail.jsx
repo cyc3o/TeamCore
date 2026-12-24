@@ -12,7 +12,7 @@ export default function ServiceDetail({ slug }) {
   if (!s) return <NotFound />
   return (
     <>
-      <PageTop crumb={s.name} title={s.title} lead={s.lead} />
+      <PageTop pic="services" crumb={s.name} title={s.title} lead={s.lead} />
       <main>
         <section className="paper block">
           <div className="wrap">

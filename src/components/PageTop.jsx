@@ -1,13 +1,13 @@
 import Nav from './Nav.jsx'
 
-// Every page but home opens on this navy band: breadcrumb, title, one line of context.
-export default function PageTop({ crumb, title, lead, children }) {
+// Every page opens the way the design does: a photo 600px tall, carried into
+// navy from the left and the bottom so the words sit on solid colour.
+export default function PageTop({ crumb, title, lead, pic = 'about', children }) {
   return (
-    <header className="page-top" id="top">
-      <div className="drift" aria-hidden="true"><i /><i /><i /></div>
+    <header className="page-top" id="top" style={{ '--pic': `url(/assets/pages/hero-${pic}.webp)` }}>
       <Nav />
       <div className="wrap page-head">
-        <nav className="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><b>{crumb}</b></nav>
+        <nav className="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true" /><b>{crumb}</b></nav>
         <h1>{title}</h1>
         {lead && <p>{lead}</p>}
         {children}

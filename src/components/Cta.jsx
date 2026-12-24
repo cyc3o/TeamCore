@@ -1,6 +1,6 @@
 import { Button } from './ui.jsx'
 
-// The closing invitation. Every page ends on one, so the next step is never far away.
+// The closing invitation, as the design has it: navy, 600 tall, words on the left.
 export default function Cta({
   title = 'Have an idea worth building?',
   text = "Let's turn your next big idea into something meaningful. Tell us what you're working on, and let's explore what's possible together.",
@@ -10,7 +10,8 @@ export default function Cta({
   secondHref = '/services',
 }) {
   return (
-    <section className="dark glow block center cta-band">
+    <section className="cta-band">
+      <span className="cta-art" aria-hidden="true"><i /><i /><i /></span>
       <div className="wrap">
         <h2>{title}</h2>
         <p>{text}</p>

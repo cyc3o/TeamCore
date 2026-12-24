@@ -13,7 +13,7 @@ export default function TechDetail({ slug }) {
   const others = techGroups.filter((t) => t.slug !== slug)
   return (
     <>
-      <PageTop crumb={g.name} title={g.title} lead={g.text} />
+      <PageTop pic="tech-detail" crumb={g.name} title={g.title} lead={g.text} />
       <main>
         <section className="paper block">
           <div className="wrap">

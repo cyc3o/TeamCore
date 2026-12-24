@@ -9,7 +9,7 @@ import { Cards, Lead, PlainCards } from './parts.jsx'
 export default function Technologies() {
   return (
     <>
-      <PageTop crumb="Technologies" title="The Right Tools. Built for What's Next."
+      <PageTop pic="technologies" crumb="Technologies" title="The Right Tools. Built for What's Next."
         lead="We work with modern technology and proven platforms to build secure, scalable, high-performing products. Every technology we choose serves a purpose." />
       <main>
         <section className="paper block">

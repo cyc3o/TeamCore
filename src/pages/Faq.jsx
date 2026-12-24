@@ -9,7 +9,7 @@ export default function Faq() {
   const [open, setOpen] = useState('0-0')
   return (
     <>
-      <PageTop crumb="FAQ" title="Everything You Need to Know Before We Build Together."
+      <PageTop pic="faq" crumb="FAQ" title="Everything You Need to Know Before We Build Together."
         lead="Have questions about working with Ryvont? We've answered the most common ones, so you know what to expect when partnering with us." />
       <main>
         <section className="paper block">

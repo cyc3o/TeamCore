@@ -10,7 +10,7 @@ const pic = { Healthcare: 'ind-health.webp', Education: 'ind-edu.webp', Retail: 
 export default function Industries() {
   return (
     <>
-      <PageTop crumb="Industries" title="Industry Knowledge Makes Better Software."
+      <PageTop pic="industries" crumb="Industries" title="Industry Knowledge Makes Better Software."
         lead="Strong technology starts with understanding the environment it needs to work in." />
       <main>
         <section className="paper block">

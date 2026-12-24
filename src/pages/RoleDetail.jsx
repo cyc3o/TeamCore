@@ -17,7 +17,7 @@ export default function RoleDetail({ slug }) {
   if (!r) return <NotFound />
   return (
     <>
-      <PageTop crumb="Careers" title={r.title} lead={r.text}>
+      <PageTop pic="careers" crumb="Careers" title={r.title} lead={r.text}>
         <p className="page-tag">{r.team} · {r.focus}</p>
       </PageTop>
       <main>

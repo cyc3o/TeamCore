@@ -531,27 +531,25 @@ h1 { font-size:clamp(38px,5vw,72px); }
 /* ---------- Pages beyond home ---------- */
 .page-wait { min-height:100vh; background:#090626; }
 
-.page-top { position:relative; color:#fff; background:#090626; overflow:hidden; padding-bottom:84px; --rx:108%; clip-path:ellipse(var(--rx) 100% at 50% 0); }
-.page-top::after { content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(var(--rx) 100% at 50% 0,transparent 94%,#4971ff59 99.5%,#9db3ff 99.75%); -webkit-mask:linear-gradient(90deg,transparent 4%,#000 40%,#000 70%,transparent 96%); mask:linear-gradient(90deg,transparent 4%,#000 40%,#000 70%,transparent 96%); }
-.page-top .nav { position:relative; }
-/* Three slow lights drift behind the title. Transform only, so the compositor carries it. */
-.drift { position:absolute; inset:-20% -10%; pointer-events:none; }
-.drift i { position:absolute; width:46%; aspect-ratio:1; border-radius:50%; opacity:.5; background:radial-gradient(circle,#2f49ff85,transparent 68%); animation:drift 26s ease-in-out infinite; }
-.drift i:nth-child(1) { left:-6%; top:-8%; }
-.drift i:nth-child(2) { right:-4%; top:6%; animation-duration:34s; animation-delay:-8s; background:radial-gradient(circle,#6a3cff6b,transparent 68%); }
-.drift i:nth-child(3) { left:38%; bottom:-24%; animation-duration:30s; animation-delay:-16s; background:radial-gradient(circle,#1f7bff5c,transparent 68%); }
-@keyframes drift { 0%,100% { transform:translate3d(0,0,0) scale(1); } 33% { transform:translate3d(7%,5%,0) scale(1.12); } 66% { transform:translate3d(-6%,8%,0) scale(.94); } }
-@media (prefers-reduced-motion:reduce) { .drift i { animation:none; } }
-
-.page-head { position:relative; padding-top:46px; max-width:860px; animation:page-in .7s var(--spring) both; }
+/* The page hero, as the design has it: a photo 600 tall, carried into navy
+   from the left and the foot so the words always sit on solid colour. */
+.page-top { position:relative; display:flex; flex-direction:column; min-height:600px; color:#fff; background:#d1dbff; overflow:hidden; }
+.page-top::before { content:''; position:absolute; inset:0; background-image:var(--pic); background-size:cover; background-position:center; animation:hero-settle 1.5s var(--spring) both; }
+.page-top::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,#09062600 46%,#090626 92%),linear-gradient(90deg,#090626 2%,#09062633 58%,#09062600 100%); }
+@keyframes hero-settle { from { transform:scale(1.06); } }
+@media (prefers-reduced-motion:reduce) { .page-top::before { animation:none; } }
+.page-top > * { position:relative; z-index:1; }
+.page-top .nav { flex:none; }
+.page-head { padding:60px 0 80px; animation:page-in .7s var(--spring) both; }
 @keyframes page-in { from { opacity:0; transform:translateY(16px); } }
-.page-head h1 { font-size:clamp(34px,4.2vw,58px); margin:14px 0 18px; }
-.page-head > p { max-width:660px; font-size:18px; line-height:28px; opacity:.78; }
-.page-head .actions { margin-top:30px; }
-.crumb { display:flex; align-items:center; gap:10px; font-size:13px; letter-spacing:.06em; text-transform:uppercase; opacity:.62; }
-.crumb a:hover { opacity:1; text-decoration:underline; }
-.crumb b { font-weight:600; color:#9db3ff; }
-.page-tag { display:inline-flex; align-items:center; gap:8px; margin-top:18px; padding:7px 14px; border-radius:99px; font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; box-shadow:inset 0 0 0 1px #ffffff2e; background:#ffffff14; }
+.page-head h1 { max-width:713px; margin:32px 0; font-size:clamp(36px,5vw,72px); line-height:1.18; }
+.page-head > p { max-width:600px; font-size:18px; line-height:27px; }
+.page-head .actions { margin-top:32px; }
+.crumb { display:flex; align-items:center; gap:10px; font-size:16px; }
+.crumb a { opacity:.78; } .crumb a:hover { opacity:1; text-decoration:underline; }
+.crumb span { width:40px; height:1px; background:#ffffff8c; }
+.crumb b { font-weight:400; color:#9db3ff; }
+.page-tag { display:inline-flex; align-items:center; gap:8px; margin-top:20px; padding:7px 14px; border-radius:99px; font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; box-shadow:inset 0 0 0 1px #ffffff2e; background:#ffffff14; }
 .page-facts { display:flex; flex-wrap:wrap; gap:14px 36px; margin-top:34px; }
 .page-facts p { display:flex; align-items:center; gap:12px; }
 .page-facts i { display:grid; place-items:center; width:42px; height:42px; border-radius:12px; background:#ffffff14; box-shadow:inset 0 0 0 1px #ffffff26; color:#9db3ff; }
@@ -715,9 +713,17 @@ h1 { font-size:clamp(38px,5vw,72px); }
 .role h3 { font-family:var(--display); font-size:24px; margin-bottom:8px; }
 .role > p { font-size:15px; line-height:24px; opacity:.72; margin-bottom:14px; max-width:720px; }
 
-.cta-band h2 { font-size:clamp(28px,3.4vw,46px); margin-bottom:18px; }
-.cta-band p { max-width:620px; margin:0 auto 32px; font-size:17px; line-height:28px; opacity:.78; }
-.cta-band .actions { justify-content:center; }
+.cta-band { position:relative; display:grid; align-items:center; min-height:600px; padding:90px 0; color:#fff; background:#09143c; overflow:hidden; }
+.cta-band h2 { max-width:706px; font-size:clamp(32px,5vw,72px); line-height:1.18; }
+.cta-band p { max-width:570px; margin:34px 0 40px; font-size:18px; line-height:27px; opacity:.8; }
+/* Three rings turning slowly, where the design puts its artwork. */
+.cta-art { position:absolute; top:50%; right:7%; width:470px; aspect-ratio:1; translate:0 -50%; pointer-events:none; }
+.cta-art i { position:absolute; inset:0; border-radius:50%; border:1px solid #4971ff4d; animation:cta-turn 24s linear infinite; }
+.cta-art i:nth-child(2) { inset:14%; border-color:#6b8aff5c; animation-duration:18s; animation-direction:reverse; }
+.cta-art i:nth-child(3) { inset:30%; border-color:#9db3ff66; background:radial-gradient(circle at 34% 30%,#4971ff3d,transparent 68%); animation-duration:30s; }
+@keyframes cta-turn { to { rotate:360deg; } }
+@media (prefers-reduced-motion:reduce) { .cta-art i { animation:none; } }
+@media (max-width:1100px) { .cta-art { display:none; } }
 
 @media (max-width:1180px) {
   .num-cards,.plain-cards,.plain-cards.four,.tech-cards,.tech-cards.small,.post-grid,.prod-grid { grid-template-columns:1fr 1fr; }
