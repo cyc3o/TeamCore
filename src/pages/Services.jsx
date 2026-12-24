@@ -4,7 +4,10 @@ import { Services as ServiceGrid } from '../sections/Top.jsx'
 import { Industries, Journal, Process } from '../sections/Middle.jsx'
 import { Footer, Web3 } from '../sections/Bottom.jsx'
 import { difference } from '../pagedata.js'
-import { PhotoIntro, PhotoList, SplitHead } from './parts.jsx'
+import { SplitHead } from './parts.jsx'
+import GrowthSteps from './services/GrowthSteps.jsx'
+import BuildBoard from './services/BuildBoard.jsx'
+import './services/services.css'
 
 export default function Services() {
   return (
@@ -14,20 +17,18 @@ export default function Services() {
       <main>
         <section className="paper block">
           <div className="wrap">
-            <PhotoIntro eyebrow="OUR EXPERTISE" title="The Right Expertise. For Every Stage of Growth." photo="services-expertise">
+            <GrowthSteps eyebrow="OUR EXPERTISE" title="The Right Expertise. For Every Stage of Growth.">
               <p>Every business has different challenges. That's why we take a flexible, thoughtful approach to technology, helping you find the right solutions for where you are today and where you want to go next.</p>
-            </PhotoIntro>
+            </GrowthSteps>
           </div>
         </section>
 
-        <section className="dark block">
+        <section className="dark block sv-difference">
           <div className="wrap">
             <SplitHead eyebrow="THE RYVONT DIFFERENCE" title="More Than Development. A Better Way to Build.">
               <p>We believe successful technology comes from understanding the problem, making thoughtful decisions and working closely with the people behind the business.</p>
             </SplitHead>
-            <PhotoList photo="/assets/pages/services-difference.webp" className="square">
-              <ul className="ruled">{difference.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul>
-            </PhotoList>
+            <BuildBoard items={difference} />
           </div>
         </section>
 
