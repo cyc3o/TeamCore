@@ -6,7 +6,8 @@
 .page-top { position:relative; min-height:600px; color:#fff; background:#090626; overflow:hidden; }
 .page-top::before { content:''; position:absolute; inset:0; background:var(--pic) center/cover; animation:hero-settle 1.5s var(--spring) both; }
 .page-top::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,#09062600 60%,#090626 96%),linear-gradient(180deg,#090626 14%,#09062600 92%),linear-gradient(90deg,#09062699,#09062600 62%); }
-.page-top > * { position:relative; z-index:1; }
+.page-top > :not(.hero-scene) { position:relative; z-index:1; }
+.hero-scene { position:absolute; inset:0; pointer-events:none; animation:hero-settle 1.5s var(--spring) both; } .hero-scene canvas { display:block; width:100%; height:100%; opacity:0; transition:opacity .4s; } .hero-scene canvas.ready { opacity:1; }
 .page-top .nav { z-index:5; margin-inline:auto; }
 /* The crop each photo has in the design. */
 [data-pic=technologies]::before,[data-pic=products]::before { background-size:max(128%,1150px) auto; background-position:left 45%; }
@@ -331,6 +332,6 @@ a:hover .read-on::after,.read-on:hover::after { transform:translateX(5px); }
   .roles a { padding:24px 20px; } .roles h3 { font-size:24px; line-height:31px; } .cta-band { min-height:0; } .cta-art { width:440px; } .cta-art img { left:42px; top:85px; width:356px; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .page-top::before,.page-head,.tool-tiles li,.qa p,.found p { animation:none !important; }
+  .page-top::before,.hero-scene,.page-head,.tool-tiles li,.qa p,.found p { animation:none !important; }
   .rise > *,.rise.in > * { opacity:1; transform:none; transition:none; }
 }

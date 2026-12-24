@@ -54,7 +54,7 @@ export default function LineNav({ pos, active, count, progress, go }) {
       draw()
     }
 
-    const size = new ResizeObserver(() => { s.w = line.current.clientWidth; s.front = s.back = goal(); draw() })
+    const size = new ResizeObserver(() => { if (!line.current) return; s.w = line.current.clientWidth; s.front = s.back = goal(); draw() })
     size.observe(line.current)
     return () => { size.disconnect(); cancelAnimationFrame(s.raf); progress.current = null }
   }, [])
