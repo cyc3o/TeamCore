@@ -15,13 +15,13 @@ export const services = [
   ['phone', 'Mobile App Development', 'Native-quality mobile products designed for the moments that matter most to your customers.'],
 ]
 
-// slug names the cover (soft-*.webp) and the recording (demo-*.mp4); fit is the part of the recording to keep in view
+// slug names the cover (soft-*.webp) and the recording (demo-*.mp4); line is its short promise, ratio the recording's shape
 export const work = [
-  { slug: 'docqora', status: 'Released', title: 'Docqora', repo: 'Docqora', fit: 'top', text: 'A Fast Native Word Processor. Opens Word Files, Writes Equations, Tracks Changes And Exports Clean PDF.' },
-  { slug: 'mirrorforge', status: 'Released', title: 'MirrorForge', repo: 'MirrorForge', fit: 'center', text: 'Shows How Websites, Apps And Games Work, Then Builds Your Own Version With AI.' },
-  { slug: 'qmetiooma', status: 'Released', title: 'Q-metiooma Browser', repo: 'Q-metiooma-Browser', fit: 'top', text: 'A Fast, Private Desktop Web Browser With Tor Windows, For Windows, macOS And Linux.' },
-  { slug: 'studioultra', status: 'Alpha', title: 'Studio Ultra', repo: 'StudioUltra', fit: 'top', text: 'A Professional Video Editor Written In Rust, With Its Own H.264, HEVC, ProRes And AAC Codecs.' },
-  { slug: 'texelvane', status: 'Released', title: 'Texelvane', repo: 'Texelvane', fit: 'center', text: 'Free, Open-Source 3D Texture Painting With GPU Path Tracing And Game-Ready PBR Export.' },
+  { slug: 'docqora', status: 'Released', title: 'Docqora', line: 'Word Files, Without The Wait.', ratio: '1360/850', repo: 'Docqora', text: 'A Fast Native Word Processor. Opens Word Files, Writes Equations, Tracks Changes And Exports Clean PDF.' },
+  { slug: 'mirrorforge', status: 'Released', title: 'MirrorForge', line: 'Study Any Software, Then Forge Your Own.', ratio: '1920/1080', repo: 'MirrorForge', text: 'Shows How Websites, Apps And Games Work, Then Builds Your Own Version With AI.' },
+  { slug: 'qmetiooma', status: 'Released', title: 'Q-metiooma Browser', line: 'Browse Fast. Stay Private.', ratio: '1320/852', repo: 'Q-metiooma-Browser', text: 'A Fast, Private Desktop Web Browser With Tor Windows, For Windows, macOS And Linux.' },
+  { slug: 'studioultra', status: 'Alpha', title: 'Studio Ultra', line: 'Pro Video Editing, Built In Rust.', ratio: '848/448', repo: 'StudioUltra', text: 'A Professional Video Editor Written In Rust, With Its Own H.264, HEVC, ProRes And AAC Codecs.' },
+  { slug: 'texelvane', status: 'Released', title: 'Texelvane', line: 'Paint 3D Textures, For Free.', ratio: '960/480', repo: 'Texelvane', text: 'Free, Open-Source 3D Texture Painting With GPU Path Tracing And Game-Ready PBR Export.' },
 ]
 
 export const why = [
