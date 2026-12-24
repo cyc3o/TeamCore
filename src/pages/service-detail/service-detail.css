@@ -78,6 +78,7 @@
 .sd-qa { display:grid; gap:10px; align-content:start; min-height:528px; }
 .sd-qa article { border-radius:22px; background:#fff; }
 .sd-qa h3 { font-size:18px; line-height:26px; } .sd-qa button { display:grid; grid-template-columns:46px minmax(0,1fr) 20px; align-items:center; gap:16px; width:100%; min-height:78px; padding:16px 24px 16px 16px; border-radius:22px; text-align:left; font-weight:500; }
+.sd-qa button:focus-visible { outline-offset:-5px; }
 .sd-qa i { display:grid; place-items:center; width:46px; height:46px; border-radius:14px; background:#eef1ff; color:var(--blue); transition:background .3s,color .3s; } .sd-on i { background:var(--blue); color:#fff; }
 .sd-qa button > svg { color:var(--blue); transition:rotate .5s var(--spring); } .sd-on button > svg { rotate:135deg; }
 .sd-qa p { padding:0 60px 26px 78px; color:var(--muted); text-wrap:pretty; animation:sd-answer .4s ease-out; }
