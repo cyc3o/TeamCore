@@ -1,0 +1,120 @@
+/* The opening: five rising steps with the heading in the free corner above the low ones. */
+.sv-grow { --gap:12px; position:relative; }
+.sv-say { position:absolute; z-index:1; left:0; top:0; width:calc((100% - var(--gap) * 4) * .4 + var(--gap)); }
+.sv-say h2 { font-size:clamp(28px,3.35vw,48px); font-weight:600; } .sv-say h2 span { display:block; text-wrap:balance; }
+.sv-say > p:not(.eyebrow) { margin-top:16px; max-width:460px; font-size:17px; line-height:26px; color:#3a4668; text-wrap:pretty; }
+.sv-stairs { --h0:96px; --h1:176px; --h2:312px; --h3:428px; --h4:536px; position:relative; height:620px; container-type:inline-size; }
+.sv-stairs ol { height:100%; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:var(--gap); align-items:end; }
+.sv-step { overflow:hidden; border-radius:24px; }
+.sv-n0 { height:var(--h0); } .sv-n1 { height:var(--h1); } .sv-n2 { height:var(--h2); } .sv-n3 { height:var(--h3); } .sv-n4 { height:var(--h4); }
+.sv-step > div { position:relative; height:100%; overflow:hidden; border-radius:inherit; background:#d1dbff; translate:0 101%; }
+.sv-in .sv-step > div { translate:none; transition:translate .8s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 70ms); }
+.sv-step img { width:100%; height:100%; object-fit:cover; scale:1.02; transition:scale .9s cubic-bezier(.2,.8,.2,1); } .sv-step.sv-on img { scale:1.08; }
+.sv-n1 img { object-position:62% 40%; } .sv-n2 img { object-position:62% 50%; } .sv-n3 img { object-position:41% 50%; }
+.sv-step:has(img) > div::after { content:''; position:absolute; inset:auto 0 0; height:120px; background:linear-gradient(#080d2000,#080d20cc); }
+.sv-step b { position:absolute; z-index:1; left:20px; right:12px; bottom:18px; font-size:18px; line-height:1.25; font-weight:600; letter-spacing:-.025em; color:#fff; } .sv-n0 b { color:var(--ink); }
+.sv-n4 > div { background:var(--blue); }
+.sv-phone { position:absolute; left:50%; top:36px; width:168px; height:400px; margin-left:-84px; padding:14px 12px; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:22px 122px 72px 52px 1fr; gap:10px; border-radius:30px; background:#fff; border:5px solid var(--ink); }
+.sv-phone i { border-radius:12px; background:#e3e9ff; } .sv-phone .sv-p-top { grid-column:1/-1; width:54px; height:8px; margin:2px auto; background:var(--ink); }
+.sv-phone .sv-p-pic { grid-column:1/-1; border-radius:16px; background:url(/assets/home/step-2.webp) 58% 50%/auto 116%; } .sv-phone .sv-p-wide { grid-column:1/-1; background:linear-gradient(#a9b9f5,#a9b9f5) 14px 15px/62% 7px no-repeat,linear-gradient(#c9d4fb,#c9d4fb) 14px 30px/42% 7px no-repeat,#eef1ff; }
+.sv-phone .sv-p-pic + i { background:var(--ink); } .sv-phone .sv-p-btn { grid-column:1/-1; height:44px; align-self:end; display:grid; place-items:center; border-radius:14px; background:var(--blue); color:#fff; }
+
+/* The product itself. Sideways runs evenly while the climb overshoots, which makes the hop. */
+.sv-x { --col:calc((100cqw - var(--gap) * 4) / 5); position:absolute; left:0; bottom:0; width:var(--col); display:flex; justify-content:center; pointer-events:none; transform:translateX(calc(var(--at) * (var(--col) + var(--gap)))); transition:transform .62s cubic-bezier(.4,.1,.5,1); }
+.sv-y { display:block; transition:transform .62s cubic-bezier(.3,1.75,.55,1); }
+.sv-at0 { transform:translateY(calc(var(--h0) * -1 - 8px)); } .sv-at1 { transform:translateY(calc(var(--h1) * -1 - 8px)); } .sv-at2 { transform:translateY(calc(var(--h2) * -1 - 8px)); } .sv-at3 { transform:translateY(calc(var(--h3) * -1 - 8px)); } .sv-at4 { transform:translateY(calc(var(--h4) * -1 - 8px)); }
+.sv-tile { position:relative; display:block; width:60px; height:60px; border-radius:18px; background:#fff; color:var(--blue); box-shadow:0 10px 24px -8px #09143c40,0 0 0 1px #09143c0f; animation:sv-pop .55s var(--spring) .4s backwards; }
+.sv-grow:not(.sv-in) .sv-tile { animation-play-state:paused; }
+.sv-tile i { position:absolute; inset:0; display:grid; place-items:center; opacity:0; scale:.4; transition:opacity .25s .18s,scale .5s var(--spring) .18s; } .sv-tile .sv-on { opacity:1; scale:1; }
+.sv-tile i > svg { width:30px; height:30px; } .sv-wire { fill:none; stroke:currentColor; stroke-width:2; stroke-dasharray:3 2.500; } .sv-full { fill:currentColor; } .sv-full rect:nth-child(2) { fill:var(--ink); } .sv-full rect:nth-child(3) { fill:#a9b9f5; }
+@keyframes sv-pop { from { transform:scale(0); } }
+
+/* The difference: the product on a board, two points on either side. */
+.sv-diff { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.86fr) minmax(0,1fr); grid-template-rows:264px 264px; gap:16px; }
+.sv-board { grid-column:2; grid-row:1/3; position:relative; overflow:hidden; border-radius:28px; background:#fff; color:var(--ink); }
+.sv-p0,.sv-p1 { grid-column:1; } .sv-p2,.sv-p3 { grid-column:3; } .sv-p0,.sv-p2 { grid-row:1; } .sv-p1,.sv-p3 { grid-row:2; }
+.sv-point { position:relative; display:flex; flex-direction:column; padding:24px; border-radius:28px; background:#141b38; cursor:pointer; transition:background-color .3s,color .3s; }
+/* A short bridge slides over and joins the chosen point to the board. */
+.sv-point::after { content:''; position:absolute; left:100%; top:50%; width:18px; height:108px; margin:-54px 0 0 -1px; background:radial-gradient(circle at 50% 0,#fff0 7.5px,#fff 8px) 0 0/100% 8px no-repeat,radial-gradient(circle at 50% 100%,#fff0 7.5px,#fff 8px) 0 100%/100% 8px no-repeat,linear-gradient(#fff,#fff) 0 50%/100% 92.2px no-repeat; transform:scaleX(0); transform-origin:0 50%; transition:transform .35s cubic-bezier(.2,.8,.2,1); } .sv-p2::after,.sv-p3::after { left:auto; right:100%; margin:-54px -1px 0 0; transform-origin:100% 50%; } .sv-point.sv-on::after { transform:none; }
+.sv-point:hover { background:#1b2449; }
+.sv-point.sv-on { background:#fff; color:var(--ink); }
+.sv-mark { width:48px; height:48px; display:grid; place-items:center; margin-bottom:auto; border-radius:16px; background:#ffffff17; color:#a9bcff; transition:background-color .3s,color .3s; } .sv-on .sv-mark { background:var(--blue); color:#fff; }
+.sv-point h3 { font-size:20px; line-height:26px; letter-spacing:-.03em; } .sv-point button { font-weight:600; text-align:left; letter-spacing:inherit; } .sv-point button:focus-visible { outline:0; } .sv-point:has(:focus-visible) { outline:2px solid #7f9bff; outline-offset:3px; }
+.sv-point p { margin-top:8px; text-wrap:pretty; font-size:15.5px; line-height:23px; color:#ffffffb8; transition:color .3s; } .sv-on.sv-point p { color:#3a4668; }
+
+.sv-scene { position:absolute; left:50%; top:50%; width:400px; height:340px; margin:-170px 0 0 -200px; scale:1.16; }
+.sv-scene span,.sv-scene i { display:block; }
+.sv-app { position:absolute; inset:0; border-radius:26px; background:#e9edfd; transform-origin:0 100%; }
+.sv-bar { position:absolute; left:16px; top:16px; width:368px; height:44px; padding:0 14px; display:flex !important; align-items:center; gap:10px; border-radius:14px; background:#fff; }
+.sv-bar i { width:20px; height:20px; border-radius:7px; background:var(--ink); } .sv-bar i + i { width:70px; height:8px; border-radius:4px; background:#c3cdf2; } .sv-bar i:last-child { width:44px; height:20px; margin-left:auto; border-radius:7px; background:#d1dbff; }
+.sv-b { position:absolute; border-radius:18px; }
+.sv-pic { left:16px; top:72px; width:236px; height:150px; overflow:hidden; background:#b9c8ff; } .sv-pic svg { position:absolute; inset:0; width:100%; height:100%; fill:#8ba3ff; } .sv-pic::before { content:''; position:absolute; left:34px; top:26px; width:30px; height:30px; border-radius:50%; background:#fff; }
+/* The notch the last piece is made for. */
+.sv-pic u { position:absolute; left:160px; bottom:-24px; width:48px; height:48px; border-radius:50%; background:#e9edfd; }
+.sv-chart { left:264px; top:72px; width:120px; height:150px; padding:24px 22px; display:flex !important; align-items:flex-end; justify-content:space-between; background:var(--ink); } .sv-chart i { width:18px; height:42%; border-radius:6px; background:#7f9bff; } .sv-chart i:nth-child(2) { height:68%; } .sv-chart i:nth-child(3) { height:100%; background:#fff; }
+.sv-list { left:16px; top:234px; width:120px; height:90px; padding:21px 18px; background:#fff; } .sv-list i { height:8px; border-radius:4px; background:#c3cdf2; } .sv-list i + i { margin-top:12px; width:62%; } .sv-list i:last-child { width:80%; }
+.sv-key,.sv-gap { position:absolute; left:148px; top:234px; width:236px; height:90px; border-radius:18px; font-size:17px; font-weight:600; letter-spacing:-.02em; }
+.sv-gap { left:150px; top:236px; width:232px; height:86px; border-radius:16px; display:flex !important; align-items:center; justify-content:center; gap:9px; border:2px dashed #8ba3ff; color:#4c62b8; }
+.sv-key { background:var(--blue); color:#fff; } .sv-key::before { content:''; position:absolute; left:38px; top:-26px; width:28px; height:28px; border-radius:50%; background:var(--blue); } .sv-key::after { content:''; position:absolute; left:44px; top:-8px; width:16px; height:12px; background:var(--blue); }
+.sv-key em { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:9px; font-style:normal; }
+
+.sv-hand { position:absolute; display:none !important; } .sv-hand svg { display:block; fill:var(--ink); stroke:#fff; stroke-width:1.6; stroke-linejoin:round; } .sv-hand b { position:absolute; left:20px; top:22px; padding:4px 10px; border-radius:9px 12px 12px; font-size:13px; line-height:18px; background:var(--ink); color:#fff; }
+.sv-you { left:24px; top:62px; } .sv-us { left:176px; top:62px; } .sv-us svg { fill:#7a3cff; } .sv-us b { background:#7a3cff; }
+.sv-room,.sv-tick,.sv-lens { position:absolute; display:none !important; }
+.sv-live * { animation-play-state:running !important; }
+.sv-board * { animation-play-state:paused; }
+
+/* 0: the piece turns until it matches the notch, then drops in. */
+.sv-s0 .sv-key { animation:sv-fit 1.9s linear .35s backwards; }
+@keyframes sv-fit { 0% { transform:translate(34px,-196px) rotate(16deg); animation-timing-function:cubic-bezier(.5,0,.2,1); } 38% { transform:translate(0,-58px) rotate(-5deg); animation-timing-function:ease-in-out; } 60% { transform:translate(0,-44px) rotate(0); animation-timing-function:cubic-bezier(.6,0,.9,.6); } 78% { transform:none; animation-timing-function:ease-out; } 87% { transform:translateY(-5px); animation-timing-function:ease-in; } 100% { transform:none; } }
+/* 1: one hand alone holds it crooked; the second one levels it and they set it down together. */
+.sv-s1 .sv-hand { display:block !important; }
+.sv-s1 .sv-key { transform-origin:20% 60%; animation:sv-carry 2.8s ease-in-out .2s backwards; }
+.sv-s1 .sv-you { animation:sv-let-you 2.8s ease-in-out .2s backwards; } .sv-s1 .sv-us { transform:translate(14px,8px); animation:sv-let-us 2.8s ease-in-out .2s backwards; }
+@keyframes sv-carry { 0%,8% { transform:translate(-60px,-120px) rotate(13deg); } 28% { transform:translate(-44px,-122px) rotate(13deg); } 46% { transform:translate(-30px,-122px) rotate(0); } 68% { transform:translate(6px,-46px) rotate(-2deg); } 86%,100% { transform:none; } }
+@keyframes sv-let-you { 0%,88% { transform:translate(8px,-14px); } }
+@keyframes sv-let-us { 0% { transform:translate(120px,90px); } 28%,88% { transform:translate(0,-14px); } }
+/* 2: room was left from the start, and the product grows into it. */
+.sv-s2 .sv-room { display:block !important; border:2px dashed #a9b9f5; border-radius:20px; } .sv-room i { position:absolute; inset:-3px; border-radius:20px; background:#d1dbff; }
+.sv-r0 { left:260px; top:132px; width:140px; height:208px; } .sv-r1 { left:0; top:0; width:248px; height:120px; } .sv-r2 { left:260px; top:0; width:140px; height:120px; }
+.sv-r0 i { background:var(--blue); } .sv-r2 i { background:var(--ink); }
+.sv-room u { position:absolute; border-radius:4px; background:#fff; } .sv-r0 u { left:20px; bottom:22px; right:20px; height:38px; border-radius:12px; } .sv-r0 u + u { bottom:auto; right:auto; top:24px; width:64px; height:8px; border-radius:4px; background:#ffffff80; } .sv-r0 u:last-child { top:44px; width:40px; }
+.sv-r1 u { left:22px; top:22px; width:76px; height:76px; border-radius:16px; } .sv-r1 u + u { left:116px; top:40px; width:96px; height:8px; border-radius:4px; background:#8ba3ff; } .sv-r1 u:last-child { top:62px; width:62px; }
+.sv-r2 u { left:30px; bottom:24px; width:18px; height:32px; border-radius:6px; background:#7f9bff; } .sv-r2 u + u { left:61px; height:50px; } .sv-r2 u:last-child { left:92px; height:72px; background:#fff; }
+.sv-s2 .sv-app { transform:scale(.62); animation:sv-shrink .8s cubic-bezier(.3,.8,.2,1) .1s backwards; }
+.sv-s2 .sv-room { animation:sv-show .4s .55s backwards; } .sv-s2 .sv-room i { animation:sv-grow-in .7s var(--spring) backwards; } .sv-s2 .sv-r0 i { transform-origin:0 100%; animation-delay:1.2s; } .sv-s2 .sv-r1 i { transform-origin:0 100%; animation-delay:1.75s; } .sv-s2 .sv-r2 i { transform-origin:0 100%; animation-delay:2.3s; }
+@keyframes sv-shrink { from { transform:none; } } @keyframes sv-show { from { opacity:0; } } @keyframes sv-grow-in { from { transform:scale(0); } }
+/* 3: the lens passes every part; the one that sits crooked is put right. */
+.sv-s3 .sv-lens { display:block !important; left:320px; top:268px; width:120px; height:120px; animation:sv-look 3.4s ease-in-out .2s backwards; } .sv-lens svg { fill:#ffffff40; stroke:var(--ink); stroke-width:8; stroke-linecap:round; } .sv-lens path { stroke-width:14; }
+.sv-s3 .sv-chart { animation:sv-right .6s var(--spring) 1.65s backwards; }
+.sv-s3 .sv-tick { display:grid !important; place-items:center; width:28px; height:28px; border-radius:50%; background:#fff; color:var(--blue); box-shadow:0 2px 8px #09143c33; animation:sv-pop .5s var(--spring) backwards; }
+.sv-t0 { left:26px; top:184px; animation-delay:.75s !important; } .sv-t1 { left:273px; top:81px; animation-delay:1.95s !important; } .sv-t2 { left:98px; top:286px; animation-delay:2.6s !important; } .sv-t3 { left:158px; top:286px; animation-delay:3.2s !important; }
+@keyframes sv-look { 0% { transform:translate(-354px,-252px); } 16% { transform:translate(-250px,-172px); } 38%,52% { transform:translate(-48px,-172px); } 72% { transform:translate(-296px,-40px); } 100% { transform:none; } }
+@keyframes sv-right { from { transform:translate(5px,-5px) rotate(8deg); } }
+
+@media (max-width:1180px) { .sv-diff { grid-template-rows:290px 290px; } .sv-scene { scale:1; } .sv-point { padding:20px; } }
+@media (max-width:1000px) {
+  .sv-say { position:static; width:auto; max-width:560px; margin-bottom:-70px; } .sv-say h2 { font-size:clamp(28px,4.6vw,44px); }
+  .sv-stairs { --h0:84px; --h1:150px; --h2:240px; --h3:330px; --h4:420px; height:500px; } .sv-step { border-radius:20px; } .sv-step b { left:14px; bottom:14px; font-size:16px; }
+  .sv-phone { top:22px; width:112px; height:322px; margin-left:-56px; padding:10px 8px; gap:7px; border-width:4px; border-radius:24px; grid-template-rows:16px 92px 52px 48px 1fr; }
+  .sv-diff { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:460px; grid-auto-rows:1fr; } .sv-board { grid-column:1/-1; grid-row:1; } .sv-point { grid-column:auto; grid-row:auto; min-height:210px; } .sv-point::after { display:none; }
+  .sv-scene { scale:1.14; }
+}
+/* On phones the stairs lie on their side: each bar reaches further than the one above. */
+@media (max-width:620px) {
+  .sv-say { margin-bottom:28px; } .sv-s3 .sv-lens { left:312px; top:254px; }
+  .sv-stairs { --row:76px; --gap:10px; height:auto; } .sv-stairs ol { height:auto; grid-template-columns:none; grid-auto-rows:var(--row); }
+  .sv-step { height:var(--row); width:calc(44% + var(--i) * 9.5%); } .sv-step > div { translate:-101% 0; } .sv-n0 > div { background:#d1dbff; }
+  .sv-step b { left:16px; bottom:auto; top:50%; translate:0 -50%; font-size:17px; } .sv-step:has(img) > div::after { inset:0; height:auto; background:linear-gradient(90deg,#10162b 38%,#10162b00 72%); }
+  .sv-step:has(img) > div { background:#10162b; } .sv-step img { width:64%; margin-left:36%; }
+  .sv-n1 img { object-position:0 38%; } .sv-n2 img { object-position:0 15%; } .sv-n3 img { object-position:0 27%; } .sv-phone { display:none; }
+  .sv-x { --col:52px; top:12px; bottom:auto; transform:translateX(calc(44cqw + var(--at) * 9.5cqw + 8px)); } .sv-y { transition-timing-function:cubic-bezier(.4,.1,.5,1); transform:translateY(calc(var(--k) * (var(--row) + var(--gap)))); } .sv-at0 { --k:0; } .sv-at1 { --k:1; } .sv-at2 { --k:2; } .sv-at3 { --k:3; } .sv-at4 { --k:4; }
+  .sv-tile { width:52px; height:52px; border-radius:16px; }
+  .sv-difference h2 { font-size:min(32px,7.7vw); }
+  .sv-diff { grid-template-columns:minmax(0,1fr); grid-template-rows:300px; grid-auto-rows:auto; gap:10px; } .sv-board { border-radius:24px; } .sv-scene { scale:.74; }
+  .sv-point { display:grid; grid-template-columns:44px 1fr; align-items:center; gap:0 14px; min-height:68px; padding:12px; border-radius:22px; } .sv-mark { width:44px; height:44px; margin:0; border-radius:14px; } .sv-point h3 { font-size:18px; } .sv-point button { min-height:44px; }
+  /* Always three lines tall, so the page below stays put when another point opens. */
+  .sv-point p { display:none; grid-column:2; margin:0; min-height:78px; font-size:15px; line-height:22px; } .sv-on.sv-point p { display:block; }
+}
+@media (max-width:350px) { .sv-scene { scale:.6; } .sv-point p { min-height:100px; } .sv-step b { font-size:15px; left:12px; } }
+@media (prefers-reduced-motion:reduce) { .sv-grow *,.sv-diff * { animation:none !important; transition:none !important; } .sv-step > div { translate:none; } }
