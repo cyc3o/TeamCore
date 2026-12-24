@@ -25,10 +25,10 @@ export const work = [
 ]
 
 export const why = [
-  ['why-1.webp', 'Senior by default', 'No handoffs to junior teams. You work directly with experienced strategists, designers, and engineers.'],
-  ['why-2.webp', 'Built for momentum', 'Tight feedback loops, clear priorities and working software early.'],
-  ['why-3.webp', 'Business-minded', 'We tie every technical decision to the outcome it should move.'],
-  ['why-4.webp', 'Partners, not vendors', 'We share the goal, speak up early and stay after launch.'],
+  ['why-1.webp', 'Senior By Default', 'No handoffs to junior teams. You work directly with experienced strategists, designers, and engineers.'],
+  ['why-2.webp', 'Built For Momentum', 'Tight feedback loops, clear priorities and working software early.'],
+  ['why-3.webp', 'Business-Minded', 'We tie every technical decision to the outcome it should move.'],
+  ['why-4.webp', 'Partners, Not Vendors', 'We share the goal, speak up early and stay after launch.'],
 ]
 
 // [name, group, what it is]. Kept in group order so each group sits together in the honeycomb.

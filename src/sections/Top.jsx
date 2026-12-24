@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, X } from '../icons.js'
 import ProductCard from '../components/ProductCard.jsx'
 import LineNav from '../components/LineNav.jsx'
+import WhyArt from '../components/WhyArt.jsx'
 import WhyGlyph from '../components/WhyGlyph.jsx'
 import { a, services, slug, work, why } from '../data.js'
 import { Button, Eyebrow, Head } from '../components/ui.jsx'
@@ -154,7 +155,7 @@ export function Why() {
           <div><Eyebrow>Why Ryvont</Eyebrow><h2>Visionary Minds<br />Significant Influence.</h2></div>
           <div className="aside">
             <p className="lead">We Built Ryvont To Be The Partner We Always Wanted To Work With: Senior, Direct, Fast, And Deeply Invested.</p>
-            <Button variant="outline">Meet The Studio</Button>
+            <Button href="/about" variant="outline">Meet The Studio</Button>
           </div>
         </div>
         <div className="why-box"><div className={`accordion ${auto ? 'auto' : ''} ${seen ? 'seen' : ''} ${moving ? 'moving' : ''}`} ref={box}
@@ -164,10 +165,9 @@ export function Why() {
             return (
               <article key={title} className={`${on ? 'on' : ''} ${i === 0 ? 'why-first' : ''}`} style={{ '--i': i, '--after': i > active ? 1 : 0 }}>
                 <div className="slide"><div className="face">
-                {/* The blur is a ready-made picture that fades out; blurring live made the cards stutter. */}
-                <div className="photo"><img src={a(img)} alt="" decoding="async" draggable="false" /><img className="haze" src={a(img.replace('.webp', '-blur.webp'))} alt="" draggable="false" /></div>
-                <div className="frost" aria-hidden="true" />
-                <button className="closed" inert={!!on} onClick={(e) => go(i, e)}><i><ArrowRight size={20} /></i><WhyGlyph n={i} /><span className="title">{title}</span></button>
+                <div className="photo"><img src={a(img)} alt="" decoding="async" draggable="false" /></div>
+                <div className={`panel p-${i}`} aria-hidden="true" />
+                <button className="closed" inert={!!on} onClick={(e) => go(i, e)}><i><ArrowRight size={20} /></i><WhyGlyph n={i} /><WhyArt n={i} /><span className="title">{title}</span></button>
                 <div className="open" inert={!on}>
                   <div className="arrows">
                     <button onClick={() => go(i - 1)} aria-label="Previous"><ArrowLeft size={20} /></button>
@@ -175,8 +175,8 @@ export function Why() {
                   </div>
                   <div className="caption">
                     <h3>{title}</h3><p>{text}</p>
-                    <div className="dots" aria-hidden="true">
-                      {why.map((_, d) => <i key={d} className={d === active ? 'now' : ''} onAnimationEnd={() => on && show(i + 1)} />)}
+                    <div className="bars" aria-hidden="true">
+                      {why.map((_, d) => <i key={d} className={d === active ? 'now' : d < active ? 'past' : ''} onAnimationEnd={() => on && show(i + 1)} />)}
                     </div>
                   </div>
                 </div>
