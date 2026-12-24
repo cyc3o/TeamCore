@@ -440,10 +440,10 @@ h1 { font-size:clamp(38px,5vw,72px); }
 /* stats: each figure sits on our apps, our stack or our mark (StatTiles.jsx) */
 .stats-section { background:radial-gradient(60% 70% at 50% 0,#4b36ff33,transparent 70%),radial-gradient(45% 60% at 100% 100%,#a23cff1f,transparent 70%),#0a0826; }
 /* the partnerships heading (Middle.jsx, Lockup) */
-.lockup { display:grid; justify-items:center; margin-bottom:56px; } .lockup h2 { display:grid; justify-items:center; margin:10px 0 0; line-height:1.1; }
-.lockup-small { font-size:clamp(24px,3vw,42px); color:#ffffffd9; opacity:0; translate:0 18px; transition:opacity .6s .45s,translate .9s .45s var(--spring); } .lockup-small:last-child { transition-delay:.6s; }
-.lockup-word { display:flex; margin:.06em 0 -.1em; font-size:clamp(42px,11.6vw,152px); font-weight:700; letter-spacing:-.05em; line-height:1; }
-.lockup-word b { font-weight:inherit; padding:.04em 0 .24em; color:transparent; background:linear-gradient(#fff 22%,#9db3ff 58%,#4971ff 92%); -webkit-background-clip:text; background-clip:text; opacity:0; transition:opacity .5s,translate 1s var(--spring); will-change:translate; }
+.lockup { display:grid; justify-items:center; margin-bottom:56px; } .lockup h2 { display:grid; justify-items:center; margin:22px 0 0; line-height:1.1; text-transform:uppercase; }
+.lockup-small { font-size:clamp(15px,2.3vw,32px); font-weight:600; letter-spacing:.2em; margin-right:-.2em; color:#ffffffd9; opacity:0; translate:0 18px; transition:opacity .6s .45s,translate .9s .45s var(--spring); } .lockup-small:last-child { transition-delay:.6s; }
+.lockup-word { display:flex; margin:max(.14em,12px) 0 max(.16em,13px); font-size:clamp(28px,9.6vw,132px); font-weight:700; letter-spacing:-.01em; line-height:1; }
+.lockup-word b { font-weight:inherit; padding:0; color:transparent; background:linear-gradient(#fff 24%,#b9c8ff 54%,#5f82ff 86%); -webkit-background-clip:text; background-clip:text; opacity:0; transition:opacity .5s,translate 1s var(--spring); will-change:translate; }
 .lockup-word b:first-child { translate:-.55em 0; padding-left:.06em; } .lockup-word b:last-child { translate:.55em 0; padding-right:.06em; }
 .locked .lockup-small,.locked .lockup-word b { opacity:1; translate:0 0; }
 @media (prefers-reduced-motion:reduce) { .lockup * { transition:none !important; } }
