@@ -88,8 +88,8 @@ export function Work() {
   return (
     <section className="dark glow block">
       <div className="wrap">
-        <Head eyebrow="SELECTED WORK" title={<>Things we’re building for<br />ourselves.</>}>
-          Software Ryvont builds in the open. Some of it you can use today, and some is still taking shape.
+        <Head eyebrow="SELECTED WORK" title={<>Things We’re Building For<br />Ourselves.</>}>
+          Software Ryvont Builds In The Open. Some Of It You Can Use Today, And Some Is Still Taking Shape.
         </Head>
       </div>
       <div className="rail work" ref={rail} role="group" aria-label="Products" tabIndex={0} onWheel={onWheel}
@@ -153,10 +153,10 @@ export function Why() {
     <section className="cream block" id="why">
       <div className="wrap">
         <div className="head">
-          <div><Eyebrow>Why Ryvont</Eyebrow><h2>Visionary Minds<br />Significant influence.</h2></div>
+          <div><Eyebrow>Why Ryvont</Eyebrow><h2>Visionary Minds<br />Significant Influence.</h2></div>
           <div className="aside">
-            <p className="lead">We built Ryvont to be the partner we always wanted to work with: senior, direct, fast, and deeply invested.</p>
-            <Button variant="outline" icon="why-arrow.svg">Meet the Studio</Button>
+            <p className="lead">We Built Ryvont To Be The Partner We Always Wanted To Work With: Senior, Direct, Fast, And Deeply Invested.</p>
+            <Button variant="outline" icon="why-arrow.svg">Meet The Studio</Button>
           </div>
         </div>
         <div className="why-box"><div className={`accordion ${auto ? 'auto' : ''} ${seen ? 'seen' : ''} ${moving ? 'moving' : ''}`} ref={box}

@@ -38,7 +38,7 @@ export default function ProductDetail({ slug }) {
                 {playing ? <Pause size={20} /> : <Play size={20} />}
               </button>
             </figure>
-            <p className="prod-note">A real screen recording of the application. Nothing here is a mockup.</p>
+            <p className="prod-note">A Real Screen Recording Of The Application. Nothing Here Is A Mockup.</p>
           </div>
         </section>
 
