@@ -606,7 +606,7 @@ export const roles = [
       'A working understanding of wallets, gas, and the ways a transaction can fail.',
       'The habit of writing tests for the expensive cases, not the easy ones.',
     ],
-    nice: ['Experience with More Than One Chain.', 'Open-source contributions we can read.'],
+    nice: ['Experience with more than one chain.', 'Open-source contributions we can read.'],
   },
   {
     slug: 'frontend-engineer',
@@ -625,7 +625,7 @@ export const roles = [
       'A strong grasp of semantic HTML, responsive CSS and keyboard accessibility.',
       'Comfort integrating APIs, testing user interactions and explaining technical trade-offs.',
     ],
-    nice: ['Experience with Design Systems.', 'An eye for performance on real devices.'],
+    nice: ['Experience with design systems.', 'An eye for performance on real devices.'],
   },
   {
     slug: 'product-designer',
@@ -644,7 +644,7 @@ export const roles = [
       'Comfort designing states, edge cases and the unglamorous screens.',
       'The ability to work closely with engineers throughout, not at a handoff.',
     ],
-    nice: ['Experience in a Regulated or Data-heavy Domain.', 'Writing skills for interface copy.'],
+    nice: ['Experience in a regulated or data-heavy domain.', 'Writing skills for interface copy.'],
   },
   {
     slug: 'quality-engineer',
@@ -663,7 +663,7 @@ export const roles = [
       'A clear way of describing risk and what was and was not covered.',
       'Comfort working inside a delivery team rather than as a gate at the end.',
     ],
-    nice: ['Performance or Security Testing Experience.', 'CI pipeline experience.'],
+    nice: ['Performance or security testing experience.', 'CI pipeline experience.'],
   },
 ]
 
