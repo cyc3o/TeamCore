@@ -41,7 +41,7 @@ export default function Impact({ items, art }) {
   const own = useRef(false)
   const seen = useSeen(box, 0.4)
   const [drag, setDrag] = useState(false)
-  const set = (p) => { box.current.style.setProperty('--p', p); range.current.value = p * 100 }
+  const set = (p) => { if (!box.current) return; box.current.style.setProperty('--p', p); range.current.value = p * 100 }
   useEffect(() => {
     if (!seen || own.current || still()) return
     let frame, start

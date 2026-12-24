@@ -144,4 +144,4 @@
   .td-run *,.td-tools.in li,.td-mates.in > a { animation:none !important; } .td-stage *,.td-list::before,.td-layer,.td-mates > a { transition:none !important; }
   .td-tools:not(.in) li,.td-mates:not(.in) > a,.td-strata .td-fall { opacity:1; }
 }
-@media (max-width:360px) { .td-logos { gap:8px; } .td-mind { grid-template-columns:minmax(0,1fr); } .td-mind > img,.td-mind .td-wide { grid-column:auto; } }
+@media (max-width:360px) { .td-tools { margin-inline:-6px; width:auto; } .td-tools li { font-size:11px; } .td-tools i { width:46px; height:46px; border-radius:14px; } .td-tools svg { width:28px; height:28px; } .td-logos { gap:8px; } .td-mind { grid-template-columns:minmax(0,1fr); } .td-mind > img,.td-mind .td-wide { grid-column:auto; } }

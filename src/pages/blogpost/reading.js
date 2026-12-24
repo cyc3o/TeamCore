@@ -23,6 +23,7 @@ export function useReading(box, ids) {
     let frame = 0
     const read = () => {
       frame = 0
+      if (!box.current) return // the article may have just been left
       const line = innerHeight * 0.55
       const spots = parts.map((el) => el.getBoundingClientRect())
       spots.forEach((r, i) => {
