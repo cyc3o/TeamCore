@@ -171,25 +171,13 @@ a:hover .read-on::after,.read-on:hover::after { transform:translateX(5px); }
   .rise > *,.rise.in > * { opacity:1; transform:none; transition:none; }
 }
 
-/* ---------- Where two sections meet ----------
-   No straight lines: the section above bows down over the one below it, on the same arc as the home page's opening.
-   --up is the colour of the section above. */
+/* ---------- The first and last edge of a page ----------
+   The opening bows down over the page, and the page bows down over the footer, on the same arc as the home page's opening.
+   Every edge in between is straight. --up is the colour of the section above. */
 :root { --sag:max(clamp(22px,3.9vw,56px),min(1.7vw,80px)); --edge:99.75%; } @media (max-width:700px) { :root { --edge:99.3%; } }
-main > :is(section,article,.sd-process),footer.night { position:relative; } footer.night { padding-top:calc(60px + var(--sag)); } main > .story-band { padding-top:calc(60px + var(--sag)); }
+.page-top + main > :first-child,footer.night { position:relative; } footer.night { padding-top:calc(60px + var(--sag)); } main > .story-band { padding-top:calc(60px + var(--sag)); }
 .page-top + main > :first-child { --up:#090626; }
-.paper + *,main:has(> .paper:last-child) + footer { --up:#f4f4f1; }
-.cream + *,.sd-process + *,main:has(> .cream:last-child) + footer { --up:#f6f4ef; }
-.dark + * { --up:#080d20; }
-.night + * { --up:#0a0826; }
-.lilac + * { --up:#d1dbff; }
-main:has(> .cta-band:last-child) + footer { --up:#09143c; }
-.page-top + main > :first-child::before,main > * + :is(section,article,.sd-process)::before,main + footer.night::before { content:''; position:absolute; z-index:1; inset:0 0 auto; height:var(--sag); pointer-events:none; background:radial-gradient(108% calc(var(--sag) * 8.8) at 50% calc(var(--sag) * -7.8),var(--up) var(--edge),transparent); }
-/* Two parts of one section have no edge between them. */
-main > .paper + .paper::before,main > .dark + .dark::before,main > .joined::before { content:none; }
+main:has(> .paper:last-child) + footer { --up:#f4f4f1; } main:has(> .cream:last-child) + footer { --up:#f6f4ef; } main:has(> .cta-band:last-child) + footer { --up:#09143c; }
+.page-top + main > :first-child::before,main + footer.night::before { content:''; position:absolute; z-index:1; inset:0 0 auto; height:var(--sag); pointer-events:none; background:radial-gradient(108% calc(var(--sag) * 8.8) at 50% calc(var(--sag) * -7.8),var(--up) var(--edge),transparent); }
 /* The opening picture also has the lit rim. */
 .page-top + main > :first-child::after { content:''; position:absolute; z-index:1; inset:0 0 auto; height:var(--sag); pointer-events:none; background:radial-gradient(108% calc(var(--sag) * 8.8) at 50% calc(var(--sag) * -7.8),transparent 94%,#4971ff59 calc(var(--edge) - .5%),#9db3ff var(--edge),transparent); -webkit-mask:linear-gradient(90deg,transparent 4%,#000 40%,#000 70%,transparent 96%); mask:linear-gradient(90deg,transparent 4%,#000 40%,#000 70%,transparent 96%); }
-/* This one ends in a photo, so the arc is drawn over the photo in the next section's colour. */
-.people-band::after { content:''; position:absolute; z-index:1; inset:auto 0 0; height:var(--sag); pointer-events:none; background:radial-gradient(108% calc(var(--sag) * 8.8) at 50% calc(var(--sag) * -7.8),transparent var(--edge),#f4f4f1); } main > .people-band + *::before { content:none; }
-/* Where the team photo sits under its words, it meets them on the arc too. */
-@media (max-width:1180px) { .people-copy { position:relative; } .people-copy::after { content:''; position:absolute; z-index:1; top:100%; left:50%; width:100vw; height:var(--sag); translate:-50% 0; pointer-events:none; background:radial-gradient(108% calc(var(--sag) * 8.8) at 50% calc(var(--sag) * -7.8),#fff var(--edge),transparent); } }
-.cream + .paper.joined { background:#f6f4ef; } .cream + .paper.joined + * { --up:#f6f4ef; }
