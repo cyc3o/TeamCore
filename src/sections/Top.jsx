@@ -90,7 +90,7 @@ export function Work() {
       <div className="wrap">
         <div className="head thinking">
           <div><Eyebrow>SELECTED WORK</Eyebrow><h2>Things We’re Building For<br />Ourselves.</h2></div>
-          <ThoughtCloud>Software Ryvont Builds In The Open. Some Of It You Can Use Today, And Some Is Still Taking Shape.</ThoughtCloud>
+          <ThoughtCloud pos={pos} text={work[active].thought} />
         </div>
       </div>
       <div className="rail work" ref={rail} role="group" aria-label="Products" tabIndex={0} onWheel={onWheel}

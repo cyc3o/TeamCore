@@ -328,12 +328,16 @@ h1 { font-size:clamp(38px,5vw,72px); }
 /* the thought bubble beside the products heading (ThoughtCloud.jsx) */
 .head.thinking { align-items:center; gap:24px; margin-bottom:0; }
 .thinking h2 { text-wrap:balance; } .thought { flex:none; position:relative; width:min(480px,46vw); aspect-ratio:560/490; margin:-50px 0 -10px; }
-.thought svg { display:block; width:100%; height:100%; overflow:visible; fill:none; stroke:#fff; stroke-linecap:round; }
+.thought > div { position:absolute; inset:0; } .thought svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; will-change:transform; fill:none; stroke:#fff; stroke-linecap:round; }
 .thought path { stroke-dasharray:1.02; stroke-dashoffset:1.02; transition:stroke-dashoffset .55s ease-out var(--at); } .thought-hatch { stroke:#7d9aff; }
 .thought p { position:absolute; left:17%; right:17%; top:37%; translate:0 calc(-50% + 14px); text-align:center; text-wrap:balance; font-size:clamp(15px,1.45vw,19px); line-height:1.45; font-weight:500; opacity:0; transition:opacity .6s 1.3s,translate .9s 1.3s var(--spring); }
 .awake path { stroke-dashoffset:0; } .awake p { opacity:1; translate:0 -50%; }
 .awake .thought-cloud,.awake p { animation:thought-float 6s ease-in-out 2.2s infinite; } .awake .thought-puff { animation:thought-float 3.4s ease-in-out calc(2.2s + var(--k) * .28s) infinite; }
 @keyframes thought-float { 50% { transform:translateY(-7px); } }
+.thought p { display:grid; align-items:center; } .thought p > span { grid-area:1/1; } .thought p i { display:inline-block; font-style:normal; }
+.thought-old { opacity:0; animation:thought-off .26s ease-in; } .thought-new i { animation:thought-on .55s calc(.16s + var(--n) * .022s) var(--spring) backwards; }
+@keyframes thought-off { from { opacity:1; } to { opacity:0; transform:translateX(calc(var(--dir) * -26px)); } }
+@keyframes thought-on { from { opacity:0; transform:translate(calc(var(--dir) * 18px),6px); } }
 @media (max-width:820px) { .head.thinking { flex-direction:column; align-items:stretch; } .thought { align-self:center; width:min(440px,100%); margin:0; } .thought p { font-size:clamp(14px,3.9vw,18px); left:16%; right:16%; } }
 @media (max-width:480px) { .thought-hatch { display:none; } }
 @media (prefers-reduced-motion:reduce) { .thought *,.awake .thought-cloud,.awake p,.awake .thought-puff { transition:none !important; animation:none !important; } }

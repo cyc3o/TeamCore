@@ -1,5 +1,5 @@
-import { useRef } from 'react'
-import { useSeen } from './useSeen.js'
+import { useEffect, useRef, useState } from 'react'
+import { still, useSeen } from './useSeen.js'
 
 // Steady "random" numbers, so the drawing is the same on every visit.
 const rand = (n) => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v) }
@@ -28,17 +28,31 @@ const hatch = ['M140 92l26-17', 'M144 99l27-18', 'M149 106l25-17', 'M143 79l17 2
 
 const Strokes = ({ lines, from = 0 }) => lines.map((l, i) => <path key={i} d={l.d} pathLength="1" strokeWidth={l.width} style={{ '--at': `${from + l.at}s` }} />)
 
-// What we are thinking of, in a thought bubble that leads down to the products themselves.
-export default function ThoughtCloud({ children }) {
+const Words = ({ text }) => text.split(' ').map((w, i) => <span key={i}><i style={{ '--n': i }}>{w}</i> </span>)
+
+// What we are thinking of, in a thought bubble that leads down to the products. Each product brings its own thought:
+// the old one drifts off the way the cards went and the new one follows, word by word.
+export default function ThoughtCloud({ pos, text }) {
   const box = useRef(null)
+  const drawing = useRef(null)
+  const [show, setShow] = useState({ pos, text })
+  if (show.pos !== pos) setShow({ pos, text, old: show, dir: pos > show.pos ? 1 : -1 })
+  useEffect(() => {
+    if (!show.old || still()) return
+    drawing.current.animate([{ transform: 'none' }, { transform: 'scale(1.035,.965)' }, { transform: 'scale(.985,1.015)' }, { transform: 'none' }], { duration: 620, easing: 'ease-in-out' })
+  }, [show.pos])
   const seen = useSeen(box, 0.35)
   return (
     <div className={seen ? 'thought awake' : 'thought'} ref={box}>
-      <svg viewBox="0 0 560 490" aria-hidden="true">
-        {trail.map((lines, i) => <g key={i} className="thought-puff" style={{ '--k': 3 - i }}><Strokes lines={lines} from={(3 - i) * 0.16} /></g>)}
-        <g className="thought-cloud"><Strokes lines={cloud} from={0.6} /><g className="thought-hatch"><Strokes lines={hatch.map((d, i) => ({ d, width: 2, at: i * 0.07 }))} from={1.7} /></g></g>
-      </svg>
-      <p>{children}</p>
+      {/* Every piece floats as its own picture, so the browser only moves it and never draws it again. */}
+      <div ref={drawing} aria-hidden="true">
+        {trail.map((lines, i) => <svg key={i} viewBox="0 0 560 490" className="thought-puff" style={{ '--k': 3 - i }}><Strokes lines={lines} from={(3 - i) * 0.16} /></svg>)}
+        <svg viewBox="0 0 560 490" className="thought-cloud"><Strokes lines={cloud} from={0.6} /><g className="thought-hatch"><Strokes lines={hatch.map((d, i) => ({ d, width: 2, at: i * 0.07 }))} from={1.7} /></g></svg>
+      </div>
+      <p aria-live="polite" style={{ '--dir': show.dir }}>
+        {show.old && <span key={show.old.pos} className="thought-old" aria-hidden="true"><Words text={show.old.text} /></span>}
+        <span key={show.pos} className={show.old ? 'thought-new' : undefined}><Words text={show.text} /></span>
+      </p>
     </div>
   )
 }
