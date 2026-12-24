@@ -17,13 +17,13 @@ export const about = {
     ["We build for what's next", 'We create solutions with scalability, adaptability and long-term value in mind, so your technology can grow alongside your business.'],
   ],
   milestones: [
-    ['Where it began', 'Ryvont was founded with a vision to help businesses turn ideas into practical, impactful software solutions.'],
-    ['Growing through experience', 'As our work evolved, so did our team, capabilities and approach. Every project brought new challenges, perspectives and opportunities to improve.'],
-    ["Building what's next", "We're continuing to help businesses move forward through purposeful technology and strong partnerships."],
+    ['START', 'Where It Began', 'Ryvont was founded with a vision to help businesses turn ideas into practical, impactful software solutions.'],
+    ['GROWTH', 'Growing Through Experience', 'As our work evolved, so did our team, capabilities and approach. Every project brought new challenges, perspectives and opportunities to improve.'],
+    ['NOW', "Building What's Next", "We're continuing to help businesses move forward through purposeful technology and strong partnerships."],
   ],
   purpose: [
-    ['Our mission', 'To empower businesses through thoughtful technology and reliable software solutions that simplify challenges, unlock opportunities and create meaningful impact.'],
-    ['Our vision', 'To become a trusted technology partner for businesses worldwide, shaping a future where innovation and human potential work together to make a difference.'],
+    ['Our Mission', 'To empower businesses through thoughtful technology and reliable software solutions that simplify challenges, unlock opportunities and create meaningful impact.'],
+    ['Our Vision', 'To become a trusted technology partner for businesses worldwide, shaping a future where innovation and human potential work together to make a difference.'],
   ],
   values: [
     ['Integrity', "We believe in honest communication and doing what's right."],

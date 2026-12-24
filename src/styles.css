@@ -579,18 +579,81 @@ h1 { font-size:clamp(38px,5vw,72px); }
 .num-cards b { display:block; margin-bottom:16px; font:600 13px/1 var(--display); letter-spacing:.14em; color:var(--blue); }
 .dark .num-cards b,.night .num-cards b { color:#9db3ff; }
 
-.purpose { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-.purpose article { padding:34px 32px; border-radius:22px; background:#fff; box-shadow:0 1px 2px #09143c14; }
-.purpose h3 { font-family:var(--display); font-size:24px; margin-bottom:12px; }
-.purpose p { font-size:16px; line-height:26px; opacity:.74; }
-.values { margin-top:56px; }
-.values h3 { font-family:var(--display); font-size:24px; }
-.values-lead { margin:8px 0 24px; opacity:.7; }
-.values ul { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; }
-.values li { display:grid; gap:8px; padding:22px 20px; border-radius:18px; background:#fff; box-shadow:0 1px 2px #09143c14; transition:transform .5s var(--spring); }
-.values li:hover { transform:translateY(-4px); }
-.values b { font-size:16px; }
-.values span { font-size:14px; line-height:22px; opacity:.7; }
+/* ---------- About, laid out as the design has it ---------- */
+/* Our story: the heading holds the left column, the reading sits on the right. */
+.story-band { background:#f4f5f0; }
+.story { display:grid; grid-template-columns:528px minmax(0,1fr); gap:0 72px; align-items:start; }
+.story-head h2 { font-size:clamp(28px,3.4vw,48px); line-height:1.17; margin-top:12px; }
+.story-body { display:grid; gap:34px; font-size:18px; line-height:28px; }
+.story-two { display:grid; grid-template-columns:1fr 1fr; gap:34px; }
+.story-shot { margin-top:64px; border-radius:12px; overflow:hidden; }
+.story-shot img { display:block; width:100%; height:auto; }
+
+/* Why partner with us: the design's photo band, words in white over it. */
+.trust-band { position:relative; color:#fff; background:#080d20; overflow:hidden; }
+.trust-band::before { content:''; position:absolute; inset:0; background:url(/assets/pages/about-trust.webp) center/cover; opacity:.5; }
+.trust-band::after { content:''; position:absolute; inset:0; background:radial-gradient(90% 120% at 18% 10%,#080d20f2,#080d20b8 55%,#080d2096); }
+.trust-band > * { position:relative; z-index:1; }
+.trust-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:34px; margin-top:72px; }
+.trust-grid h3 { font-size:20px; font-weight:600; margin-bottom:14px; }
+.trust-grid p { font-size:16px; line-height:25px; opacity:.76; }
+
+/* A heading on the left with its standfirst held to the right, as every section does. */
+.split-head { display:grid; grid-template-columns:minmax(0,1fr) 387px; gap:40px; align-items:end; }
+.split-head h2 { font-size:clamp(28px,4.2vw,64px); line-height:1.12; margin-top:12px; }
+.split-head > p { font-size:18px; line-height:27px; opacity:.76; }
+
+/* Our evolution: a line down the page with each step hung off it. */
+.evo { position:relative; max-width:860px; margin:84px 0 0 auto; padding-left:120px; }
+.evo::before { content:''; position:absolute; left:103px; top:8px; bottom:8px; width:1px; background:linear-gradient(#4971ff,#4971ff33); }
+.evo li { position:relative; display:grid; grid-template-columns:auto minmax(0,1fr); }
+.evo li + li { margin-top:54px; }
+.evo b { position:absolute; left:-120px; top:4px; width:86px; text-align:right; font-size:12px; font-weight:600; letter-spacing:.08em; color:#4971ff; }
+.evo li::before { content:''; position:absolute; left:-18px; top:9px; width:9px; height:9px; border-radius:50%; background:#4971ff; box-shadow:0 0 0 5px #4971ff29; }
+.evo h3 { font-family:var(--display); font-size:27px; font-weight:500; margin-bottom:12px; }
+.evo p { max-width:547px; font-size:16px; line-height:26px; opacity:.74; }
+
+/* What drives us. */
+.purpose { display:grid; grid-template-columns:1fr 1fr; gap:48px 72px; }
+.purpose h3 { font-family:var(--display); font-size:clamp(26px,2.6vw,36px); font-weight:500; margin-bottom:18px; }
+.purpose p { max-width:500px; font-size:17px; line-height:28px; opacity:.76; }
+.values { display:grid; grid-template-columns:400px minmax(0,1fr); gap:56px; margin-top:96px; }
+.values-head h3 { font-family:var(--display); font-size:clamp(26px,2.6vw,36px); font-weight:500; }
+.values-head p { max-width:346px; margin-top:16px; font-size:16px; line-height:26px; opacity:.7; }
+.values ul { display:grid; grid-template-columns:1fr 1fr; gap:38px 56px; }
+.values li { display:grid; gap:10px; }
+.values b { font-family:var(--display); font-size:21px; font-weight:500; }
+.values span { max-width:294px; font-size:16px; line-height:25px; color:#585d64; }
+
+/* The people behind Ryvont: words on the left, the team on the right, edge to edge. */
+.people-band { background:#fff; }
+.people-band .wrap { display:grid; grid-template-columns:minmax(0,1fr) 664px; gap:0; align-items:center; }
+.people-copy { padding:120px 72px 120px 0; }
+.people-copy h2 { font-size:clamp(28px,4.2vw,64px); line-height:1.12; margin-top:12px; }
+.people-lead { margin:48px 0 24px; font-size:clamp(20px,1.8vw,25px); line-height:1.4; max-width:507px; }
+.people-copy > p { max-width:507px; font-size:16px; line-height:26px; color:#585d64; }
+.people-copy .btn { margin-top:40px; }
+.people-band figure { align-self:stretch; }
+.people-band img { display:block; width:100%; height:100%; object-fit:cover; }
+
+@media (max-width:1180px) {
+  .story { grid-template-columns:minmax(0,1fr); gap:34px; }
+  .trust-grid { grid-template-columns:1fr 1fr; }
+  .split-head { grid-template-columns:minmax(0,1fr); align-items:start; }
+  .evo { margin-left:0; max-width:none; }
+  .values { grid-template-columns:minmax(0,1fr); gap:34px; }
+  .people-band .wrap { grid-template-columns:minmax(0,1fr); }
+  .people-copy { padding:90px 0 40px; }
+  .people-band figure { margin:0 -24px; }
+}
+@media (max-width:760px) {
+  .story-two, .trust-grid, .purpose, .values ul { grid-template-columns:minmax(0,1fr); }
+  .evo { padding-left:0; }
+  .evo::before { left:4px; }
+  .evo li { display:block; padding-left:30px; }
+  .evo li::before { left:0; }
+  .evo b { position:static; display:block; width:auto; text-align:left; margin-bottom:8px; }
+}
 
 .tech-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
 .tech-cards.small { grid-template-columns:repeat(3,1fr); }
