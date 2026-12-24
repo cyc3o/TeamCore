@@ -3,7 +3,12 @@ import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
 import { Footer } from '../sections/Bottom.jsx'
 import { articles, blogCategories } from '../pagedata.js'
-import { Cards, Segments, SplitHead } from './parts.jsx'
+import { Eyebrow } from '../components/ui.jsx'
+import { Cards } from './parts.jsx'
+import FrontPage from './blog/FrontPage.jsx'
+import Lines from './blog/Lines.jsx'
+import Picker from './blog/Picker.jsx'
+import './blog/blog.css'
 
 export const PostCards = ({ items }) => (
   <Cards className="post-cards" items={items} render={(p, i) => (
@@ -18,7 +23,6 @@ export const PostCards = ({ items }) => (
 
 export default function Blog() {
   const [pick, setPick] = useState(blogCategories[0])
-  const shown = pick === blogCategories[0] ? articles : articles.filter((p) => p.category === pick)
   return (
     <>
       <PageTop pic="blog" crumb="Blog" title={<>Ideas for Building<br />What's Next.</>}
@@ -26,11 +30,22 @@ export default function Blog() {
       <main>
         <section className="paper block">
           <div className="wrap">
-            <SplitHead eyebrow="LATEST ARTICLES" title={<>Perspectives Worth<br />Sharing.</>}>
-              <p>Ideas from our work across strategy, design, technology and engineering.</p>
-            </SplitHead>
-            <Segments items={blogCategories} value={pick} onPick={setPick} label="Article categories" />
-            <PostCards key={pick} items={shown} />
+            <div className="bl-top">
+              <div>
+                <Eyebrow>LATEST ARTICLES</Eyebrow>
+                <h2>Perspectives Worth Sharing.</h2>
+                <p>Ideas from our work across strategy, design, technology and engineering.</p>
+              </div>
+              <Picker items={blogCategories} value={pick} onPick={setPick} label="Article categories" />
+            </div>
+            <FrontPage items={articles} pick={pick === blogCategories[0] ? '' : pick} />
+          </div>
+        </section>
+        <section className="paper block bl-ideas">
+          <div className="wrap">
+            <Eyebrow>THE CENTRAL IDEAS</Eyebrow>
+            <h2>One Line From Each Article.</h2>
+            <Lines items={articles} />
           </div>
         </section>
         <Cta title="Have an Idea You'd Like to Explore?" action="Start a conversation" second="Explore our services" secondHref="/services"
