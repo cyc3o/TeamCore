@@ -67,6 +67,11 @@ h3 { font-size:20px; line-height:30px; }
 .hero-body { display:grid; grid-template-columns:713px 1fr; align-items:center; min-height:645px; }
 .hero-copy { display:grid; gap:36px; justify-items:start; }
 .hero-copy > p { max-width:580px; font-size:18px; line-height:27px; }
+/* Our own name reads as a name, not as another word in the sentence. */
+.hero-copy .brand { position:relative; font-family:var(--display); font-weight:600; font-size:20px; letter-spacing:-.02em; }
+.hero-copy .brand::after { content:''; position:absolute; left:0; right:0; bottom:-2px; height:2px; border-radius:2px; background:linear-gradient(90deg,#4971ff,#9db3ff); transform-origin:left; scale:0 1; animation:brand-draw .9s var(--spring) 1.1s forwards; }
+@keyframes brand-draw { to { scale:1 1; } }
+@media (prefers-reduced-motion:reduce) { .hero-copy .brand::after { animation:none; scale:1 1; } }
 .rating { display:flex; align-items:center; gap:16px; }
 .faces { display:flex; } .faces img { width:36px; height:36px; border-radius:50%; object-fit:cover; border:2px solid #080e1d; } .faces img + img { margin-left:-8px; }
 .rating b,.rating span { display:block; } .rating span { font-size:12px; opacity:.8; }

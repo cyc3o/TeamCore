@@ -12,7 +12,7 @@ export default function Hero() {
       <div className="wrap hero-body">
         <div className="hero-copy">
           <h1>We Build Software<br />That Earns Its Place.</h1>
-          <p>Ryvont turns ambitious ideas into useful digital products—combining product strategy, AI and serious engineering.</p>
+          <p><b className="brand">Ryvont</b> turns ambitious ideas into useful digital products—combining product strategy, AI and serious engineering.</p>
           <div className="actions">
             <Button>Get Started</Button>
             <Button href="#why" variant="text" icon="arrow-light.svg">Who we are</Button>
