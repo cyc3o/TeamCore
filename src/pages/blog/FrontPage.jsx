@@ -6,7 +6,7 @@ import { topic } from './topics.js'
 
 const EASE = 'cubic-bezier(.45,.05,.15,1.05)'
 // One of the pictures also comes in a larger size.
-const photoOf = (p) => `/assets/pages/${p.photo}${p.photo === 'post-mvp' ? '-cover' : ''}.webp`
+export const photoOf = (p) => `/assets/pages/${p.photo}${p.photo === 'post-mvp' ? '-cover' : ''}.webp`
 
 function Story({ p, role }) {
   const card = useRef(null)

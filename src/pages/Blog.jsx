@@ -4,22 +4,10 @@ import Cta from '../components/Cta.jsx'
 import { Footer } from '../sections/Bottom.jsx'
 import { articles, blogCategories } from '../pagedata.js'
 import { Eyebrow } from '../components/ui.jsx'
-import { Cards } from './parts.jsx'
 import FrontPage from './blog/FrontPage.jsx'
 import Lines from './blog/Lines.jsx'
 import Picker from './blog/Picker.jsx'
 import './blog/blog.css'
-
-export const PostCards = ({ items }) => (
-  <Cards className="post-cards" items={items} render={(p, i) => (
-    <a key={p.slug} href={`/blog/${p.slug}`} style={{ '--i': i }}>
-      <img src={`/assets/pages/${p.photo}.webp`} alt="" loading="lazy" />
-      <p>{p.category} · {p.read}</p>
-      <h3>{p.title}</h3>
-      <span className="read-on">Read Article</span>
-    </a>
-  )} />
-)
 
 export default function Blog() {
   const [pick, setPick] = useState(blogCategories[0])
