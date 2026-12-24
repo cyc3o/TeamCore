@@ -93,6 +93,6 @@ export const promises = [
 ]
 
 export const footer = {
-  'Why Ryvont': ['About Us', 'Services', 'Technologies', 'Case Studies', 'Downloads', 'Industries', 'Insights', 'Career'],
+  'Why Ryvont': ['About Us', 'Services', 'Technologies', 'Case Studies', 'Downloads', 'Industries', 'Insights', 'FAQ', 'Career'],
   Solutions: ['AI Product Development', 'Digital Product Engineering', 'Web Application Development', 'Platform Modernization', 'Dedicated Product Teams'],
 }

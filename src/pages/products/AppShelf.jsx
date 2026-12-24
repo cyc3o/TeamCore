@@ -29,6 +29,7 @@ function AppCard({ app, on, onPick, onToggle, onBlocked }) {
   // The window grows from the middle of the icon, wherever the text above has pushed it.
   useEffect(() => {
     const place = () => {
+      if (!media.current) return // the page may have just been left
       const i = icon.current.getBoundingClientRect(), m = media.current.getBoundingClientRect()
       media.current.style.setProperty('--from', `${i.left + i.width / 2 - m.left}px ${i.top + i.height / 2 - m.top}px`)
     }
