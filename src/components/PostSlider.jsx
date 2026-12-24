@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { ArrowLeft, ArrowRight, MoveHorizontal } from 'lucide-react'
-import { a, posts } from '../data.js'
+import { a } from '../data.js'
+import { articles as posts } from '../pagedata.js'
 import useLoopSlider from './useLoopSlider.js'
 
 const N = posts.length
@@ -24,7 +25,7 @@ export default function PostSlider() {
       <div className="post-rail" ref={rail} {...drag} onPointerMove={move} onPointerLeave={() => hint.current.classList.remove('show')}>
         {[-3, -2, -1, 0, 1, 2, 3].map((d) => {
           const k = pos + d
-          const [img, title] = posts[at(k)]
+          const { cover: img, title, slug } = posts[at(k)]
           return (
             <article key={k} data-k={k} className={d ? '' : 'on'} aria-hidden={d ? true : undefined}
               onClick={(e) => { if (d) { e.preventDefault(); go(d) } }}>
@@ -32,7 +33,7 @@ export default function PostSlider() {
               <div className="post-text">
                 <small>PRODUCT · 8 MIN READ</small>
                 <h3>{title}</h3>
-                <a href="#contact" draggable="false" tabIndex={d ? -1 : undefined}>Read article <ArrowRight size={16} /></a>
+                <a href={`/blog/${slug}`} draggable="false" tabIndex={d ? -1 : undefined}>Read article <ArrowRight size={16} /></a>
               </div>
             </article>
           )
@@ -41,7 +42,7 @@ export default function PostSlider() {
       </div>
       <div className="post-nav" ref={heads}>
         <button className="arrow" aria-label="Previous article" onClick={() => go(-1)}><ArrowLeft size={18} /></button>
-        {posts.map(([img, title], n) => {
+        {posts.map(({ cover: img, title }, n) => {
           const now = n === at(pos)
           // Take the shorter way round the loop.
           const step = at(n - at(pos) + 1) - 1

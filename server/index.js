@@ -21,4 +21,6 @@ app.post('/api/contact', async (req, res) => {
 })
 
 app.use(express.static(here('../dist')))
+// Every other address is a page of the site: hand back the app and let the router decide.
+app.get(/^\/(?!api\/).*/, (req, res) => res.sendFile(here('../dist/index.html')))
 app.listen(process.env.PORT || 3001, () => console.log(`API on http://localhost:${process.env.PORT || 3001}`))

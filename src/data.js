@@ -1,7 +1,10 @@
 const a = (f) => `/assets/home/${f}`
 export { a }
 
-export const nav = [['About Us'], ['Products'], ['Services', true], ['Technologies', true], ['Industries', true], ['Blog']]
+// Titles become addresses: 'Blockchain & Web3 Development' -> 'blockchain-web3-development'.
+export const slug = (s) => s.toLowerCase().replace(/&/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+export const nav = [['About Us', false, '/about'], ['Products', false, '/products'], ['Services', true, '/services'], ['Technologies', true, '/technologies'], ['Industries', true, '/industries'], ['Blog', false, '/blog']]
 
 export const services = [
   ['orbit', 'AI-Powered Software Solutions', 'Intelligent products and automations that turn your data into faster decisions and a measurable competitive advantage.'],
@@ -52,12 +55,6 @@ export const toolkit = [
   ['IPFS', 'Web3', 'Stores files across a network, found by their content.'],
   ['Filecoin', 'Web3', 'A marketplace for decentralised file storage.'],
   ['Web3.js', 'Web3', 'Connects a web app to an Ethereum wallet and contracts.'],
-]
-
-export const posts = [
-  ['post-1.webp', "AI won't replace your product team. But it will reshape it."],
-  ['post-2.webp', 'Why your best product decisions start with user research'],
-  ['post-3.webp', 'Building secure software without slowing down delivery'],
 ]
 
 // Figures as designed. Confirm each one is true before the site goes live.

@@ -1,7 +1,13 @@
 import { useState } from 'react'
 import { ArrowRight, Building2, Mail, PenLine, Phone, User } from 'lucide-react'
 import { siInstagram, siX } from 'simple-icons'
-import { a, footer } from '../data.js'
+import { a, footer, slug } from '../data.js'
+
+// Where each footer link goes. Anything not listed is a section of the services page.
+const footerHref = (label) => ({
+  'About Us': '/about', Services: '/services', Technologies: '/technologies', Industries: '/industries',
+  'Case Studies': '/products', Insights: '/blog', Career: '/careers',
+}[label] || `/services/${slug(label.replace('Digital Product Engineering', 'Custom Software Development').replace('AI Product Development', 'AI-Powered Software Solutions').replace('Platform Modernization', 'Custom Software Development').replace('Dedicated Product Teams', 'Hire Software Developers'))}`)
 import { Button, Eyebrow, Logo } from '../components/ui.jsx'
 import FaqChat from '../components/FaqChat.jsx'
 import QuoteArc from '../components/QuoteArc.jsx'
@@ -95,11 +101,11 @@ export const Footer = () => (
         <div><Logo blue /><p>Building smarter digital solutions for a connected world.</p>
           <div className="social">{social.map(([name, path, box]) => <a key={name} href="#top" aria-label={name}><svg width="20" height="20" viewBox={box} fill="currentColor"><path d={path} /></svg></a>)}</div></div>
         {Object.entries(footer).map(([title, items]) => (
-          <div key={title}><h4>{title}</h4>{items.map((i) => <a key={i} href="#top">{i}</a>)}</div>
+          <div key={title}><h4>{title}</h4>{items.map((i) => <a key={i} href={footerHref(i)}>{i}</a>)}</div>
         ))}
         <div><h4>Contact</h4><a href="mailto:info@ryvont.com">info@ryvont.com</a><a href="tel:+15125550186">+1 512-555-0186</a></div>
       </div>
-      <div className="legal"><span>© 2026 Copyright Ryvont. All rights reserved.</span><span><a href="#top">Privacy Policy</a><a href="#top">Terms of Use</a></span></div>
+      <div className="legal"><span>© 2026 Copyright Ryvont. All rights reserved.</span><span><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a></span></div>
     </div>
   </footer>
 )

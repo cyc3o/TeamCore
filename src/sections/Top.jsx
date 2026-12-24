@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, X } from 'lucide-react'
 import ProductCard from '../components/ProductCard.jsx'
 import LineNav from '../components/LineNav.jsx'
 import WhyGlyph from '../components/WhyGlyph.jsx'
-import { a, services, work, why } from '../data.js'
+import { a, services, slug, work, why } from '../data.js'
 import { Button, Eyebrow, Head } from '../components/ui.jsx'
 import { useSeen } from '../components/useSeen.js'
 
@@ -47,7 +47,7 @@ export const Services = () => (
               {icon === 'hex' ? <img src={a('hexagon.svg')} alt="" /> : <i className={icon} />}
             </div>
             <h3>{title}</h3><p>{text}</p>
-            <a className="more" href="#contact">{link || title}<img src={a('arrow-blue.svg')} width="20" height="20" alt="" /></a>
+            <a className="more" href={`/services/${slug(title)}`}>{link || title}<img src={a('arrow-blue.svg')} width="20" height="20" alt="" /></a>
           </article>
         ))}
       </div>

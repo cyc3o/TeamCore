@@ -3,6 +3,8 @@ import '@fontsource-variable/syne'
 import '@fontsource-variable/inter'
 import '@fontsource/montserrat/600.css'
 import './styles.css'
-import Home from './Home.jsx'
+import App from './App.jsx'
+import { catchLinks } from './router.jsx'
 
-createRoot(document.getElementById('root')).render(<Home />)
+catchLinks()
+createRoot(document.getElementById('root')).render(<App />)
