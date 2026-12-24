@@ -1,35 +1,30 @@
-import { Activity, Code, Database, Link2, Lock, RectangleHorizontal, RefreshCw, Spline, Users, Zap } from '../icons.js'
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
 import { Footer } from '../sections/Bottom.jsx'
-import { a } from '../data.js'
 import { industryDetails } from '../pagedata.js'
-import { Cells, Intro, PhotoList, SplitHead } from './parts.jsx'
+import { Intro, SplitHead } from './parts.jsx'
 import NotFound from './NotFound.jsx'
-
-// The wide photo, then the one beside the list.
-const photos = {
-  healthcare: ['/assets/pages/health-intro.webp', '/assets/pages/health-care.webp'],
-  education: [a('ind-edu.webp'), '/assets/pages/ind-context.webp'],
-  retail: [a('ind-retail.webp'), '/assets/pages/ind-real.webp'],
-  'real-estate': [a('ind-estate.webp'), '/assets/pages/ind-change.webp'],
-}
-const careIcons = [Lock, Users, Database, Activity]
+import { worlds } from './industry-detail/worlds.js'
+import ScreenOut from './industry-detail/ScreenOut.jsx'
+import Solutions from './industry-detail/Solutions.jsx'
+import Impact from './industry-detail/Impact.jsx'
+import CareLayers from './industry-detail/CareLayers.jsx'
+import './industry-detail/industry-detail.css'
 
 export default function IndustryDetail({ slug }) {
   const d = industryDetails[slug]
   if (!d) return <NotFound />
-  const [wide, side] = photos[slug]
+  const world = worlds[slug]
   return (
     <>
       <PageTop pic="products" className="nearer" trail={[['Industries', '/industries']]} crumb={d.name} title={d.title} lead={d.lead} />
-      <main>
+      <main className={`id-${slug}`} key={slug}>
         <section className="paper block">
           <div className="wrap">
             <Intro big eyebrow={d.intro.eyebrow} title={d.intro.title} lead={d.intro.body[0]}>
               {d.intro.body.slice(1).map((p) => <p key={p}>{p}</p>)}
             </Intro>
-            <img className="wide-photo low" src={wide} alt="" loading="lazy" />
+            <ScreenOut photo={world.wide} scene={world.scene} />
           </div>
         </section>
 
@@ -38,31 +33,25 @@ export default function IndustryDetail({ slug }) {
             <SplitHead small eyebrow="WHAT WE BUILD" title={d.buildTitle}>
               <p>{d.name} products designed to connect experiences, information and operations.</p>
             </SplitHead>
-            <Cells cols={3} className="roomy" items={d.build} icons={[Code, RectangleHorizontal, Link2, RefreshCw, Zap, Spline]} />
+            <Solutions items={d.build} art={world.solutions} />
           </div>
         </section>
 
         <section className="dark block">
           <div className="wrap">
             <SplitHead eyebrow="DESIGNED FOR IMPACT" title={d.outcomeTitle} />
-            <Cells tall className="apart" items={d.outcomes} />
+            <Impact items={d.outcomes} art={world.impacts} />
           </div>
         </section>
 
         <section className="cream block">
           <div className="wrap">
-            <SplitHead small eyebrow={d.care.eyebrow} title={d.care.title}><p>{d.care.text}</p></SplitHead>
-            <PhotoList photo={side}>
-              <ul className="ruled badges">{d.care.points.map((t, i) => {
-                const Icon = careIcons[i]
-                return <li key={t}><i><Icon size={18} /></i>{t}</li>
-              })}</ul>
-            </PhotoList>
+            <CareLayers care={d.care} icons={world.care} photo={world.side} />
           </div>
         </section>
 
         <Cta title={d.ctaTitle} action="Start a project" second="Explore all industries" secondHref="/industries"
-          text={`Tell us about your ${d.name.toLowerCase()} challenge, product vision or the opportunity you see.`} />
+          text={`Tell us about your ${d.name.toLowerCase()} challenge, product vision or the opportunity you\u00a0see.`} />
       </main>
       <Footer />
     </>
