@@ -3,6 +3,7 @@ import '@fontsource-variable/syne'
 import '@fontsource-variable/inter'
 import '@fontsource/montserrat/600.css'
 import './styles.css'
+import './pages.css'
 import App from './App.jsx'
 import { catchLinks } from './router.jsx'
 

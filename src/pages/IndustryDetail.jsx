@@ -1,59 +1,68 @@
-import { Check } from 'lucide-react'
+import { Activity, Code, Database, Link2, Lock, RectangleHorizontal, RefreshCw, Spline, Users, Zap } from 'lucide-react'
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
 import { Footer } from '../sections/Bottom.jsx'
-import { Process } from '../sections/Middle.jsx'
+import { a } from '../data.js'
 import { industryDetails } from '../pagedata.js'
-import { Cards, Lead, NumberCards, PlainCards } from './parts.jsx'
+import { Cells, Intro, PhotoList, SplitHead } from './parts.jsx'
 import NotFound from './NotFound.jsx'
+
+// The wide photo, then the one beside the list.
+const photos = {
+  healthcare: ['/assets/pages/health-intro.webp', '/assets/pages/health-care.webp'],
+  education: [a('ind-edu.webp'), '/assets/pages/ind-context.webp'],
+  retail: [a('ind-retail.webp'), '/assets/pages/ind-real.webp'],
+  'real-estate': [a('ind-estate.webp'), '/assets/pages/ind-change.webp'],
+}
+const careIcons = [Lock, Users, Database, Activity]
 
 export default function IndustryDetail({ slug }) {
   const d = industryDetails[slug]
   if (!d) return <NotFound />
+  const [wide, side] = photos[slug]
   return (
     <>
-      <PageTop pic="industries" crumb={d.name} title={d.title} lead={d.lead} />
+      <PageTop pic="products" className="nearer" trail={[['Industries', '/industries']]} crumb={d.name} title={d.title} lead={d.lead} />
       <main>
         <section className="paper block">
           <div className="wrap">
-            <Lead eyebrow={d.intro.eyebrow} title={d.intro.title}>
-              {d.intro.body.map((p) => <p key={p}>{p}</p>)}
-            </Lead>
+            <Intro big eyebrow={d.intro.eyebrow} title={d.intro.title} lead={d.intro.body[0]}>
+              {d.intro.body.slice(1).map((p) => <p key={p}>{p}</p>)}
+            </Intro>
+            <img className="wide-photo low" src={wide} alt="" loading="lazy" />
+          </div>
+        </section>
+
+        <section className="paper block joined">
+          <div className="wrap">
+            <SplitHead small eyebrow="WHAT WE BUILD" title={d.buildTitle}>
+              <p>{d.name} products designed to connect experiences, information and operations.</p>
+            </SplitHead>
+            <Cells cols={3} className="roomy" items={d.build} icons={[Code, RectangleHorizontal, Link2, RefreshCw, Zap, Spline]} />
+          </div>
+        </section>
+
+        <section className="dark block">
+          <div className="wrap">
+            <SplitHead eyebrow="DESIGNED FOR IMPACT" title={d.outcomeTitle} />
+            <Cells tall className="apart" items={d.outcomes} />
           </div>
         </section>
 
         <section className="cream block">
           <div className="wrap">
-            <Lead eyebrow="WHAT WE BUILD" title="Digital Solutions Across the Whole Journey.">
-              <p>Products designed to connect experiences, information and operations.</p>
-            </Lead>
-            <NumberCards items={d.build} />
+            <SplitHead small eyebrow={d.care.eyebrow} title={d.care.title}><p>{d.care.text}</p></SplitHead>
+            <PhotoList photo={side}>
+              <ul className="ruled badges">{d.care.points.map((t, i) => {
+                const Icon = careIcons[i]
+                return <li key={t}><i><Icon size={18} strokeWidth={1.8} /></i>{t}</li>
+              })}</ul>
+            </PhotoList>
           </div>
         </section>
 
-        <section className="dark glow block">
-          <div className="wrap">
-            <Lead eyebrow="DESIGNED FOR IMPACT" title="Technology That Supports Better Outcomes." />
-            <PlainCards items={d.outcomes} className="plain-cards four" />
-          </div>
-        </section>
-
-        <section className="lilac block">
-          <div className="wrap care">
-            <div>
-              <Lead eyebrow={d.care.eyebrow} title={d.care.title}>
-                <p>{d.care.text}</p>
-              </Lead>
-            </div>
-            <Cards className="care-list" items={d.care.points} render={(point, i) => (
-              <p key={point} style={{ '--i': i }}><i><Check size={16} /></i>{point}</p>
-            )} />
-          </div>
-        </section>
-
-        <Process />
-        <Cta title={`Ready to Build for ${d.name}?`} action="Start a project" second="Explore all industries" secondHref="/industries"
-          text="Tell us about the challenge, the people it affects and where you want to get to." />
+        <Cta title={d.ctaTitle} action="Start a project" second="Explore all industries" secondHref="/industries"
+          text={`Tell us about your ${d.name.toLowerCase()} challenge, product vision or the opportunity you see.`} />
       </main>
       <Footer />
     </>

@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
 import { Footer } from '../sections/Bottom.jsx'
+import { Eyebrow } from '../components/ui.jsx'
 import { roles } from '../pagedata.js'
-import { Cards, Lead } from './parts.jsx'
+import { Segments } from './parts.jsx'
 
 const teams = ['All teams', ...new Set(roles.map((r) => r.team))]
 
@@ -12,31 +14,27 @@ export default function Careers() {
   const shown = pick === teams[0] ? roles : roles.filter((r) => r.team === pick)
   return (
     <>
-      <PageTop pic="careers" crumb="Careers" title="Build software that matters."
+      <PageTop pic="careers" crumb="Careers" title={<>Build software that<br />matters.</>}
         lead="Join a software studio where strategy, design and engineering work together to solve meaningful problems." />
       <main>
         <section className="paper block">
           <div className="wrap">
-            <Lead eyebrow="EXPLORE BY TEAM" title="Find work that fits.">
-              <p>These role profiles describe the work we do. They aren't confirmed openings — write to us to ask about availability.</p>
-            </Lead>
-            <div className="chips" role="tablist" aria-label="Filter roles by team">
-              {teams.map((t) => (
-                <button key={t} role="tab" aria-selected={t === pick} className={t === pick ? 'on' : ''} onClick={() => setPick(t)}>{t}</button>
+            <div className="roles-head">
+              <Eyebrow>EXPLORE BY TEAM</Eyebrow><h2>Find work that fits.</h2>
+              <p>These sample role profiles describe the work we do. They aren't confirmed openings; contact us to ask about availability.</p>
+            </div>
+            <Segments items={teams} value={pick} onPick={setPick} label="Teams" />
+            <div className="roles">
+              {shown.map((r) => (
+                <a key={r.slug} href={`/careers/${r.slug}`}>
+                  <div><small>{r.team} · {r.focus}</small><h3>{r.title}</h3><p>{r.text}</p></div><ArrowUpRight size={22} />
+                </a>
               ))}
             </div>
-            <Cards className="role-list" items={shown} render={(r, i) => (
-              <a key={r.slug} className="role" href={`/careers/${r.slug}`} style={{ '--i': i }}>
-                <p className="meta">{r.team} · {r.focus}</p>
-                <h3>{r.title}</h3>
-                <p>{r.text}</p>
-                <span className="tech-go">See the role</span>
-              </a>
-            )} />
           </div>
         </section>
-        <Cta title="Couldn't find your role?" action="Send us your résumé" second=""
-          text="Share what you're hoping to do, and we'll be in touch when a match comes up." />
+        <Cta title="Couldn't Find Your Role?" action="Send us your résumé" second=""
+          text="Can't find the role you're looking for? Share what you're hoping to do, and we'll be in touch when a match comes up." />
       </main>
       <Footer />
     </>

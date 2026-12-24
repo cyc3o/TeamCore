@@ -1,8 +1,8 @@
 import { Button } from './ui.jsx'
 
-// The closing invitation, as the design has it: navy, 600 tall, words on the left.
+// The closing invitation: navy, words on the left, the Ryvont mark inside its rings on the right.
 export default function Cta({
-  title = 'Have an idea worth building?',
+  title = 'Have an Idea Worth Building?',
   text = "Let's turn your next big idea into something meaningful. Tell us what you're working on, and let's explore what's possible together.",
   action = 'Start a conversation',
   href = '/contact',
@@ -11,8 +11,8 @@ export default function Cta({
 }) {
   return (
     <section className="cta-band">
-      <span className="cta-art" aria-hidden="true"><i /><i /><i /></span>
       <div className="wrap">
+        <div className="cta-art" aria-hidden="true"><i /><i /><img src="/assets/pages/mark.svg" alt="" /></div>
         <h2>{title}</h2>
         <p>{text}</p>
         <div className="actions">

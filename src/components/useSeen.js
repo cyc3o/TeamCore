@@ -6,9 +6,11 @@ export const still = () => matchMedia('(prefers-reduced-motion: reduce)').matche
 export function useSeen(ref, threshold = 0.35, once = false) {
   const [seen, setSeen] = useState(false)
   useEffect(() => {
-    const view = new IntersectionObserver(([e]) => {
-      setSeen(e.isIntersecting)
-      if (once && e.isIntersecting) view.disconnect()
+    const view = new IntersectionObserver((entries) => {
+      // A fast scroll delivers several entries at once; the last one is current.
+      const on = once ? entries.some((e) => e.isIntersecting) : entries.at(-1).isIntersecting
+      setSeen(on)
+      if (once && on) view.disconnect()
     }, { threshold })
     view.observe(ref.current)
     return () => view.disconnect()

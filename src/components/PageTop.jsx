@@ -1,13 +1,17 @@
 import Nav from './Nav.jsx'
 
-// Every page opens the way the design does: a photo 600px tall, carried into
-// navy from the left and the bottom so the words sit on solid colour.
-export default function PageTop({ crumb, title, lead, pic = 'about', children }) {
+// Every page opens on the design's photo, 600 tall, with the words over it.
+// trail is the breadcrumb between Home and this page: [label, address] pairs.
+export default function PageTop({ crumb, trail = [], title, lead, pic = 'about', className = '', children }) {
   return (
-    <header className="page-top" id="top" style={{ '--pic': `url(/assets/pages/hero-${pic}.webp)` }}>
+    <header className={`page-top ${className}`} id="top" data-pic={pic} style={{ '--pic': `url(/assets/pages/hero-${pic}.webp)` }}>
       <Nav />
       <div className="wrap page-head">
-        <nav className="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true" /><b>{crumb}</b></nav>
+        <nav className="crumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          {trail.map(([label, href]) => <span key={href}><a href={href}>{label}</a></span>)}
+          <span><b>{crumb}</b></span>
+        </nav>
         <h1>{title}</h1>
         {lead && <p>{lead}</p>}
         {children}

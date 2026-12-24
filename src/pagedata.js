@@ -11,10 +11,10 @@ export const about = {
     ],
   },
   trust: [
-    ['We think beyond the brief', 'We look deeper than the initial requirements to understand your goals, identify opportunities and recommend solutions that make sense.'],
-    ['We take ownership', 'From planning to delivery, we approach every project with accountability, attention to detail and a commitment to quality.'],
-    ['We believe in collaboration', 'The best outcomes happen when people work together. We keep communication open and involve our partners throughout the journey.'],
-    ["We build for what's next", 'We create solutions with scalability, adaptability and long-term value in mind, so your technology can grow alongside your business.'],
+    ['We Think Beyond the Brief', 'We look deeper than the initial requirements to understand your goals, identify opportunities and recommend solutions that make sense.'],
+    ['We Take Ownership', 'From planning to delivery, we approach every project with accountability, attention to detail and a commitment to quality.'],
+    ['We Believe in Collaboration', 'The best outcomes happen when people work together. We keep communication open and involve our partners throughout the journey.'],
+    ["We Build for What's Next", 'We create solutions with scalability, adaptability and long-term value in mind, so your technology can grow alongside your business.'],
   ],
   milestones: [
     ['START', 'Where It Began', 'Ryvont was founded with a vision to help businesses turn ideas into practical, impactful software solutions.'],
@@ -35,10 +35,10 @@ export const about = {
 }
 
 export const difference = [
-  ['Business-first thinking', 'We start with your objectives and challenges to build solutions that serve a real purpose.'],
-  ['Collaborative approach', 'We keep you involved throughout the journey, making decisions together and maintaining clear communication.'],
-  ['Built for the long run', 'We consider scalability, maintainability and future opportunities from the beginning.'],
-  ['Quality at every step', 'We focus on thoughtful execution, reliable engineering and the details that make a difference.'],
+  ['Business-First Thinking', 'We start with your objectives and challenges to build solutions that serve a real purpose.'],
+  ['Collaborative Approach', 'We keep you involved throughout the journey, making decisions together and maintaining clear communication.'],
+  ['Built for the Long Run', 'We consider scalability, maintainability and future opportunities from the beginning.'],
+  ['Quality at Every Step', 'We focus on thoughtful execution, reliable engineering and the details that make a difference.'],
 ]
 
 // One entry per service. The slug is the address: /services/<slug>.
@@ -49,6 +49,7 @@ export const serviceDetails = {
     lead: "Your business shouldn't have to adapt to the limits of generic software. We build custom solutions shaped around your workflows, challenges and ambitions.",
     intro: {
       eyebrow: 'CUSTOM SOFTWARE SOLUTIONS',
+      point: "That's where custom software makes a difference.",
       title: 'Your Business Is Unique. Your Software Should Be Too.',
       body: [
         "Every business has its own processes, priorities and challenges. Off-the-shelf tools don't always provide the flexibility or functionality needed to support them.",
@@ -56,18 +57,18 @@ export const serviceDetails = {
       ],
     },
     capabilities: [
-      ['Enterprise software development', 'Build tailored enterprise systems that simplify complex operations, connect business processes and support organisational growth.'],
-      ['SaaS product development', 'Develop subscription software designed around your product vision, users and business model.'],
-      ['MVP development', 'Bring your core product idea to life with a focused first version that validates assumptions and gathers real feedback.'],
-      ['API development & integration', 'Connect applications, services and business systems to create smoother, more connected workflows.'],
-      ['Software modernisation', 'Improve existing applications with updated technology, better performance and architecture designed for future needs.'],
-      ['Custom web applications', 'Create platforms, portals, dashboards and business tools built to your specific requirements.'],
+      ['Enterprise Software Development', 'Build tailored enterprise systems that simplify complex operations, connect business processes and support organisational growth.'],
+      ['SaaS Product Development', 'Develop subscription software designed around your product vision, users and business model.'],
+      ['MVP Development', 'Bring your core product idea to life with a focused first version that validates assumptions and gathers real feedback.'],
+      ['API Development & Integration', 'Connect applications, services and business systems to create smoother, more connected workflows.'],
+      ['Software Modernisation', 'Improve existing applications with updated technology, better performance and architecture designed for future needs.'],
+      ['Custom Web Applications', 'Create platforms, portals, dashboards and business tools built to your specific requirements.'],
     ],
     advantages: [
-      ['Fits your workflow', 'Built around the way your business operates, instead of changing your processes to fit generic tools.'],
-      ['Grows with your business', 'Flexible solutions that evolve as your requirements, customers and operations expand.'],
-      ['Connects your systems', 'Brings your tools and platforms together to reduce disconnected workflows.'],
-      ['Gives you more control', 'Greater flexibility over functionality, integrations and the direction of your product.'],
+      ['Fits Your Workflow', 'Built around the way your business operates, instead of changing your processes to fit generic tools.'],
+      ['Grows with Your Business', 'Flexible solutions that evolve as your requirements, customers and operations expand.'],
+      ['Connects Your Systems', 'Brings your tools and platforms together to reduce disconnected workflows.'],
+      ['Gives You More Control', 'Greater flexibility over functionality, integrations and the direction of your product.'],
     ],
   },
   'ai-powered-software-solutions': {
@@ -76,6 +77,7 @@ export const serviceDetails = {
     lead: 'Intelligent products and automations that turn your data into faster decisions and a measurable advantage.',
     intro: {
       eyebrow: 'AI THAT DOES REAL WORK',
+      point: 'Start small, measure it, then widen it.',
       title: 'Start With the Decision, Not the Model.',
       body: [
         'The useful question is never which model to use. It is which decision takes too long today, and what would change if it took minutes instead.',
@@ -83,18 +85,18 @@ export const serviceDetails = {
       ],
     },
     capabilities: [
-      ['Workflow automation', 'Take the repeated, rule-shaped work off people and leave them the judgement calls.'],
-      ['Document and data extraction', 'Turn contracts, invoices and records into structured data your systems can use.'],
-      ['Assistants and copilots', 'Put retrieval and reasoning next to the work, grounded in your own content.'],
-      ['Forecasting and scoring', 'Rank, predict and prioritise so attention lands where it pays off.'],
-      ['Model integration', 'Connect hosted or open models to your product with evaluation and cost control in place.'],
-      ['Evaluation and guardrails', 'Measure quality before release and keep measuring it after.'],
+      ['Workflow Automation', 'Take the repeated, rule-shaped work off people and leave them the judgement calls.'],
+      ['Document and Data Extraction', 'Turn contracts, invoices and records into structured data your systems can use.'],
+      ['Assistants and Copilots', 'Put retrieval and reasoning next to the work, grounded in your own content.'],
+      ['Forecasting and Scoring', 'Rank, predict and prioritise so attention lands where it pays off.'],
+      ['Model Integration', 'Connect hosted or open models to your product with evaluation and cost control in place.'],
+      ['Evaluation and Guardrails', 'Measure quality before release and keep measuring it after.'],
     ],
     advantages: [
-      ['Grounded in your data', 'Answers come from your own content, with the source attached.'],
-      ['A person stays in charge', 'Automation proposes; your team decides where it matters.'],
-      ['Measured, not assumed', 'We agree what good looks like and test against it.'],
-      ['Costs you can predict', 'We size the model to the task and watch what each call costs.'],
+      ['Grounded in Your Data', 'Answers come from your own content, with the source attached.'],
+      ['A Person Stays in Charge', 'Automation proposes; your team decides where it matters.'],
+      ['Measured, Not Assumed', 'We agree what good looks like and test against it.'],
+      ['Costs You Can Predict', 'We size the model to the task and watch what each call costs.'],
     ],
   },
   'blockchain-web3-development': {
@@ -103,6 +105,7 @@ export const serviceDetails = {
     lead: 'Smart contracts, decentralised applications, wallet integrations and blockchain infrastructure, built with security and real-world usability in mind.',
     intro: {
       eyebrow: 'WEB3 & BLOCKCHAIN',
+      point: 'Safe contracts, and screens that explain themselves.',
       title: 'Build the Next Generation of Digital Products.',
       body: [
         'Web3 products live or die on two things: whether the contract is safe, and whether an ordinary person can use the thing without fear.',
@@ -110,18 +113,18 @@ export const serviceDetails = {
       ],
     },
     capabilities: [
-      ['Smart contract engineering', 'Contracts written for review, with tests that cover the paths that cost money.'],
-      ['Decentralised applications', 'Interfaces that make on-chain actions legible to people who are not developers.'],
-      ['Wallet & protocol integration', 'Connect wallets, chains and protocols without surprising the person signing.'],
-      ['Token and payment flows', 'Design issuance, transfers and fee handling around what the product actually needs.'],
-      ['Infrastructure & indexing', 'Nodes, indexers and storage that keep the product responsive.'],
-      ['Security-focused delivery', 'Threat modelling, internal review and an audit trail before anything goes live.'],
+      ['Smart Contract Engineering', 'Contracts written for review, with tests that cover the paths that cost money.'],
+      ['Decentralised Applications', 'Interfaces that make on-chain actions legible to people who are not developers.'],
+      ['Wallet & Protocol Integration', 'Connect wallets, chains and protocols without surprising the person signing.'],
+      ['Token and Payment Flows', 'Design issuance, transfers and fee handling around what the product actually needs.'],
+      ['Infrastructure & Indexing', 'Nodes, indexers and storage that keep the product responsive.'],
+      ['Security-Focused Delivery', 'Threat modelling, internal review and an audit trail before anything goes live.'],
     ],
     advantages: [
-      ['Security from the first commit', 'Not a final review. It shapes the design.'],
-      ['Readable on-chain logic', 'Contracts your own team and an auditor can follow.'],
-      ['Usable by normal people', 'Clear state, clear costs, clear consequences.'],
-      ['Chain-aware choices', 'We pick the network for the product, not for the headline.'],
+      ['Security from the First Commit', 'Not a final review. It shapes the design.'],
+      ['Readable On-Chain Logic', 'Contracts your own team and an auditor can follow.'],
+      ['Usable by Normal People', 'Clear state, clear costs, clear consequences.'],
+      ['Chain-Aware Choices', 'We pick the network for the product, not for the headline.'],
     ],
   },
   'web-application-development': {
@@ -130,6 +133,7 @@ export const serviceDetails = {
     lead: 'Web applications built with modern technology and clean, scalable architecture.',
     intro: {
       eyebrow: 'WEB APPLICATIONS',
+      point: 'Quick on day one. Still sensible a year later.',
       title: 'Speed Is a Feature. So Is Staying Up.',
       body: [
         'A web application is judged in the first second and then every day after. We build for both: a first paint that arrives quickly, and an architecture that still makes sense a year in.',
@@ -137,18 +141,18 @@ export const serviceDetails = {
       ],
     },
     capabilities: [
-      ['Product web apps', 'Dashboards, portals and tools that people use all day.'],
-      ['Design systems', 'A shared component library so screens stay consistent as the product grows.'],
-      ['Performance engineering', 'Budgets, measurement and the work that keeps pages quick on real devices.'],
+      ['Product Web Apps', 'Dashboards, portals and tools that people use all day.'],
+      ['Design Systems', 'A shared component library so screens stay consistent as the product grows.'],
+      ['Performance Engineering', 'Budgets, measurement and the work that keeps pages quick on real devices.'],
       ['Accessibility', 'Keyboard paths, semantics and contrast handled as part of the build.'],
-      ['API and data layers', 'Caching, pagination and error handling that hold up under load.'],
-      ['Testing and release', 'Automated checks and a pipeline that makes releases ordinary.'],
+      ['API and Data Layers', 'Caching, pagination and error handling that hold up under load.'],
+      ['Testing and Release', 'Automated checks and a pipeline that makes releases ordinary.'],
     ],
     advantages: [
-      ['Quick on real networks', 'Measured on the devices your users actually hold.'],
-      ['Built to be changed', 'Clear boundaries, so the next feature is not a rebuild.'],
-      ['Reliable under load', 'Caching and limits planned before the traffic arrives.'],
-      ['Consistent interface', 'One system behind every screen.'],
+      ['Quick on Real Networks', 'Measured on the devices your users actually hold.'],
+      ['Built to Be Changed', 'Clear boundaries, so the next feature is not a rebuild.'],
+      ['Reliable Under Load', 'Caching and limits planned before the traffic arrives.'],
+      ['Consistent Interface', 'One system behind every screen.'],
     ],
   },
   'hire-software-developers': {
@@ -157,6 +161,7 @@ export const serviceDetails = {
     lead: 'Vetted engineers who join your team quickly, with flexible engagement models and hands-on technical leadership.',
     intro: {
       eyebrow: 'DEDICATED TEAMS',
+      point: 'That understanding is what we bring to your team.',
       title: 'People Who Carry Context, Not Just Tickets.',
       body: [
         'Adding people to a team is easy. Adding people who understand why the product is the way it is takes longer, and that is the part we take seriously.',
@@ -164,18 +169,18 @@ export const serviceDetails = {
       ],
     },
     capabilities: [
-      ['Dedicated product teams', 'A standing team with its own lead, working to your roadmap.'],
-      ['Team extension', 'Individual engineers inside your existing team and process.'],
-      ['Technical leadership', 'Architecture, review and mentoring where you need the depth.'],
-      ['Discovery and shaping', 'Short engagements to turn a vague idea into a plan you can cost.'],
-      ['Handover and documentation', 'We write down what we learned, so it stays with you.'],
-      ['Flexible engagement', 'Scale the team with the work, not with the contract.'],
+      ['Dedicated Product Teams', 'A standing team with its own lead, working to your roadmap.'],
+      ['Team Extension', 'Individual engineers inside your existing team and process.'],
+      ['Technical Leadership', 'Architecture, review and mentoring where you need the depth.'],
+      ['Discovery and Shaping', 'Short engagements to turn a vague idea into a plan you can cost.'],
+      ['Handover and Documentation', 'We write down what we learned, so it stays with you.'],
+      ['Flexible Engagement', 'Scale the team with the work, not with the contract.'],
     ],
     advantages: [
-      ['Senior by default', 'No handoff to a junior bench after the pitch.'],
-      ['In your process', 'Your repository, your standards, your review.'],
-      ['Clear ownership', 'Someone is accountable for the outcome, not the hours.'],
-      ['Easy to scale back', 'The team grows and shrinks with the roadmap.'],
+      ['Senior by Default', 'No handoff to a junior bench after the pitch.'],
+      ['In Your Process', 'Your repository, your standards, your review.'],
+      ['Clear Ownership', 'Someone is accountable for the outcome, not the hours.'],
+      ['Easy to Scale Back', 'The team grows and shrinks with the roadmap.'],
     ],
   },
   'mobile-app-development': {
@@ -184,6 +189,7 @@ export const serviceDetails = {
     lead: 'Native-quality mobile products designed for the moments that matter most to your customers.',
     intro: {
       eyebrow: 'MOBILE PRODUCTS',
+      point: 'Good mobile software expects to be interrupted.',
       title: 'Built for a Phone in One Hand.',
       body: [
         'Mobile is not a smaller desktop. It is interrupted, offline sometimes, and held in one hand while something else is happening.',
@@ -192,17 +198,17 @@ export const serviceDetails = {
     },
     capabilities: [
       ['Native iOS and Android', 'Swift and Kotlin where the platform depth matters.'],
-      ['Cross-platform', 'React Native and Flutter when one codebase is the better trade.'],
-      ['Offline and sync', 'Work that keeps working when the signal does not.'],
-      ['Device integration', 'Camera, location, notifications and biometrics done properly.'],
-      ['Store release', 'Review, staged rollout and the paperwork around it.'],
-      ['Crash and performance', 'Monitoring from the first release, not the first complaint.'],
+      ['Cross-Platform', 'React Native and Flutter when one codebase is the better trade.'],
+      ['Offline and Sync', 'Work that keeps working when the signal does not.'],
+      ['Device Integration', 'Camera, location, notifications and biometrics done properly.'],
+      ['Store Release', 'Review, staged rollout and the paperwork around it.'],
+      ['Crash and Performance', 'Monitoring from the first release, not the first complaint.'],
     ],
     advantages: [
-      ['Feels native', 'Platform conventions respected, not approximated.'],
-      ['Launches fast', 'Measured cold starts, not just warm ones.'],
-      ['Survives bad networks', 'Queued work and honest state.'],
-      ['Ready for review', 'Store requirements handled before submission.'],
+      ['Feels Native', 'Platform conventions respected, not approximated.'],
+      ['Launches Fast', 'Measured cold starts, not just warm ones.'],
+      ['Survives Bad Networks', 'Queued work and honest state.'],
+      ['Ready for Review', 'Store requirements handled before submission.'],
     ],
   },
 }
@@ -210,24 +216,27 @@ export const serviceDetails = {
 // Each technology group becomes a card on /technologies and a page at /technologies/<slug>.
 export const techGroups = [
   { slug: 'frontend', name: 'Frontend Development', title: 'Interfaces Built for People.', text: 'We use modern frontend technology to create responsive, accessible and engaging digital experiences.', items: ['React', 'Next.js', 'Vue.js', 'Angular', 'TypeScript'] },
-  { slug: 'backend', name: 'Backend Development', title: 'Powering the Logic Behind Every Product.', text: 'Reliable application architecture, APIs and backend systems designed to handle complex business requirements.', items: ['Node.js', 'Python', 'Laravel', '.NET', 'Java'] },
+  { slug: 'backend', name: 'Backend Development', title: 'Powering the Logic Behind Every Product.', text: 'Reliable application architecture, APIs and backend systems designed to handle complex business requirements.', items: ['Node.js', 'Python', 'PHP', 'Laravel', '.NET', 'Java'] },
   { slug: 'mobile', name: 'Mobile Development', title: 'Experiences That Move With Your Users.', text: 'High-quality mobile applications with smooth performance and consistent experiences across devices.', items: ['React Native', 'Flutter', 'Swift', 'Kotlin'] },
   { slug: 'ai', name: 'AI & Machine Learning', title: 'Make Your Software More Intelligent.', text: 'Intelligent capabilities that help businesses automate processes, understand data and create smarter products.', items: ['Python', 'TensorFlow', 'PyTorch', 'OpenAI APIs'] },
   { slug: 'data', name: 'Database & Storage', title: 'A Strong Foundation for Your Data.', text: 'Organise, manage and access business data through reliable database and storage technology.', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Firebase'] },
-  { slug: 'web3', name: 'Blockchain & Web3', title: 'Decentralised Products Built for Real Use.', text: 'Secure smart contracts, decentralised applications, wallet experiences and protocol integrations.', items: ['Ethereum', 'Solidity', 'Web3.js', 'Chainlink', 'IPFS'] },
+  { slug: 'web3', name: 'Blockchain & Web3', title: 'Decentralised Products Built for Real Use.', text: 'Secure smart contracts, decentralised applications, wallet experiences and protocol integrations.', items: ['Ethereum', 'Solidity', 'Polygon', 'Web3.js', 'Chainlink', 'IPFS'] },
   { slug: 'cloud', name: 'Cloud & DevOps', title: 'Infrastructure Ready to Scale.', text: 'Build, deploy and manage applications with modern cloud infrastructure and development operations.', items: ['Google Cloud', 'Docker', 'Kubernetes', 'CI/CD'] },
 ]
 
 export const techApproach = [
-  ['Purpose-driven selection', 'Every technology decision starts with what your business needs to achieve.'],
-  ['Scalable architecture', 'We build with flexibility in mind, so your product can evolve as the business grows.'],
-  ['Modern engineering practices', 'Established practices that support performance, maintainability and reliability.'],
-  ['Connected ecosystems', 'We bring technologies together to create cohesive products and seamless experiences.'],
+  ['Purpose-Driven Selection', 'Every technology decision starts with what your business needs to achieve.'],
+  ['Scalable Architecture', 'We build with flexibility in mind, so your product can evolve as the business grows.'],
+  ['Modern Engineering Practices', 'Established practices that support performance, maintainability and reliability.'],
+  ['Connected Ecosystems', 'We bring technologies together to create cohesive products and seamless experiences.'],
 ]
 
 // Industry pages: /industries/<slug>.
 export const industryDetails = {
   healthcare: {
+    buildTitle: 'Digital Solutions Across the Care Ecosystem.',
+    outcomeTitle: 'Technology That Supports Better Health Experiences.',
+    ctaTitle: 'Ready to Build a Healthier Digital Experience?',
     name: 'Healthcare',
     title: 'Better Technology for More Connected Care.',
     lead: 'Healthcare software that helps providers, teams and patients reach the information and services they need.',
@@ -240,18 +249,18 @@ export const industryDetails = {
       ],
     },
     build: [
-      ['Digital health platforms', 'Applications built around clinical workflows and the people running them.'],
-      ['Patient experience', 'Interfaces that explain, reassure and ask for the right thing at the right time.'],
-      ['Health data & analytics', 'Make clinical and operational information easier to understand and act on.'],
-      ['System integration', 'Connect records, devices and third-party services into one working picture.'],
-      ['Secure health applications', 'Access, data handling and auditability designed in from the start.'],
-      ['Operational tools', 'Scheduling, documentation and the daily work behind the care.'],
+      ['Digital Health Platforms', 'Applications built around clinical workflows and the people running them.'],
+      ['Patient Experience', 'Interfaces that explain, reassure and ask for the right thing at the right time.'],
+      ['Health Data & Analytics', 'Make clinical and operational information easier to understand and act on.'],
+      ['System Integration', 'Connect records, devices and third-party services into one working picture.'],
+      ['Secure Health Applications', 'Access, data handling and auditability designed in from the start.'],
+      ['Operational Tools', 'Scheduling, documentation and the daily work behind the care.'],
     ],
     outcomes: [
-      ['More connected care', 'Bring people, processes and information together across the care journey.'],
-      ['Clearer experiences', 'Reduce friction for patients, practitioners and operational teams.'],
-      ['Useful data', 'Information that supports a decision rather than filling a report.'],
-      ['Ready to evolve', 'A foundation that adapts as services, teams and needs change.'],
+      ['More Connected Care', 'Bring people, processes and information together across the care journey.'],
+      ['Clearer Experiences', 'Reduce friction for patients, practitioners and operational teams.'],
+      ['Useful Data', 'Information that supports a decision rather than filling a report.'],
+      ['Ready to Evolve', 'A foundation that adapts as services, teams and needs change.'],
     ],
     care: {
       eyebrow: 'BUILT WITH CARE',
@@ -266,6 +275,9 @@ export const industryDetails = {
     },
   },
   education: {
+    buildTitle: 'Digital Solutions Across the Learning Journey.',
+    outcomeTitle: 'Technology That Supports Better Learning.',
+    ctaTitle: 'Ready to Build a Better Way to Learn?',
     name: 'Education',
     title: 'Learning Tools People Actually Want to Use.',
     lead: 'Platforms that are clear for students and simple for staff to run.',
@@ -278,18 +290,18 @@ export const industryDetails = {
       ],
     },
     build: [
-      ['Learning platforms', 'Courses, progress and assessment in one place.'],
-      ['Student experience', 'Clear paths through material on whatever device is at hand.'],
-      ['Administration tools', 'Enrolment, scheduling and reporting without the spreadsheet sprawl.'],
-      ['Content pipelines', 'Authoring and publishing that staff can run themselves.'],
+      ['Learning Platforms', 'Courses, progress and assessment in one place.'],
+      ['Student Experience', 'Clear paths through material on whatever device is at hand.'],
+      ['Administration Tools', 'Enrolment, scheduling and reporting without the spreadsheet sprawl.'],
+      ['Content Pipelines', 'Authoring and publishing that staff can run themselves.'],
       ['Integrations', 'Connect the systems a school or provider already depends on.'],
       ['Analytics', 'See where learners get stuck, early enough to help.'],
     ],
     outcomes: [
-      ['Less friction for learners', 'Fewer steps between arriving and learning.'],
-      ['Lighter load for staff', 'Routine administration handled by the software.'],
-      ['Evidence of progress', 'Reporting that reflects what really happened.'],
-      ['Room to grow', 'New cohorts and courses without a rebuild.'],
+      ['Less Friction for Learners', 'Fewer steps between arriving and learning.'],
+      ['Lighter Load for Staff', 'Routine administration handled by the software.'],
+      ['Evidence of Progress', 'Reporting that reflects what really happened.'],
+      ['Room to Grow', 'New cohorts and courses without a rebuild.'],
     ],
     care: {
       eyebrow: 'BUILT WITH CARE',
@@ -304,6 +316,9 @@ export const industryDetails = {
     },
   },
   retail: {
+    buildTitle: 'Digital Solutions Across the Store.',
+    outcomeTitle: 'Technology That Supports Better Shopping.',
+    ctaTitle: 'Ready to Build for Your Busiest Day?',
     name: 'Retail',
     title: 'Commerce That Holds Up at Peak.',
     lead: 'Commerce, inventory and customer experiences that stay reliable when demand spikes.',
@@ -316,18 +331,18 @@ export const industryDetails = {
       ],
     },
     build: [
-      ['Commerce platforms', 'Storefronts and checkout built around the catalogue you really have.'],
-      ['Inventory and fulfilment', 'One honest picture of stock across channels.'],
-      ['Point of sale integration', 'Shop and online working from the same data.'],
-      ['Customer experience', 'Accounts, orders and returns that answer the question before support does.'],
-      ['Pricing and promotions', 'Rules the commercial team can run without a release.'],
+      ['Commerce Platforms', 'Storefronts and checkout built around the catalogue you really have.'],
+      ['Inventory and Fulfilment', 'One honest picture of stock across channels.'],
+      ['Point of Sale Integration', 'Shop and online working from the same data.'],
+      ['Customer Experience', 'Accounts, orders and returns that answer the question before support does.'],
+      ['Pricing and Promotions', 'Rules the commercial team can run without a release.'],
       ['Analytics', 'What sold, what did not, and what to do about it.'],
     ],
     outcomes: [
-      ['Survives the peak', 'Capacity planned for the busiest hour of the year.'],
-      ['Stock you can trust', 'Fewer oversells, fewer apologies.'],
-      ['Faster checkout', 'Fewer steps between wanting it and buying it.'],
-      ['Teams in control', 'Merchandising changes without engineering.'],
+      ['Survives the Peak', 'Capacity planned for the busiest hour of the year.'],
+      ['Stock You Can Trust', 'Fewer oversells, fewer apologies.'],
+      ['Faster Checkout', 'Fewer steps between wanting it and buying it.'],
+      ['Teams in Control', 'Merchandising changes without engineering.'],
     ],
     care: {
       eyebrow: 'BUILT WITH CARE',
@@ -342,6 +357,9 @@ export const industryDetails = {
     },
   },
   'real-estate': {
+    buildTitle: 'Digital Solutions Across the Property Journey.',
+    outcomeTitle: 'Technology That Supports Better Decisions.',
+    ctaTitle: 'Ready to Build a Clearer Property Experience?',
     name: 'Real Estate',
     title: 'Listings, Deals and Property Operations in One Flow.',
     lead: 'Bring listing, transaction and property operations into one reliable workflow.',
@@ -354,18 +372,18 @@ export const industryDetails = {
       ],
     },
     build: [
-      ['Listing platforms', 'Search, media and enquiry handling that respects the inventory.'],
-      ['Transaction management', 'Every step of a deal, with its documents attached.'],
-      ['Property operations', 'Maintenance, tenancy and the daily running of a portfolio.'],
-      ['Document workflows', 'Collection, review and signature without the email chain.'],
-      ['Portal integrations', 'Syndication to the channels that bring the enquiries.'],
+      ['Listing Platforms', 'Search, media and enquiry handling that respects the inventory.'],
+      ['Transaction Management', 'Every step of a deal, with its documents attached.'],
+      ['Property Operations', 'Maintenance, tenancy and the daily running of a portfolio.'],
+      ['Document Workflows', 'Collection, review and signature without the email chain.'],
+      ['Portal Integrations', 'Syndication to the channels that bring the enquiries.'],
       ['Reporting', 'Portfolio performance the owner can read.'],
     ],
     outcomes: [
-      ['Fewer stalled deals', 'The next action is always visible.'],
-      ['One source of truth', 'Documents and status in the same place.'],
-      ['Less manual chasing', 'Reminders the software sends, not a person.'],
-      ['Clearer reporting', 'Numbers that match the records behind them.'],
+      ['Fewer Stalled Deals', 'The next action is always visible.'],
+      ['One Source of Truth', 'Documents and status in the same place.'],
+      ['Less Manual Chasing', 'Reminders the software sends, not a person.'],
+      ['Clearer Reporting', 'Numbers that match the records behind them.'],
     ],
     care: {
       eyebrow: 'BUILT WITH CARE',
@@ -382,17 +400,20 @@ export const industryDetails = {
 }
 
 export const industryApproach = [
-  ['Understand the context', 'We learn the workflows, regulations and people that shape your industry.'],
-  ['Design for real work', 'We build around the decisions and tasks users face every day.'],
-  ['Engineer for change', 'We create adaptable foundations that can evolve with your market.'],
+  ['Understand the Context', 'We learn the workflows, regulations and people that shape your industry.'],
+  ['Design for Real Work', 'We build around the decisions and tasks users face every day.'],
+  ['Engineer for Change', 'We create adaptable foundations that can evolve with your market.'],
 ]
 
-export const blogCategories = ['All articles', 'Product engineering', 'Artificial intelligence', 'Strategy', 'User experience', 'Engineering']
+export const blogCategories = ['All Articles', 'Product Engineering', 'Artificial Intelligence', 'Strategy', 'User Experience', 'Engineering', 'Collaboration']
 
 export const articles = [
   {
     slug: 'mvp-to-scalable-product',
-    category: 'Product engineering',
+    photo: 'post-mvp',
+    pointsTitle: 'Decisions That Preserve Momentum',
+    final: ['Leave the Right Doors Open.', 'You do not need to predict the final shape of the product. You need a clear view of the next meaningful stage and a foundation that can adapt when new evidence arrives.'],
+    category: 'Product Engineering',
     read: '8 min read',
     cover: 'post-1.webp',
     title: 'From MVP to Scalable Product: The Decisions That Matter',
@@ -401,12 +422,12 @@ export const articles = [
     body: [
       ['', 'An MVP is built to answer a focused question: does this solve a problem people care about? When the answer becomes yes, the next challenge arrives quickly. The product needs to support more users, more workflows and higher expectations without losing the speed that made early progress possible.'],
       ['', 'This transition is where product and engineering decisions compound. Shortcuts that were sensible in validation can become sources of friction at scale. The goal is not to over-engineer the first release. It is to recognise which decisions are easy to reverse and which ones will shape the product for years.'],
-      ['Scale the learning before the technology', 'Teams often respond to early traction by immediately planning for scale. But the first priority should be scaling what the team knows. Which workflows drive repeat use? Where do users struggle? Which assumptions have evidence behind them, and which are still guesses?'],
+      ['Scale the Learning Before the Technology', 'Teams often respond to early traction by immediately planning for scale. But the first priority should be scaling what the team knows. Which workflows drive repeat use? Where do users struggle? Which assumptions have evidence behind them, and which are still guesses?'],
       ['', 'A strong product roadmap connects those insights to technical investment. Capacity, reliability and architecture should grow in response to real patterns, not imagined complexity.'],
-      ['Separate the foundation from the features', 'As a product expands, boundaries matter. Clear separation between core logic, integrations and data creates room for each part of the product to evolve. This does not require a complex distributed architecture. A well-structured application is often the most effective starting point.'],
+      ['Separate the Foundation from the Features', 'As a product expands, boundaries matter. Clear separation between core logic, integrations and data creates room for each part of the product to evolve. This does not require a complex distributed architecture. A well-structured application is often the most effective starting point.'],
       ['', "The best architecture is one the team can understand and operate confidently. It should match the product's actual needs, the capabilities of the people building it, and the pace at which the business needs to move."],
-      ['Treat reliability as a product experience', 'Users may never see monitoring dashboards or deployment pipelines, but they experience the outcome of those investments every day. A product that feels fast, available and trustworthy creates confidence. Reliability is not only an engineering metric; it is part of the brand promise.'],
-      ['Build for the team you are becoming', 'Product scale also means team scale. Conventions that lived in one person\u2019s head need to become shared practices. Clear documentation, consistent code review, thoughtful ownership and a visible decision history make it easier for new people to contribute without slowing everyone else down.'],
+      ['Treat Reliability as a Product Experience', 'Users may never see monitoring dashboards or deployment pipelines, but they experience the outcome of those investments every day. A product that feels fast, available and trustworthy creates confidence. Reliability is not only an engineering metric; it is part of the brand promise.'],
+      ['Build for the Team You Are Becoming', 'Product scale also means team scale. Conventions that lived in one person\u2019s head need to become shared practices. Clear documentation, consistent code review, thoughtful ownership and a visible decision history make it easier for new people to contribute without slowing everyone else down.'],
     ],
     points: [
       'Keep the product architecture modular enough to change without a full rebuild.',
@@ -417,7 +438,8 @@ export const articles = [
   },
   {
     slug: 'where-ai-creates-real-value',
-    category: 'Artificial intelligence',
+    photo: 'post-ai',
+    category: 'Artificial Intelligence',
     read: '6 min read',
     cover: 'post-2.webp',
     title: 'Where AI Creates Real Value in a Digital Product',
@@ -425,10 +447,10 @@ export const articles = [
     quote: 'Automation earns its place when it removes a wait, not when it removes a person.',
     body: [
       ['', 'Most AI features that disappoint were added to a product because the technology was available, not because a specific piece of work was slow, repetitive or error-prone. Starting from the model is the wrong end of the problem.'],
-      ['Start with the wait', 'Find the point where someone is waiting: for a document to be read, a record to be matched, a draft to be written, a decision to be prioritised. That wait is measurable, and anything that shortens it is worth something to the business.'],
-      ['Keep the person in the loop where it counts', 'The strongest pattern is still proposal and approval. The system does the gathering and the drafting; a person makes the call where being wrong is expensive. Users trust that arrangement, and it gives you a steady stream of corrections to learn from.'],
-      ['Ground the answer in your own content', 'General knowledge is rarely the differentiator. What matters is your policies, your records, your history. Retrieval over your own content, with the source attached to the answer, turns a plausible response into a checkable one.'],
-      ['Decide what good looks like before you ship', 'Write down the cases the feature must get right, and measure against them before release and after. Without that, every change is a guess and every complaint is a surprise.'],
+      ['Start with the Wait', 'Find the point where someone is waiting: for a document to be read, a record to be matched, a draft to be written, a decision to be prioritised. That wait is measurable, and anything that shortens it is worth something to the business.'],
+      ['Keep the Person in the Loop Where It Counts', 'The strongest pattern is still proposal and approval. The system does the gathering and the drafting; a person makes the call where being wrong is expensive. Users trust that arrangement, and it gives you a steady stream of corrections to learn from.'],
+      ['Ground the Answer in Your Own Content', 'General knowledge is rarely the differentiator. What matters is your policies, your records, your history. Retrieval over your own content, with the source attached to the answer, turns a plausible response into a checkable one.'],
+      ['Decide What Good Looks Like Before You Ship', 'Write down the cases the feature must get right, and measure against them before release and after. Without that, every change is a guess and every complaint is a surprise.'],
     ],
     points: [
       'Pick one workflow with a measurable wait, not a general assistant.',
@@ -439,6 +461,7 @@ export const articles = [
   },
   {
     slug: 'choosing-a-technology-stack',
+    photo: 'post-stack',
     category: 'Strategy',
     read: '7 min read',
     cover: 'post-3.webp',
@@ -447,10 +470,10 @@ export const articles = [
     quote: 'Choose the boring option for the parts you cannot afford to rewrite.',
     body: [
       ['', 'Technology choices are easy to make for the wrong reasons: a conference talk, a benchmark, a preference carried over from a previous job. The cost of those reasons arrives later, usually when the person who made the choice has moved on.'],
-      ['Match the stack to the team', "A technology the team already understands will almost always outperform a theoretically better one they are learning on a deadline. Capability is part of the architecture."],
-      ['Separate the reversible from the permanent', 'A component library can be swapped in a quarter. A data model, an authentication approach or a hosting arrangement will outlive several of them. Spend the deliberation where reversal is expensive.'],
-      ['Prefer the well-worn path', 'For the foundations, popularity is a feature. It means documentation, hiring, security updates and an answer when something breaks at an inconvenient hour.'],
-      ['Leave room to change your mind', 'Clear boundaries between parts of the system are what make a later change possible. The point is not to predict the future correctly; it is to keep the cost of being wrong low.'],
+      ['Match the Stack to the Team', "A technology the team already understands will almost always outperform a theoretically better one they are learning on a deadline. Capability is part of the architecture."],
+      ['Separate the Reversible from the Permanent', 'A component library can be swapped in a quarter. A data model, an authentication approach or a hosting arrangement will outlive several of them. Spend the deliberation where reversal is expensive.'],
+      ['Prefer the Well-Worn Path', 'For the foundations, popularity is a feature. It means documentation, hiring, security updates and an answer when something breaks at an inconvenient hour.'],
+      ['Leave Room to Change Your Mind', 'Clear boundaries between parts of the system are what make a later change possible. The point is not to predict the future correctly; it is to keep the cost of being wrong low.'],
     ],
     points: [
       'Write down the decision and the reason, not just the choice.',
@@ -461,6 +484,7 @@ export const articles = [
   },
   {
     slug: 'strong-product-partnership',
+    photo: 'post-partner',
     category: 'Collaboration',
     read: '5 min read',
     cover: 'post-1.webp',
@@ -469,10 +493,10 @@ export const articles = [
     quote: 'The health of a partnership shows in how quickly bad news travels.',
     body: [
       ['', 'Every engagement starts with goodwill. What separates the ones that work is a set of unglamorous habits that hold up when something goes wrong.'],
-      ['Bad news arrives early', 'A slipped estimate raised in week two is a planning problem. The same slip raised in week eight is a credibility problem. Partnerships that work make it safe to say so immediately.'],
-      ['Decisions have owners', 'Open questions without a named owner quietly become delays. Each one should have a person and a date, visible to both sides.'],
-      ['Working software, often', 'Status reports describe progress. Running software demonstrates it. Short cycles with something to look at keep the conversation grounded in what exists.'],
-      ['The handover is planned, not improvised', 'Documentation, access and context should be transferred throughout, so the end of an engagement is an event on a calendar rather than a scramble.'],
+      ['Bad News Arrives Early', 'A slipped estimate raised in week two is a planning problem. The same slip raised in week eight is a credibility problem. Partnerships that work make it safe to say so immediately.'],
+      ['Decisions Have Owners', 'Open questions without a named owner quietly become delays. Each one should have a person and a date, visible to both sides.'],
+      ['Working Software, Often', 'Status reports describe progress. Running software demonstrates it. Short cycles with something to look at keep the conversation grounded in what exists.'],
+      ['The Handover is Planned, not Improvised', 'Documentation, access and context should be transferred throughout, so the end of an engagement is an event on a calendar rather than a scramble.'],
     ],
     points: [
       'Agree how disagreement gets raised, before you need it.',
@@ -483,7 +507,8 @@ export const articles = [
   },
   {
     slug: 'design-system-as-a-product',
-    category: 'User experience',
+    photo: 'post-system',
+    category: 'User Experience',
     read: '6 min read',
     cover: 'post-2.webp',
     title: 'Why Your Design System Should Be Treated Like a Product',
@@ -491,10 +516,10 @@ export const articles = [
     quote: 'If nobody is responsible for the design system, everybody quietly works around it.',
     body: [
       ['', 'Design systems fail in a predictable way. They launch with enthusiasm, drift as deadlines arrive, and end up as one of several competing sources of truth.'],
-      ['It has users, so talk to them', 'The users are the designers and engineers building screens. If adopting a component is slower than writing one, they will write one, and they will be right to.'],
-      ['It needs an owner and a version', 'Someone has to decide what goes in, what breaks and when. Versioned releases and a changelog turn a shared folder into something a team can depend on.'],
-      ['Document the decision, not just the component', 'The valuable part is often why a pattern exists and when not to use it. That is what stops the system being re-litigated every quarter.'],
-      ['Measure adoption', 'Count where the system is used and where it is bypassed. The bypasses are the roadmap.'],
+      ['It Has Users, So Talk to Them', 'The users are the designers and engineers building screens. If adopting a component is slower than writing one, they will write one, and they will be right to.'],
+      ['It Needs an Owner and a Version', 'Someone has to decide what goes in, what breaks and when. Versioned releases and a changelog turn a shared folder into something a team can depend on.'],
+      ['Document the Decision, not Just the Component', 'The valuable part is often why a pattern exists and when not to use it. That is what stops the system being re-litigated every quarter.'],
+      ['Measure Adoption', 'Count where the system is used and where it is bypassed. The bypasses are the roadmap.'],
     ],
     points: [
       'Give the system a named owner and a release cadence.',
@@ -505,6 +530,7 @@ export const articles = [
   },
   {
     slug: 'secure-software-without-slowing-down',
+    photo: 'post-secure',
     category: 'Engineering',
     read: '6 min read',
     cover: 'post-3.webp',
@@ -513,10 +539,10 @@ export const articles = [
     quote: 'The secure way has to also be the easy way, or it will not be the way.',
     body: [
       ['', 'The usual complaint about security is that it slows delivery. Often what slows delivery is reviewing security late, when the findings require rework rather than a decision.'],
-      ['Decide the risks once, early', 'A short threat-modelling conversation at design time costs an hour and removes whole categories of late surprise.'],
-      ['Automate the checks that never need judgement', 'Dependency scanning, secret detection and static analysis belong in the pipeline, where they fail fast and cost nothing to re-run.'],
-      ['Make the safe path the default', 'Templates, shared libraries and sensible defaults do more for security than any policy document. If the correct approach is also the quickest, it wins.'],
-      ['Keep an honest record', 'Logging who did what, and being able to answer that question later, is the difference between an incident and a crisis.'],
+      ['Decide the Risks Once, Early', 'A short threat-modelling conversation at design time costs an hour and removes whole categories of late surprise.'],
+      ['Automate the Checks That Never Need Judgement', 'Dependency scanning, secret detection and static analysis belong in the pipeline, where they fail fast and cost nothing to re-run.'],
+      ['Make the Safe Path the Default', 'Templates, shared libraries and sensible defaults do more for security than any policy document. If the correct approach is also the quickest, it wins.'],
+      ['Keep an Honest Record', 'Logging who did what, and being able to answer that question later, is the difference between an incident and a crisis.'],
     ],
     points: [
       'Model the threats at design time, not at review time.',
@@ -529,26 +555,26 @@ export const articles = [
 
 export const faqPage = {
   categories: [
-    ['General questions', [
+    ['General Questions', [
       ['What does Ryvont do?', 'We help businesses turn ideas into reliable digital solutions. We work across custom software development, web and mobile applications, SaaS platforms and other technology shaped around what the business actually needs.'],
       ['What makes Ryvont different from other software companies?', 'You work directly with senior strategists, designers and engineers, and we tie every technical decision to the outcome it should move. We would rather tell you something is a bad idea early than build it quietly.'],
       ['Which industries do you work with?', 'Healthcare, education, retail, real estate, fintech, SaaS and emerging technology. The common thread is a meaningful problem and a commitment to quality rather than a particular sector.'],
       ['Where is Ryvont based, and who do you work with?', 'We work with businesses in the USA and beyond, from early-stage teams to established organisations modernising what they already run.'],
     ]],
-    ['Services & solutions', [
+    ['Services & Solutions', [
       ['What types of software do you develop?', 'Custom business software, web applications, mobile apps, SaaS platforms, AI-powered features and Web3 products, along with the integrations that connect them to what you already use.'],
       ['Can you help turn an idea into a fully developed product?', 'Yes. We can support the whole journey: shaping the idea, designing it, building the first release and continuing after launch.'],
       ['Can you improve or modernise an existing application?', 'Yes. We often start by reading what exists, agreeing what is worth keeping and improving it in stages rather than rewriting everything at once.'],
       ['Do you provide both design and development?', 'Yes. Design and engineering sit on the same team here, which is why screens tend to survive contact with the code.'],
     ]],
-    ['Project & collaboration', [
+    ['Project & Collaboration', [
       ['How does your development process work?', 'Discovery and requirements, then strategy and architecture, then design and development in short cycles with working software you can see throughout.'],
       ['How long does it take to complete a project?', 'A focused first release usually takes a few months. We agree on milestones before work starts so the schedule is something you can hold us to.'],
       ['How much does it cost to develop custom software?', 'It depends on scope. After a short discovery conversation we give you an estimate with the assumptions written down, so you can see what would change it.'],
       ['How do we stay updated throughout the project?', 'Short, regular cycles with something running to look at, a shared view of what is in progress, and bad news raised the week it happens.'],
       ['Can we work with your team on a long-term basis?', 'Yes. Many partnerships continue past the first release as a standing team, with the size adjusted to the roadmap.'],
     ]],
-    ['Support & maintenance', [
+    ['Support & Maintenance', [
       ['Do you provide support after the product launches?', 'Yes. We can stay on for fixes, monitoring and new features, with the level of cover agreed in advance.'],
       ['Can you integrate new features into an existing product?', 'Yes, including products we did not originally build. We start by understanding the existing architecture before adding to it.'],
       ['Will I own the software developed for my business?', 'Yes. You own the code, the repository and the documentation that comes with it.'],
@@ -574,7 +600,7 @@ export const roles = [
       'A working understanding of wallets, gas, and the ways a transaction can fail.',
       'The habit of writing tests for the expensive cases, not the easy ones.',
     ],
-    nice: ['Experience with more than one chain.', 'Open-source contributions we can read.'],
+    nice: ['Experience with More Than One Chain.', 'Open-source contributions we can read.'],
   },
   {
     slug: 'frontend-engineer',
@@ -593,7 +619,7 @@ export const roles = [
       'A strong grasp of semantic HTML, responsive CSS and keyboard accessibility.',
       'Comfort integrating APIs, testing user interactions and explaining technical trade-offs.',
     ],
-    nice: ['Experience with design systems.', 'An eye for performance on real devices.'],
+    nice: ['Experience with Design Systems.', 'An eye for performance on real devices.'],
   },
   {
     slug: 'product-designer',
@@ -612,7 +638,7 @@ export const roles = [
       'Comfort designing states, edge cases and the unglamorous screens.',
       'The ability to work closely with engineers throughout, not at a handoff.',
     ],
-    nice: ['Experience in a regulated or data-heavy domain.', 'Writing skills for interface copy.'],
+    nice: ['Experience in a Regulated or Data-heavy Domain.', 'Writing skills for interface copy.'],
   },
   {
     slug: 'quality-engineer',
@@ -631,6 +657,100 @@ export const roles = [
       'A clear way of describing risk and what was and was not covered.',
       'Comfort working inside a delivery team rather than as a gate at the end.',
     ],
-    nice: ['Performance or security testing experience.', 'CI pipeline experience.'],
+    nice: ['Performance or Security Testing Experience.', 'CI pipeline experience.'],
   },
 ]
+
+// Why a well-chosen stack pays off; shown on every technology page.
+export const techWhy = [
+  ['Reusable Components', 'Create consistent experiences while making development and future updates more efficient.'],
+  ['Flexible Architecture', 'Adapt your application to changing requirements and expanding product features.'],
+  ['Interactive Experiences', 'Deliver responsive products that make complex work easier to do.'],
+  ['Maintainable Codebase', 'Support long-term product development with organised, well-tested code.'],
+]
+
+// The rest of each technology page: /technologies/<slug>.
+export const techPages = {
+  frontend: {
+    short: 'FRONTEND', title: 'Flexible Development. Exceptional User Experiences.', lead: 'The frontend is the part of your product people actually touch.',
+    body: ['Reusable components and a flexible architecture make a strong foundation for modern web applications.', 'We use them to create responsive, maintainable and performance-focused products that feel effortless to use.'],
+    build: [['Custom Web Interfaces', 'Tailored interfaces built around your workflows and user needs.'], ['Frontend Modernization', 'Improve existing applications with updated architecture and reusable components.'], ['Interactive User Interfaces', 'Responsive interfaces with dynamic components and smooth interactions.'], ['Performance Optimization', 'Improve responsiveness and loading through thoughtful implementation.'], ['API Integration', 'Connect your interface with backend services and third-party platforms.'], ['Design Systems', 'Shared components that keep every screen consistent as the product grows.']],
+    questions: [['Which framework should we use?', 'It depends on your product and your team. React and Next.js suit most web products; Vue.js and Angular are strong choices when your team already works in them.'], ['Can you modernize an existing frontend?', 'Yes. We usually work screen by screen, so the product keeps running while it improves.'], ['Do you handle accessibility?', 'Yes. Keyboard paths, semantics and contrast are part of the build rather than a later fix.'], ['Can you work with our design team?', 'Yes. We can build from your designs, or provide design and development together.']],
+  },
+  backend: {
+    short: 'BACKEND', title: 'Reliable Systems. Clear Business Logic.', lead: 'The backend is where your product keeps its promises.',
+    body: ['Well-structured services and APIs make complex business rules easier to change and safer to run.', 'We build them to be readable, tested and observable, so problems surface early.'],
+    build: [['API Development', 'Clear, documented interfaces for your web, mobile and partner products.'], ['System Modernization', 'Move older systems forward in stages, without stopping the business.'], ['Business Platforms', 'Internal systems shaped around the way your teams work.'], ['Performance Engineering', 'Find the slow paths, fix them and keep measuring.'], ['Third-Party Integration', 'Connect payments, identity and the services you already use.'], ['Background Processing', 'Queues and scheduled work that recover when something fails.']],
+    questions: [['Which backend language is best?', 'The one your team can operate with confidence, provided it fits the workload. We help you weigh both.'], ['Do we need microservices?', 'Often not. A well-structured single application is usually the better starting point.'], ['Can you work with our existing database?', 'Yes. We start by understanding the current data and improve it in stages.'], ['How do you handle security?', 'Access, data handling and risk are considered from the first design conversation.']],
+  },
+  mobile: {
+    short: 'MOBILE', title: 'Made for the Device. Built for the Moment.', lead: 'Mobile products are used in short, interrupted moments.',
+    body: ['Native and cross-platform tools each have their place, and the right choice depends on the product.', 'We design for real devices, real networks and the way people actually hold a phone.'],
+    build: [['Native Applications', 'Swift and Kotlin apps where platform depth matters.'], ['App Modernization', 'Bring older apps up to date with current platform standards.'], ['Cross-Platform Products', 'One codebase for iOS and Android with React Native or Flutter.'], ['Performance Optimization', 'Faster launches and smoother scrolling on everyday devices.'], ['Device Integration', 'Camera, location, notifications and biometrics.'], ['Offline Experiences', 'Work that continues when the connection does not.']],
+    questions: [['Native or cross-platform?', 'Cross-platform suits most products. Native makes sense when you rely heavily on device features or platform-specific design.'], ['Do you handle store submission?', 'Yes. We prepare the listing, the review and a staged release.'], ['Can you take over an existing app?', 'Yes. We begin with a review of the code, the crashes and the release process.'], ['Can the app work offline?', 'Yes, when it is planned from the start. We design the sync behaviour with you.']],
+  },
+  ai: {
+    short: 'AI', title: 'Useful Intelligence. Measured Results.', lead: 'AI earns its place when it improves a decision or removes a repeated task.',
+    body: ['Modern models can read, classify, predict and summarise at a scale people cannot.', 'We ground them in your data, measure their quality and keep people in control where it matters.'],
+    build: [['AI Assistants', 'Answers grounded in your own content, with sources attached.'], ['Workflow Automation', 'Take repeated steps off people and leave them the judgement.'], ['Document Understanding', 'Turn contracts, invoices and records into structured data.'], ['Prediction and Scoring', 'Rank and forecast so attention lands where it counts.'], ['Model Integration', 'Connect hosted or open models to your existing product.'], ['Quality Evaluation', 'Test the results before release and keep testing after.']],
+    questions: [['Do we need our own model?', 'Rarely at the start. An existing model connected to your data usually answers the question first.'], ['Is our data safe?', 'We agree what leaves your systems, where it goes and how long it is kept before anything is built.'], ['How do you measure quality?', 'We define what a good answer looks like with you, then test against real examples.'], ['What does it cost to run?', 'It depends on volume and model size. We estimate it early and monitor it in use.']],
+  },
+  data: {
+    short: 'DATA', title: 'Well-Organised Data. Better Decisions.', lead: 'Almost everything your product does depends on its data.',
+    body: ['The right storage makes information quick to find and hard to lose.', 'We choose and design it around how your product reads, writes and grows.'],
+    build: [['Data Modelling', 'Structures that reflect how your business really works.'], ['Database Migration', 'Move data safely, with checks and a way back.'], ['Reporting Views', 'Information shaped for the people who need to act on it.'], ['Query Optimization', 'Find the slow queries and make them quick.'], ['Data Integration', 'Bring separate sources into one dependable picture.'], ['Backup and Recovery', 'Restores that are tested, not only scheduled.']],
+    questions: [['Relational or document database?', 'Relational is the safer default. A document database helps when the shape of the data varies widely.'], ['Can you migrate us without downtime?', 'Often, yes. We run old and new side by side where the system allows it.'], ['Can you speed up our current database?', 'Usually. Indexes, queries and caching solve many problems before a migration is needed.'], ['Do you set up backups?', 'Yes, and we rehearse restoring them.']],
+  },
+  web3: {
+    short: 'WEB3', title: 'Secure Contracts. Understandable Products.', lead: 'A Web3 product has to be safe, and people have to be able to use it.',
+    body: ['Smart contracts, wallets and protocols open new kinds of products when they are built with care.', 'We write contracts to be reviewed, and interfaces that explain what is about to happen.'],
+    build: [['Decentralized Applications', 'Clear interfaces for on-chain products.'], ['Contract Upgrades', 'Plan and carry out changes to live protocols with care.'], ['Wallet Experiences', 'Connection and signing flows that people understand.'], ['Gas Optimization', 'Lower transaction costs without making contracts harder to read.'], ['Protocol Integration', 'Connect to the networks and data feeds your product needs.'], ['Smart Contracts', 'Solidity written for testing and independent review.']],
+    questions: [['Which network should we build on?', 'It depends on your users, transaction costs and the protocols you need. We compare the options with you.'], ['Do you audit contracts?', 'We test and review our own work, and recommend an independent audit before value is at stake.'], ['Does our product need a blockchain?', 'Not always. If a database would serve you better, we will say so.'], ['Can you add Web3 to an existing product?', 'Yes. Wallet sign-in and token features can be added alongside what you have.']],
+  },
+  cloud: {
+    short: 'CLOUD', title: 'Dependable Infrastructure. Confident Releases.', lead: 'Good infrastructure makes releasing software an ordinary event.',
+    body: ['Containers, automation and monitoring give your team a repeatable path to production.', 'We set up what your product needs now and leave clear room for what comes next.'],
+    build: [['Cloud Foundations', 'Environments defined in code and easy to reproduce.'], ['Cloud Migration', 'Move existing applications in planned, reversible steps.'], ['Monitoring', 'See what is happening before your customers tell you.'], ['Cost and Performance', 'Match resources to real demand.'], ['CI/CD Pipelines', 'Automated checks and releases for every change.'], ['Container Platforms', 'Docker and Kubernetes where the scale justifies them.']],
+    questions: [['Do we need Kubernetes?', 'Only when the scale or number of services calls for it. Many products run well on something simpler.'], ['Can you reduce our cloud bill?', 'Often. We look at unused resources, sizing and storage first.'], ['Can you work in our own account?', 'Yes. The infrastructure and access stay with you.'], ['Can you automate our releases?', 'Yes. We build a pipeline that tests each change and releases it the same way every time.']],
+  },
+}
+
+// Product pages. The facts come from each project's README and its latest release on GitHub.
+const threeSystems = (win, mac, linux) => [['Windows', ...win], ['macOS', ...mac], ['Linux', ...linux]]
+export const productPages = {
+  docqora: {
+    version: '1.0.0', title: 'A Word Processor That Keeps Up With You.', capsTitle: 'Everything You Need to Finish the Document.', usesTitle: 'Made for Documents That Matter.',
+    lead: 'Docqora Opens Your Word Files, Lets You Write Without Waiting And Exports A Clean PDF.', body: 'It Is A Real Desktop Program Written In Rust, Not A Web Page In A Window.', note: 'No Account Is Needed, And Your Documents Stay On Your Computer.',
+    caps: [['Write and Lay Out', 'Styles, Tables, Pictures, Charts, Footnotes, Columns And A Table Of Contents.'], ['Real Equations', 'Type An Equation The Way You Would Say It. It Stays Editable In The Word File.'], ['Review Together', 'Track Changes, Comment In The Margin And Compare Two Versions.'], ['Clean PDF Export', 'Turn A Finished Word File Into A PDF On Your Own Computer.']],
+    uses: [['Reports and Theses', 'Long Documents With Equations, Notes And Contents.'], ['Contract Review', 'Follow Every Change And Accept Or Reject It.'], ['Many Languages', 'Built-In Fonts Cover Hindi, Thai, Japanese, Arabic And More.']],
+    files: threeSystems(['x64', 'Portable .zip'], ['Apple Silicon', '.dmg'], ['x86_64 And ARM64', '.deb, .AppImage, .tar.gz']),
+  },
+  mirrorforge: {
+    version: '0.7.1', title: 'See How Software Works. Then Build Your Own.', capsTitle: 'Everything You Need to Study and Build.', usesTitle: 'Designed for Curious Builders.',
+    lead: 'MirrorForge Shows How Websites, Apps And Games Work, Then Builds Your Own Version With AI.', body: 'It Is A Desktop App Written In Rust, With 336 Tools For Inspection And Building.', note: 'Study Software You Own Or Have Permission To Inspect.',
+    caps: [['Look Inside', 'Study Programs, Websites, Game Files, Archives And Databases.'], ['19 Starting Points', 'Build In Rust, Python, React, Next.js, Godot, Unity And More.'], ['Your Choice of AI', 'Works With Coding Agents You Already Use, Or An AI API Key.'], ['Many Languages', 'English Plus 16 Translations Of The Interface.']],
+    uses: [['Learning', 'Understand How A Finished Product Is Put Together.'], ['Prototyping', 'Move From A Reference To A First Version Of Your Own.'], ['Technical Research', 'Inspect Formats And Structure In One Place.']],
+    files: threeSystems(['x64', '.zip'], ['Apple Silicon And Intel', '.zip'], ['x86_64', '.tar.gz']),
+  },
+  qmetiooma: {
+    version: '1.0.0', title: 'A Browser That Minds Its Own Business.', capsTitle: 'Everything You Need to Browse Privately.', usesTitle: 'Designed for Private Browsing.',
+    lead: 'Q-metiooma Is A Private Desktop Browser Built On Chromium.', body: 'Privacy Tools Are Part Of The Browser Itself, So There Is Nothing Extra To Install.', note: 'Open Source Under The MIT License, So Anyone Can Read How It Works.',
+    caps: [['Tor Windows', 'Open A Window That Runs Through Tor, With A Kill Switch.'], ['Tracker Blocking', 'Ads And Trackers Are Blocked In The Network Layer.'], ['Ghost Tabs', 'Use A Separate Tab For Browsing You Do Not Want To Keep.'], ['Panic Mode', 'Clear The Screen Quickly When You Need To.']],
+    uses: [['Everyday Browsing', 'Fewer Ads And Trackers Without Extra Setup.'], ['Sensitive Research', 'Use A Tor Window When The Topic Calls For It.'], ['Shared Computers', 'Leave Less Behind When You Finish.']],
+    files: threeSystems(['x64 And ARM64', '.exe'], ['Apple Silicon And Intel', '.dmg'], ['x86_64', '.deb, .AppImage']),
+  },
+  studioultra: {
+    version: '0.21.2', title: 'Edit, Grade and Mix in One Native Editor.', capsTitle: 'Everything You Need to Finish the Cut.', usesTitle: 'Designed for Careful Editing.',
+    lead: 'Studio Ultra Is A Professional Non-Linear Video Editor Written In Pure Rust.', body: 'It Works On Exact Integer Time And Runs Natively On Windows, macOS And Linux.', note: 'Studio Ultra Is In Alpha. Keep A Copy Of Important Projects.',
+    caps: [['Timeline Editing', 'Familiar Panels And Workspaces, Built On Exact Integer Time.'], ['Color Grading', 'Grade Each Shot In A Dedicated Color Workspace.'], ['Audio Mixing', 'Mix Sound With Live Loudness Meters.'], ['Its Own Codecs', 'H.264, HEVC, ProRes And AAC Support Written For The Editor.']],
+    uses: [['Documentaries', 'Titles, Captions, Music And Archive Footage On One Timeline.'], ['Short Films', 'Cut, Grade And Mix Without Changing Programs.'], ['Automation', 'Use The Separate Command-Line Tool For Repeated Work.']],
+    files: threeSystems(['x64', '.exe, .msi, Portable .zip'], ['Universal', '.dmg'], ['x86_64', '.deb, .rpm, .tar.gz']),
+  },
+  texelvane: {
+    version: '0.7.4', title: 'Paint Materials Straight Onto the Model.', capsTitle: 'Everything You Need to Texture a Model.', usesTitle: 'Designed for 3D Artists.',
+    lead: 'Texelvane Is Free, Open-Source 3D Texture Painting Software.', body: 'Open A glTF, FBX, USD Or OBJ Mesh, Paint It And Export Textures For Your Engine Or Renderer.', note: 'It Runs On Your Own Computer And Is Open Source.',
+    caps: [['Layers and Masks', 'Stack Materials And Paint Wear And Detail By Hand.'], ['Mesh Map Baking', 'Bake Ambient Occlusion And Curvature From The Model.'], ['GPU Path Tracing', 'See Materials Under Realistic Light As You Work.'], ['PBR Export', 'Export Game-Ready Texture Maps For Your Engine.']],
+    uses: [['Game Art', 'Prepare Textures For Real-Time Engines.'], ['Product Models', 'Give A 3D Model Believable Materials.'], ['Technical Art', 'Use The Command Line For Repeated Work.']],
+    files: threeSystems(['x64 And ARM64', '.exe, .msi, Portable .zip'], ['Apple Silicon And Intel', '.dmg'], ['x86_64 And ARM64', '.deb, .rpm, .AppImage']),
+  },
+}

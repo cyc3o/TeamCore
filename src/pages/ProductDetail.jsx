@@ -1,10 +1,13 @@
 import { useRef, useState } from 'react'
-import {ArrowUpRight, Pause, Play} from 'lucide-react'
+import { Download, FileText, Layers, Lock, Pause, Play, Sparkles } from 'lucide-react'
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
+import { PlatformMark } from '../components/Platforms.jsx'
+import { Eyebrow } from '../components/ui.jsx'
 import { Footer } from '../sections/Bottom.jsx'
 import { a, work } from '../data.js'
-import { Cards, Lead } from './parts.jsx'
+import { productPages } from '../pagedata.js'
+import { Cells, Intro, PhotoList, SplitHead } from './parts.jsx'
 import NotFound from './NotFound.jsx'
 
 export default function ProductDetail({ slug }) {
@@ -12,53 +15,85 @@ export default function ProductDetail({ slug }) {
   const video = useRef(null)
   const [playing, setPlaying] = useState(false)
   if (!p) return <NotFound />
-  const others = work.filter((w) => w.slug !== slug)
-  const toggle = () => {
-    const v = video.current
-    if (!v) return
-    if (v.paused) { v.play().catch(() => {}); setPlaying(true) } else { v.pause(); setPlaying(false) }
-  }
+  const d = productPages[slug]
+  const releases = `https://github.com/TeamRyvont/${p.repo}/releases/latest`
+  const toggle = () => { const v = video.current; if (v.paused) v.play().catch(() => {}); else v.pause() }
   return (
     <>
-      <PageTop pic="products" crumb={p.title} title={p.title} lead={p.text}>
-        <p className="page-tag">{p.status}</p>
+      <PageTop pic="product-detail" className="centred" trail={[['Products', '/products']]} crumb={p.title} title={p.title} lead={p.text}>
         <div className="actions">
-          <a className="btn light" href={`https://github.com/TeamRyvont/${p.repo}`} target="_blank" rel="noreferrer">
-            View on GitHub <ArrowUpRight size={18} />
-          </a>
+          <a className="btn light" href="#downloads">View downloads <Download size={18} /></a>
+          <a className="btn text" href="#walkthrough">Watch walkthrough</a>
         </div>
+        <dl className="prod-facts">
+          <div><dt>Version</dt><dd>{d.version}</dd></div>
+          <div><dt>Status</dt><dd>{p.status}</dd></div>
+          <div><dt>Platforms</dt><dd>{['Windows', 'macOS', 'Linux'].map((n) => <PlatformMark key={n} name={n} size={20} />)}</dd></div>
+        </dl>
       </PageTop>
       <main>
         <section className="paper block">
           <div className="wrap">
-            <figure className="prod-stage">
-              <video ref={video} src={a(`demo-${p.slug}.mp4`)} poster={a(`soft-${p.slug}-1700.webp`)} muted loop playsInline
-                style={{ objectPosition: p.fit === 'top' ? 'top' : 'center' }} />
-              <button className="prod-play" onClick={toggle} aria-label={playing ? 'Pause the recording' : 'Play the recording'}>
-                {playing ? <Pause size={20} /> : <Play size={20} />}
-              </button>
-            </figure>
-            <p className="prod-note">A Real Screen Recording Of The Application. Nothing Here Is A Mockup.</p>
+            <Intro big eyebrow="THE PRODUCT" title={d.title} lead={d.lead}>
+              <p>{d.body}</p>
+              <p className="note"><Lock size={18} />{d.note}</p>
+            </Intro>
           </div>
         </section>
 
-        <section className="cream block">
+        <section className="paper block joined">
           <div className="wrap">
-            <Lead eyebrow="THE REST OF THE SHELF" title="Other Things We're Building." />
-            <Cards className="prod-grid small" items={others} render={(o, i) => (
-              <a key={o.slug} className="prod-card" href={`/products/${o.slug}`} style={{ '--i': i }}>
-                <figure><img src={a(`soft-${o.slug}-1000.webp`)} alt="" loading="lazy" /></figure>
-                <span className="tag">{o.status}</span>
-                <h3>{o.title}</h3>
-                <p>{o.text}</p>
-                <span className="tech-go">Learn more</span>
-              </a>
-            )} />
+            <SplitHead eyebrow="CAPABILITIES" title={d.capsTitle} />
+            <Cells tall items={d.caps} icons={[FileText, Layers, Sparkles, Lock]} />
           </div>
         </section>
 
-        <Cta title="Have a Workflow That Deserves a Better Tool?" action="Share your idea" second="All products" secondHref="/products"
-          text="Tell us where the friction is. It might become the starting point for something useful." />
+        <section className="dark glow block" id="walkthrough">
+          <div className="wrap">
+            <SplitHead eyebrow="PRODUCT WALKTHROUGH" title="See the Workflow in Motion.">
+              <p>A Real Screen Recording Of The Application. Nothing Here Is A Mockup.</p>
+            </SplitHead>
+            <div className="walk">
+              <figure className={playing ? '' : 'still'}>
+                <video ref={video} src={a(`demo-${p.slug}.mp4`)} poster={a(`soft-${p.slug}-1700.webp`)} muted loop playsInline preload="none"
+                  onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+                <button className={playing ? 'playing' : ''} onClick={toggle} aria-label={playing ? 'Pause the recording' : 'Play the recording'}>{playing ? <Pause size={24} /> : <Play size={24} />}</button>
+              </figure>
+              <div><h3>{d.caps[0][0]}</h3><p>{d.caps[0][1]}</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="paper block">
+          <div className="wrap">
+            <PhotoList photo="/assets/pages/product-use.webp" className="middle">
+              <div>
+                <Eyebrow>WHERE IT HELPS</Eyebrow><h2>{d.usesTitle}</h2>
+                <ul className="ruled">{d.uses.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul>
+              </div>
+            </PhotoList>
+          </div>
+        </section>
+
+        <section className="dark block" id="downloads">
+          <div className="wrap">
+            <SplitHead eyebrow="PLATFORM DOWNLOADS" title="Choose Your Platform.">
+              <p>Every File Comes From The Published Release On GitHub.</p>
+            </SplitHead>
+            <ul className="downloads">
+              {d.files.map(([os, chip, kinds]) => (
+                <li key={os + chip}>
+                  <PlatformMark name={os} size={28} />
+                  <div><h3>{os}</h3><p>{chip} · {kinds}</p></div>
+                  <a href={releases} target="_blank" rel="noreferrer"><Download size={18} />Download<span className="sr"> for {os} {chip}</span></a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <Cta title={`Want to Follow ${p.title}?`} action="Contact the product team" second="View all products" secondHref="/products"
+          text="Talk to our team about the product direction, supported platforms or a workflow of your own." />
       </main>
       <Footer />
     </>

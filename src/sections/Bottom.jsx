@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEnquiry } from '../components/useEnquiry.js'
 import { ArrowRight, Building2, Mail, PenLine, Phone, User } from 'lucide-react'
 import { siInstagram, siX } from 'simple-icons'
 import { a, footer, slug } from '../data.js'
@@ -40,26 +40,7 @@ export const Promises = () => (
 )
 
 export function Contact() {
-  const [status, setStatus] = useState({ text: '', kind: '' })
-  async function submit(e) {
-    e.preventDefault()
-    const form = e.currentTarget
-    setStatus({ text: 'Sending…', kind: 'busy' })
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
-      })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.error)
-      form.reset()
-      setStatus({ text: 'Thanks — we’ve got it. We’ll reply within one business day.', kind: 'ok' })
-    } catch (err) {
-      setStatus({ text: err.message || 'Could not send. Please try again.', kind: 'err' })
-    }
-  }
-  const busy = status.kind === 'busy'
+  const { status, submit, busy } = useEnquiry()
   return (
     <section className="cream block" id="contact">
       <div className="wrap contact">

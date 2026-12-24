@@ -1,46 +1,34 @@
-import { useState } from 'react'
-import { Minus, Plus } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
 import { Footer } from '../sections/Bottom.jsx'
 import { faqPage } from '../pagedata.js'
+import { Questions } from './parts.jsx'
 
 export default function Faq() {
-  const [open, setOpen] = useState('0-0')
+  const [at, setAt] = useState(0)
+  // The list on the left follows the group being read.
+  useEffect(() => {
+    const view = new IntersectionObserver((seen) => {
+      for (const e of seen) if (e.isIntersecting) setAt(Number(e.target.id.slice(4)))
+    }, { rootMargin: '-20% 0px -70% 0px' })
+    document.querySelectorAll('.faq-group').forEach((g) => view.observe(g))
+    return () => view.disconnect()
+  }, [])
   return (
     <>
-      <PageTop pic="faq" crumb="FAQ" title="Everything You Need to Know Before We Build Together."
-        lead="Have questions about working with Ryvont? We've answered the most common ones, so you know what to expect when partnering with us." />
+      <PageTop pic="faq" className="wide" crumb="FAQ" title="Everything You Need to Know Before We Build Together."
+        lead="Have questions about working with Ryvont? We've answered some of the most common ones to help you understand our services, process and what to expect when partnering with us." />
       <main>
-        <section className="paper block">
+        <section className="paper block faq-block">
           <div className="wrap faq-page">
             <nav aria-label="Question categories">
-              <p className="eyebrow-plain">Find your answer</p>
-              <ul>
-                {faqPage.categories.map(([name], c) => (
-                  <li key={name}><a href={`#faq-${c}`}>{name}</a></li>
-                ))}
-              </ul>
+              <h2>Find your answer</h2>
+              <ol>{faqPage.categories.map(([name], c) => <li key={name}><a href={`#faq-${c}`} className={c === at ? 'on' : ''}><span>{String(c + 1).padStart(2, '0')}</span>{name}</a></li>)}</ol>
             </nav>
             <div>
               {faqPage.categories.map(([name, items], c) => (
-                <section key={name} id={`faq-${c}`} className="faq-group">
-                  <h2>{name}</h2>
-                  {items.map(([q, answer], i) => {
-                    const id = `${c}-${i}`
-                    const on = open === id
-                    return (
-                      <article key={q} className={on ? 'on' : ''}>
-                        <h3>
-                          <button aria-expanded={on} onClick={() => setOpen(on ? '' : id)}>
-                            <span>{q}</span><i>{on ? <Minus size={18} /> : <Plus size={18} />}</i>
-                          </button>
-                        </h3>
-                        <div className="answer" hidden={!on}><p>{answer}</p></div>
-                      </article>
-                    )
-                  })}
-                </section>
+                <section key={name} id={`faq-${c}`} className="faq-group"><h2>{name}</h2><Questions items={items} open={c ? -1 : 0} /></section>
               ))}
             </div>
           </div>

@@ -48,11 +48,12 @@ export const Process = () => (
   </section>
 )
 
-export const Industries = () => (
+export const Industries = ({ children }) => (
   <section className="dark glow block" id="industries">
     <div className="wrap">
       <Head eyebrow="Our Industries" title={<>Deep expertise.<br />Fresh perspective.</>} />
       <IndustryStage />
+      {children}
     </div>
   </section>
 )

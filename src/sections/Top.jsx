@@ -34,12 +34,10 @@ export function Partners() {
   )
 }
 
-export const Services = () => (
+export const Services = ({ eyebrow = 'WHAT WE DO', title = <>From first thought<br />to full scale.</>, children = 'We bring strategy, design, and technology under one roof—so your product gets to market faster, stronger, and ready to grow.' }) => (
   <section className="paper block" id="services">
     <div className="wrap">
-      <Head eyebrow="WHAT WE DO" title={<>From first thought<br />to full scale.</>}>
-        We bring strategy, design, and technology under one roof—so your product gets to market faster, stronger, and ready to grow.
-      </Head>
+      <Head eyebrow={eyebrow} title={title}>{children}</Head>
       <div className="grid-services">
         {services.map(([icon, title, text, link]) => (
           <article key={title}>
