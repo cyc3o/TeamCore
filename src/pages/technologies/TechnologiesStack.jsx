@@ -49,9 +49,9 @@ function Slab({ layer, size, i }) {
         <path d={flat(size, thick)} fill={`url(#${id})`} /><path d={side} fill={`url(#${id})`} />
         <path className="tc-top" d={flat(size)} />
         <g className="tc-lit"><path d={flat(size, thick)} /><path d={side} /></g>
-        <path className="tc-focus" d={flat(size)} />
       </g>
       <text className="tc-name" transform={`matrix(1 ${k} 0 1 0 ${b * k})`} x={r + 4} y={thick / 2} dy=".35em">{layer.name}</text>
+      <rect className="tc-focus" transform={`matrix(1 ${k} 0 1 0 ${b * k})`} x={r * 0.62} y="5" width={a - r * 1.3} height={thick - 10} rx="9" />
       <g className="tc-mini" transform={`matrix(1 ${-k} 0 1 ${a} ${face})`}>
         {layer.items.map((name, j) => (
           <g key={name} transform={`translate(${b - r - icon - (n - 1 - j) * icon * 1.6} ${(thick - icon) / 2})`}><TechIcon name={name} size={icon} /></g>
@@ -96,7 +96,7 @@ export default function TechnologiesStack() {
     return () => watch.disconnect()
   }, [])
 
-  // It leafs through its layers until someone picks one.
+  // It leafs through its layers until someone picks one or reaches it by keyboard.
   useEffect(() => {
     if (!seen || held || picked || still()) return
     const t = setTimeout(() => setOpen((open + 1) % N), 4600)
@@ -109,7 +109,7 @@ export default function TechnologiesStack() {
   return (
     <div className={`tc-stack ${built ? 'built' : ''}`} ref={box}
       onPointerEnter={(e) => e.pointerType === 'mouse' && setHeld(true)} onPointerLeave={() => setHeld(false)}
-      onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
+      onFocus={() => setPicked(true)}>
       <div className="tc-stage" ref={stage} style={{ height: size.tall }}>
         {layers.map((layer, i) => (
           <button key={layer.slug} type="button" className={`tc-slab tc-l${i} ${i === open ? 'on' : ''}`} aria-expanded={i === open} aria-controls={`tc-${layer.slug}`}
