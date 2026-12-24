@@ -139,7 +139,7 @@ export default function Faq() {
             </div>
           </div>
         </section>
-        <Cta title="Still Have Questions? Let's Talk." action="Contact our team" second=""
+        <Cta title={'Still Have Questions? Let\'s\u00a0Talk.'} action="Contact our team" second=""
           text="Every project starts with a conversation. Tell us what you're planning, and we'll help you figure out the right next step." />
       </main>
       <Footer />
