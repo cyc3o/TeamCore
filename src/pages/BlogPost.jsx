@@ -1,69 +1,89 @@
-import { useState } from 'react'
-import { Check, Clock, Copy } from '../icons.js'
-import { siFacebook, siX } from 'simple-icons'
+import { useRef } from 'react'
+import { Clock } from '../icons.js'
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
 import { Footer } from '../sections/Bottom.jsx'
 import { Button, Eyebrow } from '../components/ui.jsx'
+import { useSeen } from '../components/useSeen.js'
 import { articles } from '../pagedata.js'
-import { PostCards } from './Blog.jsx'
 import NotFound from './NotFound.jsx'
+import Points from './blogpost/Points.jsx'
+import { PageMap, PocketMap } from './blogpost/ReadingMap.jsx'
+import Related from './blogpost/Related.jsx'
+import Scene from './blogpost/Scene.jsx'
+import Share from './blogpost/Share.jsx'
+import { sectionsOf, useReading } from './blogpost/reading.js'
+import './blogpost/blogpost.css'
 
-function Share({ title }) {
-  const [copied, setCopied] = useState(false)
-  const url = encodeURIComponent(location.href)
-  const copy = () => navigator.clipboard?.writeText(location.href).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1600) }, () => {})
-  const icon = (i) => <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d={i.path} /></svg>
+// The central idea, acted out above its own words.
+function Idea({ slug, quote }) {
+  const box = useRef(null)
+  const seen = useSeen(box, 0.45)
+  return <blockquote className="bp-idea" ref={box}><Scene slug={slug} on={seen} /><small>THE CENTRAL IDEA</small><p>{quote}</p></blockquote>
+}
+
+function Final({ title, text }) {
+  const box = useRef(null)
+  const seen = useSeen(box, 0.5)
   return (
-    <div className="menu-card">
-      <button onClick={copy}>{copied ? <Check /> : <Copy />}{copied ? 'Link Copied' : 'Copy Link'}</button>
-      <a href={`https://x.com/intent/post?url=${url}&text=${encodeURIComponent(title)}`} target="_blank" rel="noreferrer">{icon(siX)}Share On X</a>
-      <a href={`https://www.facebook.com/sharer/sharer.php?u=${url}`} target="_blank" rel="noreferrer">{icon(siFacebook)}Share On Facebook</a>
-    </div>
+    <blockquote className={seen ? 'bp-final bp-ajar' : 'bp-final'} ref={box}>
+      <div><small>FINAL THOUGHT</small><h2>{title}</h2><p>{text}</p></div>
+      <div className="bp-doors" aria-hidden="true">{[0, 1, 2].map((n) => <i key={n} style={{ '--k': n }}><b /></i>)}</div>
+    </blockquote>
+  )
+}
+
+function Article({ p }) {
+  const box = useRef(null)
+  const sections = sectionsOf(p)
+  const title = p.pointsTitle || 'Worth Remembering'
+  const parts = [...sections.map((s) => ({ id: s.id, label: s.label, size: s.texts.join('').length })), { id: 'points', label: title, size: p.points.join('').length }]
+  const { now, over } = useReading(box, parts.map((s) => s.id))
+  const half = Math.ceil(sections.length / 2)
+  const part = (s) => (
+    <section key={s.id} id={s.id}>
+      {s.heading && <h2>{s.heading}</h2>}
+      {s.texts.map((t, i) => <p key={i} className={!s.heading && !i ? 'bp-open' : undefined}>{t}</p>)}
+    </section>
+  )
+  return (
+    <article className="paper block article">
+      <div className="wrap" ref={box}>
+        <img className="article-cover" src={`/assets/pages/${p.photo}${p.photo === 'post-mvp' ? '-cover' : ''}.webp`} alt="" />
+        <div className="bp-cols">
+          <aside>
+            <div className="bp-by"><small>Written by</small><b>Ryvont Product Team</b><p>Strategy, design and engineering perspectives from the people building at Ryvont.</p></div>
+            <div className="bp-stay"><PageMap parts={parts} now={now} /><Share title={p.title} /></div>
+          </aside>
+          <div className="bp-body">
+            {sections.slice(0, half).map(part)}
+            <Idea slug={p.slug} quote={p.quote} />
+            {sections.slice(half).map(part)}
+            <Points id="points" title={title} points={p.points} />
+            {p.final && <Final title={p.final[0]} text={p.final[1]} />}
+          </div>
+        </div>
+        <PocketMap parts={parts} now={now} over={over} />
+      </div>
+    </article>
   )
 }
 
 export default function BlogPost({ slug }) {
   const p = articles.find((x) => x.slug === slug)
   if (!p) return <NotFound />
-  const more = articles.filter((x) => x.slug !== slug).slice(0, 3)
-  const [[, opening], ...rest] = p.body
-  const half = Math.ceil(rest.length / 2)
-  const part = ([heading, text]) => <section key={text.slice(0, 30)}>{heading && <h2>{heading}</h2>}<p>{text}</p></section>
   return (
     <>
       <PageTop pic="blog-post" className="with-cover" trail={[['Blog', '/blog']]} crumb={p.category} title={p.title} lead={p.lead}>
         <p className="read-time"><Clock size={16} />{p.read}</p>
       </PageTop>
       <main>
-        <article className="paper block article">
-          <div className="wrap">
-            <img className="article-cover" src={`/assets/pages/${p.photo}${p.photo === 'post-mvp' ? '-cover' : ''}.webp`} alt="" />
-            <div className="article-cols">
-              <aside>
-                <small>Written by</small><b>Ryvont Product Team</b>
-                <p>Strategy, design and engineering perspectives from the people building at Ryvont.</p>
-                <small>Share</small><Share title={p.title} />
-              </aside>
-              <div className="article-body">
-                <p className="article-open">{opening}</p>
-                {rest.slice(0, half).map(part)}
-                <blockquote><small>THE CENTRAL IDEA</small><p>{p.quote}</p></blockquote>
-                {rest.slice(half).map(part)}
-                <div className="article-points">
-                  <h3>{p.pointsTitle || 'Worth Remembering'}</h3>
-                  <ul>{p.points.map((pt) => <li key={pt}><Check size={18} />{pt}</li>)}</ul>
-                </div>
-                {p.final && <blockquote className="final"><small>FINAL THOUGHT</small><h2>{p.final[0]}</h2><p>{p.final[1]}</p></blockquote>}
-              </div>
-            </div>
-          </div>
-        </article>
+        <Article key={slug} p={p} />
 
         <section className="paper block joined">
           <div className="wrap">
             <div className="head"><div><Eyebrow>KEEP READING</Eyebrow><h2>Related Perspectives.</h2></div><Button href="/blog" variant="outline">Explore All Insights</Button></div>
-            <PostCards key={slug} items={more} />
+            <Related key={slug} slug={slug} />
           </div>
         </section>
 
