@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, X } from '../icons.js'
 import ProductCard from '../components/ProductCard.jsx'
 import LineNav from '../components/LineNav.jsx'
+import ThoughtCloud from '../components/ThoughtCloud.jsx'
 import WhyArt from '../components/WhyArt.jsx'
 import WhyGlyph from '../components/WhyGlyph.jsx'
 import { a, services, slug, work, why } from '../data.js'
@@ -87,9 +88,10 @@ export function Work() {
   return (
     <section className="dark glow block">
       <div className="wrap">
-        <Head eyebrow="SELECTED WORK" title={<>Things We’re Building For<br />Ourselves.</>}>
-          Software Ryvont Builds In The Open. Some Of It You Can Use Today, And Some Is Still Taking Shape.
-        </Head>
+        <div className="head thinking">
+          <div><Eyebrow>SELECTED WORK</Eyebrow><h2>Things We’re Building For<br />Ourselves.</h2></div>
+          <ThoughtCloud>Software Ryvont Builds In The Open. Some Of It You Can Use Today, And Some Is Still Taking Shape.</ThoughtCloud>
+        </div>
       </div>
       <div className="rail work" ref={rail} role="group" aria-label="Products" tabIndex={0} onWheel={onWheel}
         onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }}
