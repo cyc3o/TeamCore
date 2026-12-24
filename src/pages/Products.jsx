@@ -1,6 +1,6 @@
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
-import { PlatformMark } from '../components/Platforms.jsx'
+import { PlatformMark, systems } from '../components/Platforms.jsx'
 import { Footer, Web3 } from '../sections/Bottom.jsx'
 import { a, work } from '../data.js'
 import { Cards, Intro, SplitHead } from './parts.jsx'
@@ -13,7 +13,7 @@ export const ProductCards = ({ items }) => (
         <span className="prod-status">{p.status}</span>
         <h3>{p.title}</h3>
         <p>{p.text}</p>
-        <footer>{['Windows', 'macOS', 'Linux'].map((n) => <i key={n}><PlatformMark name={n} /></i>)}<span className="go">Learn More</span></footer>
+        <footer>{systems.map(([id, name]) => <i key={id}><PlatformMark id={id} label={name} size={20} /></i>)}<span className="read-on">Learn More</span></footer>
       </div>
     </a>
   )} />
@@ -40,7 +40,8 @@ export default function Products() {
           <div className="wrap">
             <Intro big eyebrow="SMALLER TOOLS. CLEARER WORK." title="Built to Make One Important Workflow Better."
               lead="Each Product Begins With A Repeated Task, A Missing Handoff Or An Experience That Should Feel Simpler.">
-              <p>These Are Real Builds, Not Mockups. The Source Lives On GitHub, And Every Download Comes From A Published Release.</p>
+              <p>These Are Real Builds, Not Mockups. Each One Is Ready To Download For Windows, macOS And Linux.</p>
+              <a className="read-on" href="/downloads">See All Downloads</a>
             </Intro>
           </div>
         </section>

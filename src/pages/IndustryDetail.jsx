@@ -1,4 +1,4 @@
-import { Activity, Code, Database, Link2, Lock, RectangleHorizontal, RefreshCw, Spline, Users, Zap } from 'lucide-react'
+import { Activity, Code, Database, Link2, Lock, RectangleHorizontal, RefreshCw, Spline, Users, Zap } from '../icons.js'
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
 import { Footer } from '../sections/Bottom.jsx'
@@ -55,7 +55,7 @@ export default function IndustryDetail({ slug }) {
             <PhotoList photo={side}>
               <ul className="ruled badges">{d.care.points.map((t, i) => {
                 const Icon = careIcons[i]
-                return <li key={t}><i><Icon size={18} strokeWidth={1.8} /></i>{t}</li>
+                return <li key={t}><i><Icon size={18} /></i>{t}</li>
               })}</ul>
             </PhotoList>
           </div>

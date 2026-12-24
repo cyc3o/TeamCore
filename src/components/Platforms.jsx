@@ -1,11 +1,21 @@
-import { siApple, siLinux } from 'simple-icons'
+import { useEffect, useState } from 'react'
+import { AppleLogo, LinuxLogo, WindowsLogo } from '../icons.js'
 
-const marks = {
-  Windows: 'M2 4.2 11 3v8.5H2zM12 2.9 22 1.5v10H12zM2 12.5h9V21l-9-1.2zM12 12.5h10v10L12 21.1z',
-  macOS: siApple.path,
-  Linux: siLinux.path,
+export const systems = [['windows', 'Windows'], ['macos', 'macOS'], ['linux', 'Linux']]
+const marks = { windows: WindowsLogo, macos: AppleLogo, linux: LinuxLogo }
+
+export function PlatformMark({ id, label, size = 24 }) {
+  const Icon = marks[id]
+  return <Icon size={size} {...(label && { role: 'img', 'aria-label': label, 'aria-hidden': false })} />
 }
 
-export const PlatformMark = ({ name, size = 16 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" role="img" aria-label={name}><path d={marks[name]} /></svg>
-)
+// The visitor's own system, or null on a phone, which none of the products run on.
+export function useSystem() {
+  const [system, setSystem] = useState(null)
+  useEffect(() => {
+    const ua = navigator.userAgent
+    if (/Android|iPhone|iPad/i.test(ua)) return
+    setSystem(/Win/i.test(ua) ? 'windows' : /Mac/i.test(ua) ? 'macos' : /Linux|X11/i.test(ua) ? 'linux' : null)
+  }, [])
+  return system
+}

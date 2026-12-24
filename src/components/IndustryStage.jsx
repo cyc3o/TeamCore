@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Building2, GraduationCap, Heart, ShoppingBag } from 'lucide-react'
+import { Building2, GraduationCap, Heart, ShoppingBag } from '../icons.js'
 import { a, industries } from '../data.js'
 import { still, useSeen } from './useSeen.js'
 

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight } from '../icons.js'
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
 import { Footer } from '../sections/Bottom.jsx'

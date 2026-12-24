@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { ArrowLeft, ArrowRight, Users, Milestone, ReceiptText, Target, LifeBuoy } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Users, Milestone, ReceiptText, Target, LifeBuoy } from '../icons.js'
 import { promises } from '../data.js'
 import useLoopSlider from './useLoopSlider.js'
 
@@ -21,7 +21,7 @@ export default function QuoteArc() {
           return (
             <article key={k} data-k={k} data-n={`0${at(k) + 1}`} aria-hidden={d ? true : undefined} onClick={() => d && go(d)}>
               <p className="promise">{text}</p>
-              <footer><i><Icon size={24} strokeWidth={1.8} /></i><div><b>{name}</b><span>{topic}</span></div></footer>
+              <footer><i><Icon size={24} /></i><div><b>{name}</b><span>{topic}</span></div></footer>
             </article>
           )
         })}

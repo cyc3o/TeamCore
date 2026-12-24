@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, Clock, Link2 } from 'lucide-react'
+import { Check, Clock, Copy } from '../icons.js'
 import { siFacebook, siX } from 'simple-icons'
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
@@ -13,12 +13,12 @@ function Share({ title }) {
   const [copied, setCopied] = useState(false)
   const url = encodeURIComponent(location.href)
   const copy = () => navigator.clipboard?.writeText(location.href).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1600) }, () => {})
-  const icon = (i) => <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d={i.path} /></svg>
+  const icon = (i) => <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d={i.path} /></svg>
   return (
-    <div className="share">
-      <button onClick={copy} aria-label="Copy the link">{copied ? <Check size={16} /> : <Link2 size={16} />}</button>
-      <a href={`https://x.com/intent/post?url=${url}&text=${encodeURIComponent(title)}`} target="_blank" rel="noreferrer" aria-label="Share on X">{icon(siX)}</a>
-      <a href={`https://www.facebook.com/sharer/sharer.php?u=${url}`} target="_blank" rel="noreferrer" aria-label="Share on Facebook">{icon(siFacebook)}</a>
+    <div className="menu-card">
+      <button onClick={copy}>{copied ? <Check /> : <Copy />}{copied ? 'Link Copied' : 'Copy Link'}</button>
+      <a href={`https://x.com/intent/post?url=${url}&text=${encodeURIComponent(title)}`} target="_blank" rel="noreferrer">{icon(siX)}Share On X</a>
+      <a href={`https://www.facebook.com/sharer/sharer.php?u=${url}`} target="_blank" rel="noreferrer">{icon(siFacebook)}Share On Facebook</a>
     </div>
   )
 }
@@ -62,7 +62,7 @@ export default function BlogPost({ slug }) {
 
         <section className="paper block joined">
           <div className="wrap">
-            <div className="head"><div><Eyebrow>KEEP READING</Eyebrow><h2>Related Perspectives.</h2></div><Button href="/blog" variant="outline" icon="why-arrow.svg">Explore All Insights</Button></div>
+            <div className="head"><div><Eyebrow>KEEP READING</Eyebrow><h2>Related Perspectives.</h2></div><Button href="/blog" variant="outline">Explore All Insights</Button></div>
             <PostCards key={slug} items={more} />
           </div>
         </section>

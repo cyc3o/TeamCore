@@ -30,7 +30,7 @@ export default function Technologies() {
               {techGroups.map((g) => (
                 <article key={g.slug}>
                   <h3>{g.name}</h3>
-                  <div><h4>{g.title}</h4><p>{g.text}</p><a className="go" href={`/technologies/${g.slug}`}>Explore {g.name}</a></div>
+                  <div><h4>{g.title}</h4><p>{g.text}</p><a className="read-on" href={`/technologies/${g.slug}`}>Explore {g.name}</a></div>
                   <ul>{g.items.map((name) => <li key={name}><TechIcon name={name} />{name}</li>)}</ul>
                 </article>
               ))}

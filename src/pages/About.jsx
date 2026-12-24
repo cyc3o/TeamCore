@@ -1,4 +1,4 @@
-import { Goal, HandHeart, Telescope } from 'lucide-react'
+import { Goal, HandHeart, Telescope } from '../icons.js'
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
 import { Footer, Web3 } from '../sections/Bottom.jsx'
@@ -61,11 +61,11 @@ export default function About() {
           <div className="wrap">
             <SplitHead eyebrow="WHAT DRIVES US" title="A Clear Purpose. A Bigger Vision." />
             <div className="drive">
-              <article><Goal strokeWidth={1.1} /><h3>{mission[0]}</h3><p>{mission[1]}</p></article>
-              <article><Telescope strokeWidth={1.1} /><h3>{vision[0]}</h3><p>{vision[1]}</p></article>
+              <article><Goal /><h3>{mission[0]}</h3><p>{mission[1]}</p></article>
+              <article><Telescope /><h3>{vision[0]}</h3><p>{vision[1]}</p></article>
               <article className="drive-values">
                 <div>
-                  <HandHeart strokeWidth={1.1} />
+                  <HandHeart />
                   <h3>Our Values</h3>
                   <p>The principles that guide how we think, collaborate and build.</p>
                   <img src="/assets/pages/about-values.webp" alt="" loading="lazy" />
@@ -84,7 +84,7 @@ export default function About() {
             <h2>Visionary Minds. Significant Influence.</h2>
             <p className="people-lead">Behind every great solution is a team of people who care about getting it right.</p>
             <p className="people-text">Our people bring together diverse perspectives, specialised expertise and a shared passion for building meaningful digital experiences. The best work happens when talented people collaborate, challenge ideas and grow together.</p>
-            <Button href="/careers" variant="blue" icon="arrow-light.svg">Meet the team</Button>
+            <Button href="/careers" variant="blue">Meet the team</Button>
           </div>
           <img src="/assets/pages/about-team.webp" alt="" loading="lazy" />
         </section>

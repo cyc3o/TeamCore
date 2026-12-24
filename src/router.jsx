@@ -5,7 +5,7 @@ const subs = new Set()
 const tell = () => subs.forEach((f) => f(location.pathname))
 
 export function go(to) {
-  if (to === location.pathname) return
+  if (to === location.pathname + location.hash) return
   history.pushState(null, '', to)
   tell()
 }

@@ -1,8 +1,10 @@
 import { useRef, useState } from 'react'
-import { Download, FileText, Layers, Lock, Pause, Play, Sparkles } from 'lucide-react'
+import { Download, FileText, Layers, Lock, Pause, Play, Sparkles } from '../icons.js'
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
-import { PlatformMark } from '../components/Platforms.jsx'
+import { PlatformMark, systems, useSystem } from '../components/Platforms.jsx'
+import DownloadMenu from '../components/DownloadMenu.jsx'
+import downloads from '../downloads.json'
 import { Eyebrow } from '../components/ui.jsx'
 import { Footer } from '../sections/Bottom.jsx'
 import { a, work } from '../data.js'
@@ -14,9 +16,9 @@ export default function ProductDetail({ slug }) {
   const p = work.find((w) => w.slug === slug)
   const video = useRef(null)
   const [playing, setPlaying] = useState(false)
+  const yours = useSystem()
   if (!p) return <NotFound />
   const d = productPages[slug]
-  const releases = `https://github.com/TeamRyvont/${p.repo}/releases/latest`
   const toggle = () => { const v = video.current; if (v.paused) v.play().catch(() => {}); else v.pause() }
   return (
     <>
@@ -26,9 +28,9 @@ export default function ProductDetail({ slug }) {
           <a className="btn text" href="#walkthrough">Watch walkthrough</a>
         </div>
         <dl className="prod-facts">
-          <div><dt>Version</dt><dd>{d.version}</dd></div>
+          <div><dt>Version</dt><dd>{downloads[slug].version}</dd></div>
           <div><dt>Status</dt><dd>{p.status}</dd></div>
-          <div><dt>Platforms</dt><dd>{['Windows', 'macOS', 'Linux'].map((n) => <PlatformMark key={n} name={n} size={20} />)}</dd></div>
+          <div><dt>Platforms</dt><dd>{systems.map(([id, name]) => <PlatformMark key={id} id={id} label={name} size={22} />)}</dd></div>
         </dl>
       </PageTop>
       <main>
@@ -78,17 +80,11 @@ export default function ProductDetail({ slug }) {
         <section className="dark block" id="downloads">
           <div className="wrap">
             <SplitHead eyebrow="PLATFORM DOWNLOADS" title="Choose Your Platform.">
-              <p>Every File Comes From The Published Release On GitHub.</p>
+              <p>Pick Your System And The Download Starts Right Here.</p>
             </SplitHead>
-            <ul className="downloads">
-              {d.files.map(([os, chip, kinds]) => (
-                <li key={os + chip}>
-                  <PlatformMark name={os} size={28} />
-                  <div><h3>{os}</h3><p>{chip} · {kinds}</p></div>
-                  <a href={releases} target="_blank" rel="noreferrer"><Download size={18} />Download<span className="sr"> for {os} {chip}</span></a>
-                </li>
-              ))}
-            </ul>
+            <div className="dl-grid">
+              {systems.map(([id]) => <DownloadMenu key={id} slug={slug} system={id} yours={id === yours} />)}
+            </div>
           </div>
         </section>
 

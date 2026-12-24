@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { CircleMinus, CirclePlus } from 'lucide-react'
+import { CircleMinus, CirclePlus } from '../icons.js'
 import { Eyebrow } from '../components/ui.jsx'
 import { useSeen } from '../components/useSeen.js'
 
@@ -16,7 +16,7 @@ export function Cards({ items, className = '', render, as: Tag = 'div' }) {
 
 // Keeps each sentence of a heading together, so lines break between them.
 const lines = (title) => typeof title === 'string'
-  ? title.split(/(?<=[.?]) /).map((s, i) => <span key={i}>{i > 0 && ' '}<span className="line">{s}</span></span>) : title
+  ? title.split(/(?<=[.?]) /).map((s, i) => <span key={i}>{i > 0 && ' '}<span className="sentence">{s}</span></span>) : title
 
 // A section heading on the left with its short text held to the right.
 export const SplitHead = ({ eyebrow, title, small, children }) => (
@@ -49,7 +49,7 @@ export const Cells = ({ items, cols = 4, icons = [], numbered, photos, tall, cla
     return (
       <article key={title} style={{ '--i': i }}>
         {photos && <img src={`/assets/pages/${photos[i]}.webp`} alt="" loading="lazy" />}
-        {Icon && <Icon className="cell-icon" strokeWidth={1.4} aria-hidden="true" />}
+        {Icon && <Icon className="cell-icon" aria-hidden="true" />}
         {numbered && <b className="cell-no">{String(i + 1).padStart(2, '0')}</b>}
         <div><h3>{title}</h3><p>{text}</p></div>
       </article>
@@ -75,7 +75,7 @@ export function Questions({ items, open: first = 0 }) {
         return (
           <article key={q}>
             <h3><button aria-expanded={on} onClick={() => setOpen(on ? -1 : i)}>
-              {on ? <CircleMinus size={20} strokeWidth={1.6} /> : <CirclePlus size={20} strokeWidth={1.6} />}{q}
+              {on ? <CircleMinus size={20} /> : <CirclePlus size={20} />}{q}
             </button></h3>
             {on && <p>{answer}</p>}
           </article>

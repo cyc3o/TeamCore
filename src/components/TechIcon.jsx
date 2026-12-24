@@ -1,5 +1,5 @@
 import { siReact, siNextdotjs, siVuedotjs, siAngular, siTypescript, siNodedotjs, siPython, siPhp, siLaravel, siDotnet, siOpenjdk, siFlutter, siSwift, siKotlin, siTensorflow, siPytorch, siPostgresql, siMysql, siMongodb, siRedis, siFirebase, siEthereum, siSolidity, siPolygon, siWeb3dotjs, siChainlink, siIpfs, siGooglecloud, siDocker, siKubernetes, siGithubactions, siFigma, siBitcoin, siPolkadot } from 'simple-icons'
-import { Boxes } from 'lucide-react'
+import { Boxes } from '../icons.js'
 
 // Brands missing from simple-icons fall back to a neutral glyph.
 const brands = {

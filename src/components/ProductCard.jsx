@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Download, Maximize2, Pause, Play } from 'lucide-react'
+import { ArrowRight, Download, Maximize2, Pause, Play } from '../icons.js'
 import { a } from '../data.js'
 
 const media = (q) => typeof window !== 'undefined' && window.matchMedia(q).matches
@@ -8,12 +8,11 @@ const canHover = media('(hover: hover)')
 
 // The open card plays a real screen recording of the app; closed cards show the cover.
 export default function ProductCard({ item, offset, on, seen, dragged, onOpen, onDemo, onProgress }) {
-  const { slug, status, title, text, repo, fit } = item
+  const { slug, status, title, text, fit } = item
   const [paused, setPaused] = useState(still)
   const [ready, setReady] = useState(false)
   const video = useRef(null)
   const card = useRef(null)
-  const github = `https://github.com/TeamRyvont/${repo}`
 
   useEffect(() => { if (on) onProgress(0) }, [on])
   useEffect(() => { if (!on) { setReady(false); setPaused(still) } }, [on])
@@ -59,8 +58,8 @@ export default function ProductCard({ item, offset, on, seen, dragged, onOpen, o
         <div className="more-info" inert={!on}><div>
           <p>{text}</p>
           <div className="links-row">
-            {status === 'Released' && <a className="solid" draggable={false} href={`${github}/releases/latest`} target="_blank" rel="noreferrer"><Download size={15} />Download</a>}
-            <a draggable={false} href={github} target="_blank" rel="noreferrer">View on GitHub<ArrowUpRight size={15} /></a>
+            <a className="solid" draggable={false} href={`/products/${slug}#downloads`}><Download size={17} />Download</a>
+            <a draggable={false} href={`/products/${slug}`}>Learn More<ArrowRight size={16} /></a>
           </div>
         </div></div>
       </div>

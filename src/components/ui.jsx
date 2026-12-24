@@ -1,4 +1,5 @@
 import { a } from '../data.js'
+import { ArrowRight } from '../icons.js'
 import EyebrowMark from './EyebrowMark.jsx'
 
 // A small blue mark turns beside every section label.
@@ -18,8 +19,8 @@ export const Head = ({ eyebrow, title, children }) => (
   </div>
 )
 
-export const Button = ({ href = '/contact', variant = 'light', icon = 'arrow-dark.svg', children }) => (
-  <a className={`btn ${variant}`} href={href}>{children}<img src={a(icon)} width="20" height="20" alt="" /></a>
+export const Button = ({ href = '/contact', variant = 'light', children }) => (
+  <a className={`btn ${variant}`} href={href}>{children}<ArrowRight size={20} /></a>
 )
 
 // The blue mark stands beside the full name; the white mark doubles as its R.

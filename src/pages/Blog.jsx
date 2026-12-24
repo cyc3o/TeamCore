@@ -6,12 +6,12 @@ import { articles, blogCategories } from '../pagedata.js'
 import { Cards, Segments, SplitHead } from './parts.jsx'
 
 export const PostCards = ({ items }) => (
-  <Cards className="posts" items={items} render={(p, i) => (
+  <Cards className="post-cards" items={items} render={(p, i) => (
     <a key={p.slug} href={`/blog/${p.slug}`} style={{ '--i': i }}>
       <img src={`/assets/pages/${p.photo}.webp`} alt="" loading="lazy" />
       <p>{p.category} · {p.read}</p>
       <h3>{p.title}</h3>
-      <span className="go">Read Article</span>
+      <span className="read-on">Read Article</span>
     </a>
   )} />
 )

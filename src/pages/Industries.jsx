@@ -22,7 +22,7 @@ export default function Industries() {
         </section>
 
         <IndustryBand>
-          <ul className="ind-links">{industries.map(([name]) => <li key={name}><a className="go" href={`/industries/${slug(name)}`}>Explore {name}</a></li>)}</ul>
+          <ul className="ind-links">{industries.map(([name]) => <li key={name}><a className="read-on" href={`/industries/${slug(name)}`}>Explore {name}</a></li>)}</ul>
         </IndustryBand>
 
         <section className="paper block">

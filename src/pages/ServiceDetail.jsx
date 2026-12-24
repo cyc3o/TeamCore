@@ -1,4 +1,4 @@
-import { Blocks, Box, Cloud, Code, LayoutGrid, Link2, RefreshCw, Settings, Spline, TrendingUp } from 'lucide-react'
+import { Blocks, Box, Cloud, Code, LayoutGrid, Link2, RefreshCw, Settings, Spline, TrendingUp } from '../icons.js'
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
 import Foundations from '../components/Foundations.jsx'

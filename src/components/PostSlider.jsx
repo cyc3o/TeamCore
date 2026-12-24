@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { ArrowLeft, ArrowRight, MoveHorizontal } from 'lucide-react'
+import { ArrowLeft, ArrowRight, MoveHorizontal } from '../icons.js'
 import { a } from '../data.js'
 import { articles as posts } from '../pagedata.js'
 import useLoopSlider from './useLoopSlider.js'

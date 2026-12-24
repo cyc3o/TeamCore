@@ -15,7 +15,7 @@ export default function Hero() {
           <p><b className="brand">Ryvont</b> turns ambitious ideas into useful digital products—combining product strategy, AI and serious engineering.</p>
           <div className="actions">
             <Button>Get Started</Button>
-            <Button href="#why" variant="text" icon="arrow-light.svg">Who we are</Button>
+            <Button href="#why" variant="text">Who we are</Button>
           </div>
           <div className="rating">
             <div className="faces">{[1, 2, 3].map((n) => <img key={n} src={a(`avatar-${n}.webp`)} alt="" />)}</div>

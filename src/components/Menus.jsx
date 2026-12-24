@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, ArrowUpRight, Box, Building2, ChevronRight, Code, Globe, GraduationCap, Heart, MessageCircle, ShoppingBag, Smartphone, Sparkles, UserPlus, Users } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Box, Building2, ChevronRight, Code, Globe, GraduationCap, Heart, MessageCircle, ShoppingBag, Smartphone, Sparkles, UserPlus, Users } from '../icons.js'
 import TechIcon from './TechIcon.jsx'
 import { slug } from '../data.js'
 

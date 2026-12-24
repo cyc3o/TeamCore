@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from '../icons.js'
 
 const DOT = 12
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches

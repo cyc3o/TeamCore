@@ -16,6 +16,7 @@ const pages = [
   ['/industries/:slug', lazy(() => import('./pages/IndustryDetail.jsx'))],
   ['/products', lazy(() => import('./pages/Products.jsx'))],
   ['/products/:slug', lazy(() => import('./pages/ProductDetail.jsx'))],
+  ['/downloads', lazy(() => import('./pages/Downloads.jsx'))],
   ['/blog', lazy(() => import('./pages/Blog.jsx'))],
   ['/blog/:slug', lazy(() => import('./pages/BlogPost.jsx'))],
   ['/faq', lazy(() => import('./pages/Faq.jsx'))],
@@ -26,7 +27,17 @@ const pages = [
 
 export default function App() {
   const path = useRoute()
-  useEffect(() => { if (!location.hash) scrollTo({ top: 0 }) }, [path])
+  // A link to a section waits for its page to arrive, then goes to it.
+  useEffect(() => {
+    if (!location.hash) { scrollTo({ top: 0 }); return }
+    let tries = 0
+    const t = setInterval(() => {
+      const spot = document.getElementById(location.hash.slice(1))
+      if (spot) spot.scrollIntoView({ behavior: 'instant' })
+      if (spot || ++tries > 40) clearInterval(t)
+    }, 50)
+    return () => clearInterval(t)
+  }, [path])
 
   if (match('/', path)) return <Home />
   const wait = <div className="page-wait" />

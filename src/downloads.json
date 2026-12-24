@@ -1,0 +1,414 @@
+{
+ "docqora": {
+  "version": "1.0.0",
+  "files": [
+   {
+    "os": "macos",
+    "chip": "Apple Silicon",
+    "kind": "Disk Image",
+    "ext": "dmg",
+    "name": "docqora-1.0.0-macos-aarch64.dmg",
+    "size": 175139061,
+    "sha256": "bba77b332572857540e7c62975a48383aab4ec2a9d9090fd75e2e4472a98ac86"
+   },
+   {
+    "os": "linux",
+    "chip": "x64",
+    "kind": "Debian And Ubuntu",
+    "ext": "deb",
+    "name": "docqora-1.0.0-linux-x86_64.deb",
+    "size": 178989270,
+    "sha256": "09ac8c4d39f569fed40c61cac213504895afc1cb6c8638187708b16d21357c73"
+   },
+   {
+    "os": "linux",
+    "chip": "x64",
+    "kind": "AppImage",
+    "ext": "AppImage",
+    "name": "docqora-1.0.0-linux-x86_64.AppImage",
+    "size": 163269112,
+    "sha256": "45920b550b14ae15881e486703cb6b2944b24f351e6962e027d1e54a0e701d27"
+   },
+   {
+    "os": "windows",
+    "chip": "x64",
+    "kind": "Portable",
+    "ext": "zip",
+    "name": "docqora-1.0.0-windows-x64-portable.zip",
+    "size": 179330542,
+    "sha256": "6755b23af42917fe755eae5aa4fe1b28a0d952c250c5992f6088d6ab9587781c"
+   },
+   {
+    "os": "linux",
+    "chip": "x64",
+    "kind": "Archive",
+    "ext": "tar.gz",
+    "name": "docqora-1.0.0-linux-x86_64.tar.gz",
+    "size": 175565646,
+    "sha256": "9bfa472f14ffc249cb5f9dbac2fba36277914377fd7c6cbd8ada97c68f5cc66f"
+   },
+   {
+    "os": "linux",
+    "chip": "ARM64",
+    "kind": "Debian And Ubuntu",
+    "ext": "deb",
+    "name": "docqora-1.0.0-linux-aarch64.deb",
+    "size": 174473446,
+    "sha256": "89f4564ba2866bf5af7ac0cac222a6257bcf0e25184698ba343af94353ac4bbd"
+   },
+   {
+    "os": "linux",
+    "chip": "ARM64",
+    "kind": "Fedora And openSUSE",
+    "ext": "rpm",
+    "name": "docqora-1.0.0-linux-aarch64.rpm",
+    "size": 179617742,
+    "sha256": "a0847aa535e557c6f53031890421857f336945e29ae17601146872631de03e99"
+   },
+   {
+    "os": "linux",
+    "chip": "ARM64",
+    "kind": "AppImage",
+    "ext": "AppImage",
+    "name": "docqora-1.0.0-linux-aarch64.AppImage",
+    "size": 157248008,
+    "sha256": "5625f4e5d861f25a9985eb494aefff84c98e1cc28b88409f934bbe0708846ab6"
+   },
+   {
+    "os": "linux",
+    "chip": "ARM64",
+    "kind": "Archive",
+    "ext": "tar.gz",
+    "name": "docqora-1.0.0-linux-aarch64.tar.gz",
+    "size": 169140986,
+    "sha256": "564451c8ffa1fec63ee529556a5996ef6b5e1fb0f68151e507349a99490aab9c"
+   }
+  ]
+ },
+ "mirrorforge": {
+  "version": "0.7.1",
+  "files": [
+   {
+    "os": "macos",
+    "chip": "Apple Silicon",
+    "kind": "ZIP Archive",
+    "ext": "zip",
+    "name": "MirrorForge-macos-aarch64.zip",
+    "size": 39058686,
+    "sha256": "52d6c9719d9a30b5ad8ae5ffc07d499ce507ef95994f96bf2db821648b717521"
+   },
+   {
+    "os": "windows",
+    "chip": "x64",
+    "kind": "ZIP Archive",
+    "ext": "zip",
+    "name": "MirrorForge-windows-x86_64.zip",
+    "size": 44655272,
+    "sha256": "ef1b563744e532273e48747d69385b85fb7cffe9b57634d497abe73233f59d74"
+   },
+   {
+    "os": "linux",
+    "chip": "x64",
+    "kind": "Archive",
+    "ext": "tar.gz",
+    "name": "MirrorForge-linux-x86_64.tar.gz",
+    "size": 47528379,
+    "sha256": "dd985e332b5685c64f24a9c0971947a08aaffaf839d971c3b34be1d577811145"
+   },
+   {
+    "os": "macos",
+    "chip": "Intel",
+    "kind": "ZIP Archive",
+    "ext": "zip",
+    "name": "MirrorForge-macos-x86_64.zip",
+    "size": 42856781,
+    "sha256": "d43225fb7e8973f8087abb9191016d1bd2ed1608c6f65997d3c739aaec90d22f"
+   }
+  ]
+ },
+ "qmetiooma": {
+  "version": "1.0.0",
+  "files": [
+   {
+    "os": "windows",
+    "chip": "x64",
+    "kind": "Installer",
+    "ext": "exe",
+    "name": "Q-metiooma-Browser-Setup-1.0.0-x64.exe",
+    "size": 139631542,
+    "sha256": "808f9e899d91af654cd1c750cd4162ac17c79189b1e345849af601866da15827"
+   },
+   {
+    "os": "macos",
+    "chip": "Apple Silicon",
+    "kind": "Disk Image",
+    "ext": "dmg",
+    "name": "Q-metiooma-Browser-1.0.0-mac-arm64.dmg",
+    "size": 143835177,
+    "sha256": "0e5360698899fa0e8b09c5c98c0dd6a475ccf73712f68c4249c15a96e9ca5857"
+   },
+   {
+    "os": "linux",
+    "chip": "x64",
+    "kind": "Debian And Ubuntu",
+    "ext": "deb",
+    "name": "Q-metiooma-Browser-1.0.0-linux-amd64.deb",
+    "size": 130345048,
+    "sha256": "5c8b57cfaf277fdda11649d12bca9ed2fef62def3a2d26fd4bc890da036439ae"
+   },
+   {
+    "os": "linux",
+    "chip": "x64",
+    "kind": "AppImage",
+    "ext": "AppImage",
+    "name": "Q-metiooma-Browser-1.0.0-linux-x86_64.AppImage",
+    "size": 163519728,
+    "sha256": "0a3bdb893d93397e48e7cd894ac5a060d789818d1e50f578b56a83756e94966e"
+   },
+   {
+    "os": "windows",
+    "chip": "x64",
+    "kind": "Portable",
+    "ext": "exe",
+    "name": "Q-metiooma-Browser-Portable-1.0.0-x64.exe",
+    "size": 124807308,
+    "sha256": "1aef8cc21d6a69254eb942c2b596ecb3140ce94a62249143f0eabcb74e725547"
+   },
+   {
+    "os": "windows",
+    "chip": "ARM64",
+    "kind": "Installer",
+    "ext": "exe",
+    "name": "Q-metiooma-Browser-Setup-1.0.0-arm64.exe",
+    "size": 133677415,
+    "sha256": "fd95ed6fdee3ad38818cf2d325bbf29ec18d8c47baa09a30c523be5f78037b8d"
+   },
+   {
+    "os": "macos",
+    "chip": "Intel",
+    "kind": "Disk Image",
+    "ext": "dmg",
+    "name": "Q-metiooma-Browser-1.0.0-mac-x64.dmg",
+    "size": 148473546,
+    "sha256": "37e40ce87f907e7b76a7c7640e8f3d76f9ea26085d5a736d3934ad054915e47b"
+   }
+  ]
+ },
+ "studioultra": {
+  "version": "0.21.2",
+  "files": [
+   {
+    "os": "windows",
+    "chip": "x64",
+    "kind": "Installer",
+    "ext": "exe",
+    "name": "studioultra-0.21.2-windows-x64-setup.exe",
+    "size": 66899865,
+    "sha256": "18510fa5e9004d3bff2c2fde9ba47b43d8b78042f0051193502d06d51f36b309"
+   },
+   {
+    "os": "macos",
+    "chip": "Apple Silicon And Intel",
+    "kind": "Disk Image",
+    "ext": "dmg",
+    "name": "studioultra-0.21.2-macos-universal.dmg",
+    "size": 135459088,
+    "sha256": "3585b45f6dee7d4e60ce8c601d85ed0dc5b12d41ef81062cbd21bc1f41e069db"
+   },
+   {
+    "os": "windows",
+    "chip": "x64",
+    "kind": "MSI Installer",
+    "ext": "msi",
+    "name": "studioultra-0.21.2-windows-x64.msi",
+    "size": 66076672,
+    "sha256": "5eda26060fb8534d310184f35bbaf36474047cbb552ecea638eb75920300b83d"
+   },
+   {
+    "os": "linux",
+    "chip": "x64",
+    "kind": "Debian And Ubuntu",
+    "ext": "deb",
+    "name": "studioultra-0.21.2-linux-x86_64.deb",
+    "size": 87294910,
+    "sha256": "89ca68b32f2eb0bfe1d52b145106bf146396eb070612dae0ac9538d8a50e2295"
+   },
+   {
+    "os": "linux",
+    "chip": "x64",
+    "kind": "Fedora And openSUSE",
+    "ext": "rpm",
+    "name": "studioultra-0.21.2-linux-x86_64.rpm",
+    "size": 89804453,
+    "sha256": "96c80bc8ac1baad2e01c0e5ec6ebb7d524238fe4571f85f8b0fd9973a551b025"
+   },
+   {
+    "os": "windows",
+    "chip": "x64",
+    "kind": "Portable",
+    "ext": "zip",
+    "name": "studioultra-0.21.2-windows-x64-portable.zip",
+    "size": 89328992,
+    "sha256": "22dd648f849cbb805b94366ba850da0af4794b6b55ea7a52607daaaac94b0d5b"
+   },
+   {
+    "os": "linux",
+    "chip": "x64",
+    "kind": "Archive",
+    "ext": "tar.gz",
+    "name": "studioultra-0.21.2-linux-x86_64.tar.gz",
+    "size": 85913708,
+    "sha256": "82337dbc698793c4b94178f5dc9febc18fac0fccf5038753e96426c93cf38ad7"
+   }
+  ]
+ },
+ "texelvane": {
+  "version": "0.7.4",
+  "files": [
+   {
+    "os": "windows",
+    "chip": "x64",
+    "kind": "Installer",
+    "ext": "exe",
+    "name": "texelvane-0.7.4-windows-x64.exe",
+    "size": 178324480,
+    "sha256": "e15c7e01fd7f123b68bbf69f94b14a4f0596bd974f3d30afef44918d495e3aa7"
+   },
+   {
+    "os": "macos",
+    "chip": "Apple Silicon",
+    "kind": "Disk Image",
+    "ext": "dmg",
+    "name": "texelvane-0.7.4-macos-aarch64.dmg",
+    "size": 72137320,
+    "sha256": "eaeef4200915e1755527ee6f6d769b195a6ff16d2209503f68e085d7335a3eff"
+   },
+   {
+    "os": "windows",
+    "chip": "x64",
+    "kind": "MSI Installer",
+    "ext": "msi",
+    "name": "texelvane-0.7.4-windows-x64.msi",
+    "size": 60256256,
+    "sha256": "2c3597b0ad8cfcd48b8d6262fd6ccd56a2e94234ba17be3610a2df9e7986c810"
+   },
+   {
+    "os": "linux",
+    "chip": "x64",
+    "kind": "Debian And Ubuntu",
+    "ext": "deb",
+    "name": "texelvane-0.7.4-linux-x86_64.deb",
+    "size": 78677734,
+    "sha256": "66d837f20c9fbbf2717ed172e290a2e1082e02f099182481ab63987adf636b63"
+   },
+   {
+    "os": "linux",
+    "chip": "x64",
+    "kind": "Fedora And openSUSE",
+    "ext": "rpm",
+    "name": "texelvane-0.7.4-linux-x86_64.rpm",
+    "size": 78161021,
+    "sha256": "160f16aa24826f77ae12829f8176a3c070250a63855c3b342786bef59a46749a"
+   },
+   {
+    "os": "linux",
+    "chip": "x64",
+    "kind": "AppImage",
+    "ext": "AppImage",
+    "name": "texelvane-0.7.4-linux-x86_64.AppImage",
+    "size": 70715896,
+    "sha256": "5247e2fe221a5ee2fa234ab1a9a6d9fe3dc55608b44fe9368f7bc41da6cc31d3"
+   },
+   {
+    "os": "windows",
+    "chip": "x64",
+    "kind": "Portable",
+    "ext": "zip",
+    "name": "texelvane-0.7.4-windows-x64-portable.zip",
+    "size": 82419565,
+    "sha256": "97311a6507e92666c8eb6e375dc48ed01dba6f0a71ea8d5bd69a77410d899906"
+   },
+   {
+    "os": "linux",
+    "chip": "x64",
+    "kind": "Archive",
+    "ext": "tar.gz",
+    "name": "texelvane-0.7.4-linux-x86_64.tar.gz",
+    "size": 76981685,
+    "sha256": "cf47e27473d3ca4ce82e6565bc6c524cbd5acbc85f2ae9fc17e26bd01ee9ca06"
+   },
+   {
+    "os": "windows",
+    "chip": "ARM64",
+    "kind": "Installer",
+    "ext": "exe",
+    "name": "texelvane-0.7.4-windows-arm64.exe",
+    "size": 149307904,
+    "sha256": "64c04cf0216b83d99189c16ab4d8ec5902b72d37e0077aa7aa7311fda20a06ce"
+   },
+   {
+    "os": "macos",
+    "chip": "Intel",
+    "kind": "Disk Image",
+    "ext": "dmg",
+    "name": "texelvane-0.7.4-macos-x86_64.dmg",
+    "size": 78619641,
+    "sha256": "66ed9ea6e1354ff3e53b983dcf373025666ead0db23a4d53182218d96eacfdb3"
+   },
+   {
+    "os": "windows",
+    "chip": "ARM64",
+    "kind": "MSI Installer",
+    "ext": "msi",
+    "name": "texelvane-0.7.4-windows-arm64.msi",
+    "size": 54837248,
+    "sha256": "ea7664b8cb7ef1f379d6890df5723ac13c4e8b8facf646f9c7a26e08456b5f3b"
+   },
+   {
+    "os": "linux",
+    "chip": "ARM64",
+    "kind": "Debian And Ubuntu",
+    "ext": "deb",
+    "name": "texelvane-0.7.4-linux-aarch64.deb",
+    "size": 75500278,
+    "sha256": "8f3ef205fa38e59d251145288c6db5d72a2a1d93cb1d8d513d47fb52cb14a0c4"
+   },
+   {
+    "os": "linux",
+    "chip": "ARM64",
+    "kind": "Fedora And openSUSE",
+    "ext": "rpm",
+    "name": "texelvane-0.7.4-linux-aarch64.rpm",
+    "size": 74717572,
+    "sha256": "4ad9182cee667adb5e1186d20c921da30ab22290f7425f24c1757d8d2b1a1c90"
+   },
+   {
+    "os": "linux",
+    "chip": "ARM64",
+    "kind": "AppImage",
+    "ext": "AppImage",
+    "name": "texelvane-0.7.4-linux-aarch64.AppImage",
+    "size": 66767368,
+    "sha256": "d96f9df03dbea7ac3d121d1b6f1bf44578d2d28a8cea4c7c2cfdb039545f0351"
+   },
+   {
+    "os": "windows",
+    "chip": "ARM64",
+    "kind": "Portable",
+    "ext": "zip",
+    "name": "texelvane-0.7.4-windows-arm64-portable.zip",
+    "size": 75911704,
+    "sha256": "bb2538cdd34a0539c7c7e440ba9b419e8aa0353f3ea959d5a77fceebe6bed44d"
+   },
+   {
+    "os": "linux",
+    "chip": "ARM64",
+    "kind": "Archive",
+    "ext": "tar.gz",
+    "name": "texelvane-0.7.4-linux-aarch64.tar.gz",
+    "size": 72264219,
+    "sha256": "96a222f14c9429db7ecb1242aab99dd10dae26f98bdbe5f3734524981608f3c9"
+   }
+  ]
+ }
+}

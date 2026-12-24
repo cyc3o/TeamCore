@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, X } from '../icons.js'
 import ProductCard from '../components/ProductCard.jsx'
 import LineNav from '../components/LineNav.jsx'
 import WhyGlyph from '../components/WhyGlyph.jsx'
@@ -45,7 +45,7 @@ export const Services = ({ eyebrow = 'WHAT WE DO', title = <>From first thought<
               {icon === 'hex' ? <img src={a('hexagon.svg')} alt="" /> : <i className={icon} />}
             </div>
             <h3>{title}</h3><p>{text}</p>
-            <a className="more" href={`/services/${slug(title)}`}>{link || title}<img src={a('arrow-blue.svg')} width="20" height="20" alt="" /></a>
+            <a className="more" href={`/services/${slug(title)}`}>{link || title}<ArrowRight size={20} /></a>
           </article>
         ))}
       </div>
@@ -154,7 +154,7 @@ export function Why() {
           <div><Eyebrow>Why Ryvont</Eyebrow><h2>Visionary Minds<br />Significant Influence.</h2></div>
           <div className="aside">
             <p className="lead">We Built Ryvont To Be The Partner We Always Wanted To Work With: Senior, Direct, Fast, And Deeply Invested.</p>
-            <Button variant="outline" icon="why-arrow.svg">Meet The Studio</Button>
+            <Button variant="outline">Meet The Studio</Button>
           </div>
         </div>
         <div className="why-box"><div className={`accordion ${auto ? 'auto' : ''} ${seen ? 'seen' : ''} ${moving ? 'moving' : ''}`} ref={box}

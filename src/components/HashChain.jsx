@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Box, Code, Link2, Shield } from 'lucide-react'
+import { Box, Code, Link2, Shield } from '../icons.js'
 import { web3 } from '../data.js'
 import { useSeen } from './useSeen.js'
 

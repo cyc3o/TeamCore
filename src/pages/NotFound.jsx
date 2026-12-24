@@ -9,7 +9,7 @@ export default function NotFound() {
         lead="The address does not match anything on the site. It may have moved, or the link may be wrong.">
         <div className="actions">
           <Button href="/">Back to home</Button>
-          <Button href="/contact" variant="text" icon="arrow-light.svg">Tell us what you were looking for</Button>
+          <Button href="/contact" variant="text">Tell us what you were looking for</Button>
         </div>
       </PageTop>
       <main><section className="paper block" /></main>

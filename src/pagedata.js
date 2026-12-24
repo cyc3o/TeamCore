@@ -715,42 +715,36 @@ export const techPages = {
   },
 }
 
-// Product pages. The facts come from each project's README and its latest release on GitHub.
-const threeSystems = (win, mac, linux) => [['Windows', ...win], ['macOS', ...mac], ['Linux', ...linux]]
+// Product pages. The facts come from each project's README; versions and files are in downloads.json.
 export const productPages = {
   docqora: {
-    version: '1.0.0', title: 'A Word Processor That Keeps Up With You.', capsTitle: 'Everything You Need to Finish the Document.', usesTitle: 'Made for Documents That Matter.',
+    title: 'A Word Processor That Keeps Up With You.', capsTitle: 'Everything You Need to Finish the Document.', usesTitle: 'Made for Documents That Matter.',
     lead: 'Docqora Opens Your Word Files, Lets You Write Without Waiting And Exports A Clean PDF.', body: 'It Is A Real Desktop Program Written In Rust, Not A Web Page In A Window.', note: 'No Account Is Needed, And Your Documents Stay On Your Computer.',
     caps: [['Write and Lay Out', 'Styles, Tables, Pictures, Charts, Footnotes, Columns And A Table Of Contents.'], ['Real Equations', 'Type An Equation The Way You Would Say It. It Stays Editable In The Word File.'], ['Review Together', 'Track Changes, Comment In The Margin And Compare Two Versions.'], ['Clean PDF Export', 'Turn A Finished Word File Into A PDF On Your Own Computer.']],
     uses: [['Reports and Theses', 'Long Documents With Equations, Notes And Contents.'], ['Contract Review', 'Follow Every Change And Accept Or Reject It.'], ['Many Languages', 'Built-In Fonts Cover Hindi, Thai, Japanese, Arabic And More.']],
-    files: threeSystems(['x64', 'Portable .zip'], ['Apple Silicon', '.dmg'], ['x86_64 And ARM64', '.deb, .AppImage, .tar.gz']),
   },
   mirrorforge: {
-    version: '0.7.1', title: 'See How Software Works. Then Build Your Own.', capsTitle: 'Everything You Need to Study and Build.', usesTitle: 'Designed for Curious Builders.',
+    title: 'See How Software Works. Then Build Your Own.', capsTitle: 'Everything You Need to Study and Build.', usesTitle: 'Designed for Curious Builders.',
     lead: 'MirrorForge Shows How Websites, Apps And Games Work, Then Builds Your Own Version With AI.', body: 'It Is A Desktop App Written In Rust, With 336 Tools For Inspection And Building.', note: 'Study Software You Own Or Have Permission To Inspect.',
     caps: [['Look Inside', 'Study Programs, Websites, Game Files, Archives And Databases.'], ['19 Starting Points', 'Build In Rust, Python, React, Next.js, Godot, Unity And More.'], ['Your Choice of AI', 'Works With Coding Agents You Already Use, Or An AI API Key.'], ['Many Languages', 'English Plus 16 Translations Of The Interface.']],
     uses: [['Learning', 'Understand How A Finished Product Is Put Together.'], ['Prototyping', 'Move From A Reference To A First Version Of Your Own.'], ['Technical Research', 'Inspect Formats And Structure In One Place.']],
-    files: threeSystems(['x64', '.zip'], ['Apple Silicon And Intel', '.zip'], ['x86_64', '.tar.gz']),
   },
   qmetiooma: {
-    version: '1.0.0', title: 'A Browser That Minds Its Own Business.', capsTitle: 'Everything You Need to Browse Privately.', usesTitle: 'Designed for Private Browsing.',
+    title: 'A Browser That Minds Its Own Business.', capsTitle: 'Everything You Need to Browse Privately.', usesTitle: 'Designed for Private Browsing.',
     lead: 'Q-metiooma Is A Private Desktop Browser Built On Chromium.', body: 'Privacy Tools Are Part Of The Browser Itself, So There Is Nothing Extra To Install.', note: 'Open Source Under The MIT License, So Anyone Can Read How It Works.',
     caps: [['Tor Windows', 'Open A Window That Runs Through Tor, With A Kill Switch.'], ['Tracker Blocking', 'Ads And Trackers Are Blocked In The Network Layer.'], ['Ghost Tabs', 'Use A Separate Tab For Browsing You Do Not Want To Keep.'], ['Panic Mode', 'Clear The Screen Quickly When You Need To.']],
     uses: [['Everyday Browsing', 'Fewer Ads And Trackers Without Extra Setup.'], ['Sensitive Research', 'Use A Tor Window When The Topic Calls For It.'], ['Shared Computers', 'Leave Less Behind When You Finish.']],
-    files: threeSystems(['x64 And ARM64', '.exe'], ['Apple Silicon And Intel', '.dmg'], ['x86_64', '.deb, .AppImage']),
   },
   studioultra: {
-    version: '0.21.2', title: 'Edit, Grade and Mix in One Native Editor.', capsTitle: 'Everything You Need to Finish the Cut.', usesTitle: 'Designed for Careful Editing.',
+    title: 'Edit, Grade and Mix in One Native Editor.', capsTitle: 'Everything You Need to Finish the Cut.', usesTitle: 'Designed for Careful Editing.',
     lead: 'Studio Ultra Is A Professional Non-Linear Video Editor Written In Pure Rust.', body: 'It Works On Exact Integer Time And Runs Natively On Windows, macOS And Linux.', note: 'Studio Ultra Is In Alpha. Keep A Copy Of Important Projects.',
     caps: [['Timeline Editing', 'Familiar Panels And Workspaces, Built On Exact Integer Time.'], ['Color Grading', 'Grade Each Shot In A Dedicated Color Workspace.'], ['Audio Mixing', 'Mix Sound With Live Loudness Meters.'], ['Its Own Codecs', 'H.264, HEVC, ProRes And AAC Support Written For The Editor.']],
     uses: [['Documentaries', 'Titles, Captions, Music And Archive Footage On One Timeline.'], ['Short Films', 'Cut, Grade And Mix Without Changing Programs.'], ['Automation', 'Use The Separate Command-Line Tool For Repeated Work.']],
-    files: threeSystems(['x64', '.exe, .msi, Portable .zip'], ['Universal', '.dmg'], ['x86_64', '.deb, .rpm, .tar.gz']),
   },
   texelvane: {
-    version: '0.7.4', title: 'Paint Materials Straight Onto the Model.', capsTitle: 'Everything You Need to Texture a Model.', usesTitle: 'Designed for 3D Artists.',
+    title: 'Paint Materials Straight Onto the Model.', capsTitle: 'Everything You Need to Texture a Model.', usesTitle: 'Designed for 3D Artists.',
     lead: 'Texelvane Is Free, Open-Source 3D Texture Painting Software.', body: 'Open A glTF, FBX, USD Or OBJ Mesh, Paint It And Export Textures For Your Engine Or Renderer.', note: 'It Runs On Your Own Computer And Is Open Source.',
     caps: [['Layers and Masks', 'Stack Materials And Paint Wear And Detail By Hand.'], ['Mesh Map Baking', 'Bake Ambient Occlusion And Curvature From The Model.'], ['GPU Path Tracing', 'See Materials Under Realistic Light As You Work.'], ['PBR Export', 'Export Game-Ready Texture Maps For Your Engine.']],
     uses: [['Game Art', 'Prepare Textures For Real-Time Engines.'], ['Product Models', 'Give A 3D Model Believable Materials.'], ['Technical Art', 'Use The Command Line For Repeated Work.']],
-    files: threeSystems(['x64 And ARM64', '.exe, .msi, Portable .zip'], ['Apple Silicon And Intel', '.dmg'], ['x86_64 And ARM64', '.deb, .rpm, .AppImage']),
   },
 }

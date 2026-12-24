@@ -21,7 +21,7 @@ export const Journal = () => (
     <div className="wrap">
       <div className="head">
         <div><Eyebrow>THE JOURNAL</Eyebrow><h2>Ideas worth sharing.</h2></div>
-        <Button href="/blog" variant="outline" icon="why-arrow.svg">Explore All Insights</Button>
+        <Button href="/blog" variant="outline">Explore All Insights</Button>
       </div>
     </div>
     <PostSlider />

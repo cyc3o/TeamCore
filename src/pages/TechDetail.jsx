@@ -1,4 +1,4 @@
-import { Activity, Code, Layers, LayoutGrid, Link2, RectangleHorizontal, RefreshCw, Spline, Wrench, Zap } from 'lucide-react'
+import { Activity, Code, Layers, LayoutGrid, Link2, RectangleHorizontal, RefreshCw, Spline, Wrench, Zap } from '../icons.js'
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
 import { Footer } from '../sections/Bottom.jsx'
@@ -37,7 +37,7 @@ export default function TechDetail({ slug }) {
             </div>
             <Cards className="build-cards" items={page.build} render={([title, text], i) => {
               const Icon = buildIcons[i]
-              return <article key={title} style={{ '--i': i }}><Icon strokeWidth={1.6} /><h3>{title}</h3><p>{text}</p></article>
+              return <article key={title} style={{ '--i': i }}><Icon /><h3>{title}</h3><p>{text}</p></article>
             }} />
           </div>
         </section>
@@ -64,7 +64,7 @@ export default function TechDetail({ slug }) {
           <div className="wrap">
             <SplitHead small eyebrow="WORKING TOGETHER" title="Better Technology. Stronger Solutions.">
               <p>{g.name} works alongside the rest of the stack to create complete digital products.</p>
-              <a className="go" href="/technologies">Explore All Technologies</a>
+              <a className="read-on" href="/technologies">Explore All Technologies</a>
             </SplitHead>
             <Cards className="mates" items={others} render={(o, i) => (
               <a key={o.slug} href={`/technologies/${o.slug}`} style={{ '--i': i }}><TechIcon name={o.items[0]} /><h3>{o.name}</h3><p>{o.text}</p></a>

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Activity, ArrowUp, Building2, CalendarClock, Check, ClipboardList, Cloud, Flag, HeartPulse, Landmark, LifeBuoy, MessagesSquare, Milestone, ReceiptText, Rocket, ShoppingBag, Sparkles, UserPlus, Users, Wallet, Workflow, Wrench } from 'lucide-react'
+import { Activity, ArrowUp, Building2, CalendarClock, Check, ClipboardList, Cloud, Flag, HeartPulse, Landmark, LifeBuoy, MessagesSquare, Milestone, ReceiptText, Rocket, ShoppingBag, Sparkles, UserPlus, Users, Wallet, Workflow, Wrench } from '../icons.js'
 import { a, faqs } from '../data.js'
 import { Eyebrow } from './ui.jsx'
 import { useSeen } from './useSeen.js'

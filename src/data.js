@@ -4,7 +4,7 @@ export { a }
 // Titles become addresses: 'Blockchain & Web3 Development' -> 'blockchain-web3-development'.
 export const slug = (s) => s.toLowerCase().replace(/&/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-export const nav = [['About Us', false, '/about'], ['Products', false, '/products'], ['Services', true, '/services'], ['Technologies', true, '/technologies'], ['Industries', true, '/industries'], ['Blog', false, '/blog']]
+export const nav = [['About Us', false, '/about'], ['Products', false, '/products'], ['Services', true, '/services'], ['Technologies', true, '/technologies'], ['Industries', true, '/industries'], ['Downloads', false, '/downloads'], ['Blog', false, '/blog']]
 
 export const services = [
   ['orbit', 'AI-Powered Software Solutions', 'Intelligent products and automations that turn your data into faster decisions and a measurable competitive advantage.'],
@@ -20,8 +20,8 @@ export const work = [
   { slug: 'docqora', status: 'Released', title: 'Docqora', repo: 'Docqora', fit: 'top', text: 'A Fast Native Word Processor. Opens Word Files, Writes Equations, Tracks Changes And Exports Clean PDF.' },
   { slug: 'mirrorforge', status: 'Released', title: 'MirrorForge', repo: 'MirrorForge', fit: 'center', text: 'Shows How Websites, Apps And Games Work, Then Builds Your Own Version With AI.' },
   { slug: 'qmetiooma', status: 'Released', title: 'Q-metiooma Browser', repo: 'Q-metiooma-Browser', fit: 'top', text: 'A Fast, Private Desktop Web Browser With Tor Windows, For Windows, macOS And Linux.' },
-  { slug: 'studioultra', status: 'On GitHub', title: 'Studio Ultra', repo: 'StudioUltra', fit: 'top', text: 'A Professional Video Editor Written In Rust, With Its Own H.264, HEVC, ProRes And AAC Codecs.' },
-  { slug: 'texelvane', status: 'On GitHub', title: 'Texelvane', repo: 'Texelvane', fit: 'center', text: 'Free, Open-Source 3D Texture Painting With GPU Path Tracing And Game-Ready PBR Export.' },
+  { slug: 'studioultra', status: 'Alpha', title: 'Studio Ultra', repo: 'StudioUltra', fit: 'top', text: 'A Professional Video Editor Written In Rust, With Its Own H.264, HEVC, ProRes And AAC Codecs.' },
+  { slug: 'texelvane', status: 'Released', title: 'Texelvane', repo: 'Texelvane', fit: 'center', text: 'Free, Open-Source 3D Texture Painting With GPU Path Tracing And Game-Ready PBR Export.' },
 ]
 
 export const why = [
@@ -93,6 +93,6 @@ export const promises = [
 ]
 
 export const footer = {
-  'Why Ryvont': ['About Us', 'Services', 'Technologies', 'Case Studies', 'Industries', 'Insights', 'Career'],
+  'Why Ryvont': ['About Us', 'Services', 'Technologies', 'Case Studies', 'Downloads', 'Industries', 'Insights', 'Career'],
   Solutions: ['AI Product Development', 'Digital Product Engineering', 'Web Application Development', 'Platform Modernization', 'Dedicated Product Teams'],
 }

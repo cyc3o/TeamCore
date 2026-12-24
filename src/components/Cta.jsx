@@ -17,7 +17,7 @@ export default function Cta({
         <p>{text}</p>
         <div className="actions">
           <Button href={href}>{action}</Button>
-          {second && <Button href={secondHref} variant="text" icon="arrow-light.svg">{second}</Button>}
+          {second && <Button href={secondHref} variant="text">{second}</Button>}
         </div>
       </div>
     </section>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowDown } from 'lucide-react'
+import { ArrowDown } from '../icons.js'
 
 const items = [
   ['base-security', 'Security by Design', 'We consider access, data handling and risk from the beginning instead of treating security as a final review.'],

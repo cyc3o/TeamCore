@@ -20,6 +20,13 @@ app.post('/api/contact', async (req, res) => {
   }
 })
 
+// The product files that npm run downloads collected. A missing file is a 404, never the site's own page.
+app.use('/downloads', express.static(here('../downloads'), {
+  index: false, redirect: false,
+  setHeaders: (res) => res.setHeader('Content-Disposition', 'attachment'),
+}))
+app.get('/downloads/:product/:file', (req, res) => res.status(404).type('text').send('This file is not available.'))
+
 app.use(express.static(here('../dist')))
 // Every other address is a page of the site: hand back the app and let the router decide.
 app.get(/^\/(?!api\/).*/, (req, res) => res.sendFile(here('../dist/index.html')))
