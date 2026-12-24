@@ -17,11 +17,11 @@ export const services = [
 
 // slug names the cover (soft-*.webp) and the recording (demo-*.mp4); fit is the part of the recording to keep in view
 export const work = [
-  { slug: 'docqora', status: 'Released', title: 'Docqora', repo: 'Docqora', fit: 'top', text: 'A fast native word processor. Opens Word files, writes equations, tracks changes and exports clean PDF.' },
-  { slug: 'mirrorforge', status: 'Released', title: 'MirrorForge', repo: 'MirrorForge', fit: 'center', text: 'Shows how websites, apps and games work, then builds your own version with AI.' },
-  { slug: 'qmetiooma', status: 'Released', title: 'Q-metiooma Browser', repo: 'Q-metiooma-Browser', fit: 'top', text: 'A fast, private desktop web browser with Tor windows, for Windows, macOS and Linux.' },
-  { slug: 'studioultra', status: 'On GitHub', title: 'Studio Ultra', repo: 'StudioUltra', fit: 'top', text: 'A professional video editor written in Rust, with its own H.264, HEVC, ProRes and AAC codecs.' },
-  { slug: 'texelvane', status: 'On GitHub', title: 'Texelvane', repo: 'Texelvane', fit: 'center', text: 'Free, open-source 3D texture painting with GPU path tracing and game-ready PBR export.' },
+  { slug: 'docqora', status: 'Released', title: 'Docqora', repo: 'Docqora', fit: 'top', text: 'A Fast Native Word Processor. Opens Word Files, Writes Equations, Tracks Changes And Exports Clean PDF.' },
+  { slug: 'mirrorforge', status: 'Released', title: 'MirrorForge', repo: 'MirrorForge', fit: 'center', text: 'Shows How Websites, Apps And Games Work, Then Builds Your Own Version With AI.' },
+  { slug: 'qmetiooma', status: 'Released', title: 'Q-metiooma Browser', repo: 'Q-metiooma-Browser', fit: 'top', text: 'A Fast, Private Desktop Web Browser With Tor Windows, For Windows, macOS And Linux.' },
+  { slug: 'studioultra', status: 'On GitHub', title: 'Studio Ultra', repo: 'StudioUltra', fit: 'top', text: 'A Professional Video Editor Written In Rust, With Its Own H.264, HEVC, ProRes And AAC Codecs.' },
+  { slug: 'texelvane', status: 'On GitHub', title: 'Texelvane', repo: 'Texelvane', fit: 'center', text: 'Free, Open-Source 3D Texture Painting With GPU Path Tracing And Game-Ready PBR Export.' },
 ]
 
 export const why = [
