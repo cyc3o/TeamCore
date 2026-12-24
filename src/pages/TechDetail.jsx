@@ -1,26 +1,25 @@
-import { Activity, Code, Layers, LayoutGrid, Link2, RectangleHorizontal, RefreshCw, Spline, Wrench, Zap } from '../icons.js'
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
 import { Footer } from '../sections/Bottom.jsx'
 import { Work } from '../sections/Top.jsx'
 import { Eyebrow } from '../components/ui.jsx'
-import TechIcon from '../components/TechIcon.jsx'
-import { techGroups, techPages, techWhy } from '../pagedata.js'
-import { Cards, Cells, Intro, PhotoList, Questions, SplitHead } from './parts.jsx'
+import { techGroups, techPages } from '../pagedata.js'
+import { Intro, Questions, SplitHead } from './parts.jsx'
+import Build, { Tools } from './tech-detail/Build.jsx'
+import Mates from './tech-detail/Mates.jsx'
+import Mind from './tech-detail/Mind.jsx'
+import Strata from './tech-detail/Strata.jsx'
 import NotFound from './NotFound.jsx'
-
-const buildIcons = [Code, RefreshCw, RectangleHorizontal, Zap, Link2, Spline]
-const expertise = ['Business-focused development approach', 'User-centered implementation', 'Clean and maintainable architecture', 'Integration with the systems you already run', 'Scalable solutions for evolving products']
+import './tech-detail/tech-detail.css'
 
 export default function TechDetail({ slug }) {
   const g = techGroups.find((t) => t.slug === slug)
   if (!g) return <NotFound />
   const page = techPages[slug]
-  const others = techGroups.filter((t) => t.slug !== slug).slice(0, 4)
   return (
     <>
       <PageTop pic="tech-detail" trail={[['Technologies', '/technologies']]} crumb={g.name} title={g.title} lead={g.text} />
-      <main>
+      <main className={`td-${slug}`}>
         <section className="paper block">
           <div className="wrap">
             <Intro eyebrow={`ABOUT ${page.short}`} title={page.title} lead={page.lead}>
@@ -29,23 +28,20 @@ export default function TechDetail({ slug }) {
           </div>
         </section>
 
-        <section className="paper block joined">
-          <div className="wrap build">
-            <div className="build-head">
-              <Eyebrow>WHAT WE BUILD</Eyebrow><h2>{g.name} for Modern Businesses.</h2>
-              <ul>{g.items.map((name) => <li key={name} title={name}><TechIcon name={name} /><span className="sr">{name}</span></li>)}</ul>
+        <section className="paper block joined td-build">
+          <div className="wrap">
+            <div className="split-head small">
+              <div><Eyebrow>WHAT WE BUILD</Eyebrow><h2><span className="sentence">{g.name}</span> <span className="sentence">for Modern Businesses.</span></h2></div>
+              <Tools items={g.items} />
             </div>
-            <Cards className="build-cards" items={page.build} render={([title, text], i) => {
-              const Icon = buildIcons[i]
-              return <article key={title} style={{ '--i': i }}><Icon /><h3>{title}</h3><p>{text}</p></article>
-            }} />
+            <Build slug={slug} items={page.build} />
           </div>
         </section>
 
-        <section className="dark block tech-why">
+        <section className="dark glow block">
           <div className="wrap">
-            <SplitHead eyebrow="WHY IT MATTERS" title="A Stronger Foundation for Your Digital Product." />
-            <Cells tall items={techWhy} icons={[LayoutGrid, Layers, Activity, Wrench]} />
+            <SplitHead small eyebrow="WHY IT MATTERS" title={<><span className="sentence">A Stronger Foundation</span> <span className="sentence">for Your Digital Product.</span></>} />
+            <Strata />
           </div>
         </section>
 
@@ -54,9 +50,7 @@ export default function TechDetail({ slug }) {
             <SplitHead small eyebrow="OUR EXPERTISE" title="More Than Developers. Product-Minded Engineers.">
               <p>We look beyond the technology itself. Our team considers your product goals, user experience and technical requirements, so the work fits as part of a complete digital solution.</p>
             </SplitHead>
-            <PhotoList photo="/assets/pages/tech-expertise.webp" className="wide">
-              <ol className="ruled counted">{expertise.map((t, i) => <li key={t}><b>{String(i + 1).padStart(2, '0')}</b>{t}</li>)}</ol>
-            </PhotoList>
+            <Mind />
           </div>
         </section>
 
@@ -66,9 +60,7 @@ export default function TechDetail({ slug }) {
               <p>{g.name} works alongside the rest of the stack to create complete digital products.</p>
               <a className="read-on" href="/technologies">Explore All Technologies</a>
             </SplitHead>
-            <Cards className="mates" items={others} render={(o, i) => (
-              <a key={o.slug} href={`/technologies/${o.slug}`} style={{ '--i': i }}><TechIcon name={o.items[0]} /><h3>{o.name}</h3><p>{o.text}</p></a>
-            )} />
+            <Mates g={g} others={techGroups.filter((t) => t.slug !== slug)} />
           </div>
         </section>
 
