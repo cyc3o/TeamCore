@@ -2,6 +2,7 @@
 const marks = {
   // two sides leaning towards each other
   'Your technology partner': ['partner', <><circle className="a" cx="6.6" cy="9" r="3.7" /><circle className="b" cx="11.4" cy="9" r="3.7" /></>],
+  'Our Clients': ['partner', <><circle className="a" cx="6.6" cy="9" r="3.7" /><circle className="b" cx="11.4" cy="9" r="3.7" /></>],
   // work going up and down, like a meter
   'WHAT WE DO': ['do', <><rect className="a" x="3.2" y="4" width="2.6" height="10" rx="1.3" /><rect className="b" x="7.7" y="4" width="2.6" height="10" rx="1.3" /><rect className="c" x="12.2" y="4" width="2.6" height="10" rx="1.3" /></>],
   // a spark on the piece that was picked

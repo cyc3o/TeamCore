@@ -1,9 +1,11 @@
+import { useRef } from 'react'
 import { Button, Eyebrow, Head } from '../components/ui.jsx'
 import Honeycomb from '../components/Honeycomb.jsx'
 import PostSlider from '../components/PostSlider.jsx'
 import StatTiles from '../components/StatTiles.jsx'
 import ProcessSteps from '../components/ProcessSteps.jsx'
 import IndustryStage from '../components/IndustryStage.jsx'
+import { useSeen } from '../components/useSeen.js'
 
 export const Toolkit = () => (
   <section className="dark glow block">
@@ -28,10 +30,26 @@ export const Journal = () => (
   </section>
 )
 
+// The big word arrives as two halves from either side and locks together, which is what the line says.
+function Lockup() {
+  const box = useRef(null)
+  const seen = useSeen(box, 0.6, true)
+  return (
+    <div className={seen ? 'lockup locked' : 'lockup'} ref={box}>
+      <Eyebrow>Our Clients</Eyebrow>
+      <h2 aria-label="We Build Lasting Partnerships With Our Clients">
+        <span className="lockup-small">We Build Lasting</span>
+        <span className="lockup-word"><b>Partner</b><b>ships</b></span>
+        <span className="lockup-small">With Our Clients</span>
+      </h2>
+    </div>
+  )
+}
+
 export const Stats = () => (
   <section className="night block center stats-section">
     <div className="wrap">
-      <h2>We build lasting partnerships with<br />our clients</h2>
+      <Lockup />
       <StatTiles />
     </div>
   </section>
