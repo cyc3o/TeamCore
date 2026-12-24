@@ -1,25 +1,25 @@
-import { Goal, HandHeart, Telescope } from '../icons.js'
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
 import { Footer, Web3 } from '../sections/Bottom.jsx'
 import { Button, Eyebrow } from '../components/ui.jsx'
-import { a } from '../data.js'
 import { about } from '../pagedata.js'
-import { Cards, SplitHead } from './parts.jsx'
-
-const logos = ['agency', 'company', 'startup', 'venture', 'enterprise']
+import { SplitHead } from './parts.jsx'
+import Arch from './about/Arch.jsx'
+import Milestones from './about/Milestones.jsx'
+import Partners from './about/Partners.jsx'
+import Purpose from './about/Purpose.jsx'
+import './about/about.css'
 
 export default function About() {
-  const [mission, vision] = about.purpose
   return (
     <>
-      <PageTop crumb="About Us" title="We build software that earns its place."
+      <PageTop crumb="About Us" title="We Build Software That Earns Its Place."
         lead="Ryvont is a software studio that brings strategy, design and engineering under one roof — for our partners, and for a few products of our own." />
       <main>
         <section className="paper block story-band">
           <div className="wrap">
             <div className="story">
-              <div><Eyebrow>{about.story.eyebrow}</Eyebrow><h2>{about.story.title}</h2></div>
+              <div><Eyebrow>{about.story.eyebrow}</Eyebrow><h2>{about.story.title.split(/(?<=\.) /).map((s) => [<span className="sentence" key={s}>{s}</span>, ' '])}</h2></div>
               <div className="story-body">
                 <p>{about.story.body[0]}</p>
                 <p>{about.story.body[2]}</p>
@@ -30,49 +30,28 @@ export default function About() {
           </div>
         </section>
 
-        <section className="dark block trust-band">
+        <section className="dark glow block">
           <div className="wrap">
             <SplitHead eyebrow="WHY PARTNER WITH US" title="Built on Trust. Driven by What Matters.">
               <p>Great partnerships aren't built on promises alone. They're built through consistent communication, thoughtful decisions and a shared commitment to getting things right.</p>
             </SplitHead>
-            <Cards className="trust-grid" items={about.trust} render={([title, text], i) => (
-              <article key={title} style={{ '--i': i }}><h3>{title}</h3><p>{text}</p></article>
-            )} />
+            <Arch />
           </div>
         </section>
 
-        <section className="dark block evo-band">
+        <section className="dark block joined">
           <div className="wrap">
             <SplitHead eyebrow="OUR EVOLUTION" title="Every Milestone Moves Us Forward.">
               <p>A studio shaped by a shared passion for technology, creativity and meaningful problem-solving.</p>
             </SplitHead>
-            <div className="evo">
-              <img src="/assets/pages/about-evolution.webp" alt="" loading="lazy" />
-              <ol>
-                {about.milestones.map(([mark, title, text]) => (
-                  <li key={mark}><b>{mark}</b><div><h3>{title}</h3><p>{text}</p></div></li>
-                ))}
-              </ol>
-            </div>
+            <Milestones />
           </div>
         </section>
 
         <section className="cream block">
-          <div className="wrap">
+          <div className="wrap ab-oneline">
             <SplitHead eyebrow="WHAT DRIVES US" title="A Clear Purpose. A Bigger Vision." />
-            <div className="drive">
-              <article><Goal /><h3>{mission[0]}</h3><p>{mission[1]}</p></article>
-              <article><Telescope /><h3>{vision[0]}</h3><p>{vision[1]}</p></article>
-              <article className="drive-values">
-                <div>
-                  <HandHeart />
-                  <h3>Our Values</h3>
-                  <p>The principles that guide how we think, collaborate and build.</p>
-                  <img src="/assets/pages/about-values.webp" alt="" loading="lazy" />
-                </div>
-                <ul>{about.values.map(([name, text]) => <li key={name}><h4>{name}</h4><p>{text}</p></li>)}</ul>
-              </article>
-            </div>
+            <Purpose />
           </div>
         </section>
 
@@ -84,15 +63,15 @@ export default function About() {
             <h2>Visionary Minds. Significant Influence.</h2>
             <p className="people-lead">Behind every great solution is a team of people who care about getting it right.</p>
             <p className="people-text">Our people bring together diverse perspectives, specialised expertise and a shared passion for building meaningful digital experiences. The best work happens when talented people collaborate, challenge ideas and grow together.</p>
-            <Button href="/careers" variant="blue">Meet the team</Button>
+            <Button href="/careers" variant="blue">Meet The Team</Button>
           </div>
           <img src="/assets/pages/about-team.webp" alt="" loading="lazy" />
         </section>
 
-        <section className="paper logo-strip">
+        <section className="paper ab-partners">
           <div className="wrap">
             <h2>Your Trusted Software Development Partner</h2>
-            <ul>{logos.map((n) => <li key={n}><img src={a(`${n}-icon.svg`)} alt="" /><img src={a(`${n}-word.svg`)} alt={n} /></li>)}</ul>
+            <Partners />
           </div>
         </section>
         <Cta />
