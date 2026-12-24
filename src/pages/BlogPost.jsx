@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { Clock } from '../icons.js'
+import { art } from '../components/picture.js'
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
 import { Footer } from '../sections/Bottom.jsx'
@@ -49,7 +50,7 @@ function Article({ p }) {
   return (
     <article className="paper block article">
       <div className="wrap" ref={box}>
-        <img className="article-cover" src={`/assets/pages/${p.photo}${p.photo === 'post-mvp' ? '-cover' : ''}.webp`} alt="" />
+        <img className="article-cover" {...art(p.photo, '(max-width: 1440px) 100vw, 1400px')} alt="" />
         <div className="bp-cols">
           <aside>
             <div className="bp-by"><small>Written by</small><b>Ryvont Product Team</b><p>Strategy, design and engineering perspectives from the people building at Ryvont.</p></div>

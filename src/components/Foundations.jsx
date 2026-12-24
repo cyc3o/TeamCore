@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ArrowDown } from '../icons.js'
+import { art } from './picture.js'
 
 const items = [
   ['base-security', 'Security by Design', 'We consider access, data handling and risk from the beginning instead of treating security as a final review.'],
@@ -17,7 +18,7 @@ export default function Foundations() {
         <article key={title} className={i === open ? 'on' : ''}>
           <button aria-expanded={i === open} onClick={() => setOpen(i)}>
             <i><ArrowDown size={18} /></i>
-            <img src={`/assets/pages/${photo}.webp`} alt="" loading="lazy" />
+            <img {...art(photo, '(max-width: 700px) 100vw, 560px')} alt="" loading="lazy" />
             <h3>{title}</h3>
           </button>
           {i === open && <p>{text}</p>}

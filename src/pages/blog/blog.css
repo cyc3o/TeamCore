@@ -44,6 +44,9 @@
 /* The widgets on the covers. Each rests on its finished state and loops only while its card is on screen. */
 .bl-widget { position:relative; width:236px; padding:14px; border-radius:22px; background:#fff; color:var(--ink); box-shadow:0 16px 40px #0006; font-size:14px; line-height:20px; }
 .bl-lead .bl-widget,.bl-wide .bl-widget { transform:scale(1.4); }
+/* The artwork is the cover; the widget comes forward when the card is pointed at or reached by keyboard. */
+.bl-widget { opacity:0; translate:0 28px; scale:.86; transition:opacity .25s,translate .55s var(--spring),scale .55s var(--spring); }
+@media (hover:hover) { .bl-card:hover .bl-widget { opacity:1; translate:none; scale:none; } } .bl-card:focus-visible .bl-widget { opacity:1; translate:none; scale:none; }
 .bl-widget *,.bl-widget *::before { animation-play-state:paused !important; } .bl-live .bl-widget *,.bl-live .bl-widget *::before { animation-play-state:running !important; }
 .bl-widget b { font-weight:600; } .bl-widget i,.bl-widget em { font-style:normal; }
 

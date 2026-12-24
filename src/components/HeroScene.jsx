@@ -2,6 +2,9 @@ import { useEffect, useRef } from 'react'
 import { placing, shaderFor } from './heroScenes.js'
 import { still } from './useSeen.js'
 
+// The same picture at its full original size, for screens with the pixels to show it.
+export const heroPicture = (pic) => `/assets/pages/hero-${pic}${innerWidth * (devicePixelRatio || 1) > 1700 ? '-big' : ''}.webp`
+
 const corners = new Float32Array([-1, -1, 3, -1, -1, 3])
 
 function program(gl, fragment) {
@@ -41,8 +44,8 @@ export default function HeroScene({ pic, nearer }) {
 
     const fit = () => {
       const w = el.clientWidth, h = el.clientHeight, tall = image.height / image.width
-      // The picture is 1600 wide, so more pixels than that would only cost frames.
-      const dpr = Math.min(devicePixelRatio || 1, 1.5, Math.max(1, 1600 / w))
+      // Sharp up to 2560 across; more pixels than that would only cost frames.
+      const dpr = Math.min(devicePixelRatio || 1, 2, 2560 / w)
       canvas.width = w * dpr
       canvas.height = h * dpr
       gl.viewport(0, 0, canvas.width, canvas.height)
@@ -75,7 +78,7 @@ export default function HeroScene({ pic, nearer }) {
       resize.observe(el)
       view.observe(el)
     }
-    image.src = `/assets/pages/hero-${pic}.webp`
+    image.src = heroPicture(pic)
     canvas.addEventListener('webglcontextlost', () => { gone = true; cancelAnimationFrame(raf); canvas.remove() })
     return () => {
       gone = true

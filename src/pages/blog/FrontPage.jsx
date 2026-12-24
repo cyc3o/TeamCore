@@ -1,12 +1,11 @@
 import { Fragment, useEffect, useLayoutEffect, useRef } from 'react'
 import { Clock } from '../../icons.js'
+import { art } from '../../components/picture.js'
 import { still, useSeen } from '../../components/useSeen.js'
 import Widget from './Widget.jsx'
 import { topic } from './topics.js'
 
 const EASE = 'cubic-bezier(.45,.05,.15,1.05)'
-// One of the pictures also comes in a larger size.
-export const photoOf = (p) => `/assets/pages/${p.photo}${p.photo === 'post-mvp' ? '-cover' : ''}.webp`
 
 function Story({ p, role }) {
   const card = useRef(null)
@@ -15,7 +14,7 @@ function Story({ p, role }) {
   return (
     <a className={`bl-card bl-${role} ${seen ? 'bl-live' : ''}`} ref={card} href={`/blog/${p.slug}`} style={{ '--c': color }}>
       <div className="bl-cover">
-        <img src={photoOf(p)} alt="" loading="lazy" />
+        <img {...art(p.photo, '(max-width: 700px) 100vw, 760px')} alt="" loading="lazy" />
         <Widget slug={p.slug} />
       </div>
       <div className="bl-text">

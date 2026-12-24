@@ -1,11 +1,11 @@
-import HeroScene from './HeroScene.jsx'
+import HeroScene, { heroPicture } from './HeroScene.jsx'
 import Nav from './Nav.jsx'
 
 // Every page opens on the design's picture, set in motion, 600 tall, with the words over it.
 // trail is the breadcrumb between Home and this page: [label, address] pairs.
 export default function PageTop({ crumb, trail = [], title, lead, pic = 'about', className = '', children }) {
   return (
-    <header className={`page-top ${className}`} id="top" data-pic={pic} style={{ '--pic': `url(/assets/pages/hero-${pic}.webp)` }}>
+    <header className={`page-top ${className}`} id="top" data-pic={pic} style={{ '--pic': `url(${heroPicture(pic)})` }}>
       <HeroScene pic={pic} nearer={className.includes('nearer')} />
       <Nav />
       <div className="wrap page-head">
