@@ -1,0 +1,106 @@
+/* ---------- The five apps: each card wears its own app's colours ---------- */
+.pr-shelf { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:24px; }
+.pr-app { --fg:#fff; --soft:#ffffffd1; --edge:#ffffff4d; --get:#fff; --on-get:#09143c; position:relative; isolation:isolate; grid-column:span 7; display:flex; flex-direction:column; overflow:hidden; border-radius:28px; color:var(--fg); background:var(--bg); }
+.pr-mirrorforge,.pr-qmetiooma { grid-column:span 5; }
+.pr-docqora { --bg:linear-gradient(155deg,#0f8577,#07423c); --on-get:#0a5f55; }
+.pr-mirrorforge { --bg:linear-gradient(155deg,#7038e6,#2c58d8 62%,#1583c4); --on-get:#5228c4; }
+.pr-qmetiooma { --bg:linear-gradient(155deg,#23262b,#0b0c0e); --get:#bdf01a; --on-get:#12140a; }
+.pr-studioultra { --bg:#fff; --fg:#09143c; --soft:#09143cb8; --edge:#09143c2e; --get:#d8352c; --on-get:#fff; }
+.pr-texelvane { --bg:linear-gradient(120deg,#3a2560,#170f2b); --get:#ffa23f; --on-get:#2a1405; }
+.pr-text { padding:32px 32px 28px; }
+.pr-app header { display:flex; align-items:center; gap:16px; }
+.pr-app header img { flex:none; width:64px; height:64px; filter:drop-shadow(0 0 1px #0006) drop-shadow(0 6px 12px #0003); }
+.pr-app h3 { font:600 24px/1.25 var(--display); letter-spacing:-.03em; }
+.pr-meta { display:flex; align-items:center; gap:10px; margin-top:4px; font-size:15px; font-weight:500; color:var(--soft); } .pr-meta span { margin-right:4px; }
+.pr-app strong { display:block; margin-top:26px; font-size:32px; line-height:1.18; font-weight:700; letter-spacing:-.035em; text-wrap:balance; }
+.pr-text > p { margin-top:10px; max-width:520px; font-size:17px; line-height:26px; color:var(--soft); text-wrap:pretty; }
+.pr-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+.pr-links a { display:flex; align-items:center; gap:8px; height:46px; padding:0 20px; border-radius:99px; font-size:15px; font-weight:600; box-shadow:inset 0 0 0 1px var(--edge); transition:scale .4s var(--spring),background .3s; }
+.pr-links .pr-get { color:var(--on-get); background:var(--get); box-shadow:none; }
+.pr-links a:active,.pr-play:active { scale:.94; } .pr-links a:last-child svg { transition:translate .4s var(--spring); }
+.pr-app :focus-visible { outline-color:var(--fg); }
+/* The window keeps the recording's shape, fills the space that is left and runs off the card's edge. */
+.pr-media { position:relative; flex:1; min-height:350px; margin-left:32px; }
+.pr-window { position:absolute; left:0; top:0; height:calc(100% + 14px); min-width:calc(100% + 14px); overflow:hidden; border-radius:14px; background:#0b1020; box-shadow:0 0 0 1px #ffffff40,0 20px 50px #00000059; opacity:0; scale:.08; transform-origin:var(--from,32px -200px); }
+.pr-studioultra .pr-window { box-shadow:0 0 0 1px #09143c1f,0 20px 50px #09143c4d; }
+.pr-open .pr-window { opacity:1; scale:1; transition:opacity .18s var(--wait,0s),scale 1s var(--wait,0s) var(--spring),translate .6s var(--spring); }
+.pr-mirrorforge,.pr-studioultra { --wait:.14s; }
+.pr-open header img { animation:pr-press .7s var(--wait,0s) var(--spring); }
+@keyframes pr-press { from { scale:.78; } }
+.pr-window > * { position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:top; }
+.pr-window video { opacity:0; transition:opacity .4s; } .pr-window .pr-ready { opacity:1; }
+.pr-play { position:absolute; right:18px; bottom:18px; width:46px; height:46px; display:grid; place-items:center; border-radius:50%; color:#09143c; background:#fff; box-shadow:0 6px 20px #0006; transition:scale .4s var(--spring); }
+@media (hover:hover) {
+  .pr-app:hover .pr-window { translate:0 -8px; }
+  .pr-links a:hover:last-child svg { translate:4px 0; } .pr-links a:hover { background:var(--edge); } .pr-links .pr-get:hover { background:var(--get); scale:1.04; } .pr-play:hover { scale:1.08; }
+}
+/* The last app lies on its side and closes the shelf at full width. */
+.pr-texelvane { grid-column:1/-1; flex-direction:row; min-height:452px; }
+.pr-texelvane .pr-text { flex:0 0 424px; display:flex; flex-direction:column; padding:40px 24px 40px 40px; } .pr-texelvane strong { margin-top:auto; }
+.pr-texelvane .pr-media { margin:40px 0 0 16px; min-height:0; }
+
+/* ---------- What a product begins with ---------- */
+.pr-starts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.pr-starts li { padding:12px 12px 28px; border-radius:28px; background:#fff; }
+.pr-art { border-radius:20px; overflow:hidden; background:#e3e9ff; } .pr-starts li:nth-child(2) .pr-art { background:#ffeddd; } .pr-starts li:nth-child(3) .pr-art { background:#dcf3e9; }
+.pr-art svg { display:block; width:100%; height:auto; }
+.pr-starts h3 { margin:22px 14px 8px; font-size:22px; line-height:28px; letter-spacing:-.03em; text-wrap:balance; } .pr-starts p { margin:0 14px; color:var(--muted); font-size:16px; line-height:25px; text-wrap:balance; }
+.pr-art svg * { transform-box:view-box; transform-origin:0 0; }
+/* Drawings run on one shared clock and hold still off screen. Written out in full: the build drops a shorthand that has no name in it. */
+.pr-tick,.pr-all,.pr-hand,.pr-lost,.pr-sent,.pr-bridge,.pr-gets,.pr-bit,.pr-one { animation-duration:7s; animation-iteration-count:infinite; animation-fill-mode:both; animation-play-state:paused; }
+.pr-on :is(.pr-tick,.pr-all,.pr-hand,.pr-lost,.pr-sent,.pr-bridge,.pr-gets,.pr-bit,.pr-one) { animation-play-state:running; }
+.pr-art .pr-tick { transform-origin:155px 20px; } .pr-tick-0 { animation-name:pr-tick-0; } .pr-tick-1 { animation-name:pr-tick-1; } .pr-tick-2 { animation-name:pr-tick-2; }
+@keyframes pr-tick-0 { 0%,9% { transform:scale(0); } 12%,44% { transform:none; } 47%,59% { transform:scale(0); } 62%,96% { transform:none; } 99%,100% { transform:scale(0); } }
+@keyframes pr-tick-1 { 0%,21% { transform:scale(0); } 24%,44% { transform:none; } 47%,60.5% { transform:scale(0); } 63.5%,96% { transform:none; } 99%,100% { transform:scale(0); } }
+@keyframes pr-tick-2 { 0%,33% { transform:scale(0); } 36%,44% { transform:none; } 47%,62% { transform:scale(0); } 65%,96% { transform:none; } 99%,100% { transform:scale(0); } }
+.pr-hand { transform:translate(262px,104px); animation-name:pr-hand; }
+@keyframes pr-hand { 0% { transform:translate(214px,30px); } 7%,13% { transform:translate(186px,54px); } 19%,25% { transform:translate(186px,102px); } 31%,40% { transform:translate(186px,150px); } 53%,56% { transform:translate(262px,104px); } 58% { transform:translate(262px,104px) scale(.86); } 61%,92% { transform:translate(262px,104px); } 100% { transform:translate(214px,30px); } }
+.pr-art .pr-all { transform-origin:260px 100px; animation-name:pr-all; }
+@keyframes pr-all { 0%,56% { transform:none; } 58% { transform:scale(.88); } 63% { transform:scale(1.06); } 67%,100% { transform:none; } }
+.pr-lost { opacity:0; animation-name:pr-lost; }
+@keyframes pr-lost { 0% { opacity:0; transform:translate(84px,140px); } 5%,9% { opacity:1; transform:translate(84px,140px); } 20% { opacity:1; transform:translate(140px,140px); animation-timing-function:ease-in; } 32%,100% { opacity:1; transform:translate(168px,250px) rotate(70deg); } }
+.pr-art .pr-bridge { transform-origin:98px 148px; animation-name:pr-bridge; }
+@keyframes pr-bridge { 0%,38% { opacity:0; transform:scaleX(.1); } 40% { opacity:1; } 48%,95% { opacity:1; transform:none; } 99%,100% { opacity:0; transform:none; } }
+.pr-sent { transform:translate(236px,140px); animation-name:pr-sent; }
+@keyframes pr-sent { 0%,46% { opacity:0; transform:translate(84px,140px); } 51%,54% { opacity:1; transform:translate(84px,140px); } 70%,95% { opacity:1; transform:translate(236px,140px); } 99%,100% { opacity:0; transform:translate(236px,140px); } }
+.pr-gets { animation-name:pr-gets; } @keyframes pr-gets { 0%,69% { transform:none; } 73% { transform:translateY(-9px); } 77% { transform:none; } 80% { transform:translateY(-4px); } 83%,100% { transform:none; } }
+.pr-bit { opacity:0; animation-name:pr-bit; }
+@keyframes pr-bit { 0% { opacity:0; transform:rotate(var(--r)) scale(.7); } 5%,34% { opacity:1; transform:rotate(var(--r)); } 38% { opacity:1; transform:rotate(calc(var(--r) * -1)) scale(1.06); animation-timing-function:ease-in; } 49%,100% { opacity:0; transform:translate(var(--x),var(--y)) scale(.3); } }
+.pr-art .pr-one { transform-origin:160px 112px; animation-name:pr-one; }
+@keyframes pr-one { 0%,45% { opacity:0; transform:scale(.3); } 47% { opacity:1; } 53% { transform:scale(1.12); } 58%,95% { opacity:1; transform:none; } 99%,100% { opacity:0; transform:scale(.9); } }
+
+.pr-builds { display:flex; align-items:center; gap:28px 40px; margin-top:24px; padding:36px 40px; border-radius:28px; background:#d1dbff; }
+.pr-builds > div:nth-child(2) { flex:1; min-width:0; } .pr-builds h3 { font:600 26px/1.25 var(--display); letter-spacing:-.03em; text-wrap:balance; }
+.pr-builds p { margin-top:8px; font-size:17px; line-height:27px; color:#09143cc7; text-wrap:balance; }
+.pr-builds > a { flex:none; display:flex; align-items:center; gap:10px; height:52px; padding:0 24px; border-radius:16px; font-weight:600; color:#fff; background:var(--ink); transition:scale .4s var(--spring); } .pr-builds > a:active { scale:.95; }
+.pr-builds > a svg { transition:translate .4s var(--spring); } .pr-builds > a:hover svg { translate:4px 0; }
+/* The icons land one after another, rolling in from the left. */
+.pr-icons { flex:none; display:flex; gap:10px; } .pr-icons img { width:60px; height:60px; }
+.pr-icons img { opacity:0; translate:-60px 0; rotate:-24deg; } .pr-in .pr-icons img { opacity:1; translate:0 0; rotate:0deg; transition:opacity .2s calc(var(--i) * .07s),translate .8s calc(var(--i) * .07s) var(--spring),rotate .8s calc(var(--i) * .07s) var(--spring); }
+
+@media (max-width:1100px) {
+  .pr-text { padding:28px 28px 26px; } .pr-media { margin-left:28px; } .pr-app strong { font-size:28px; } .pr-links a { padding:0 17px; }
+  .pr-texelvane .pr-text { flex-basis:372px; padding:32px 12px 32px 32px; }
+  .pr-texelvane { min-height:390px; }
+  .pr-builds { padding:32px; column-gap:28px; } .pr-icons img { width:46px; height:46px; }
+}
+@media (max-width:900px) {
+  .pr-app,.pr-texelvane { grid-column:1/-1; flex-direction:column; min-height:0; } .pr-app { --wait:0s; }
+  .pr-texelvane .pr-text { flex:none; display:block; padding:28px 28px 26px; } .pr-texelvane strong { margin-top:26px; }
+  .pr-media,.pr-texelvane .pr-media { flex:none; height:min(56vw,400px); min-height:0; margin:0 0 0 28px; } .pr-texelvane .pr-media { height:min(47vw,400px); }
+  .pr-builds { flex-wrap:wrap; justify-content:space-between; } .pr-builds > div:nth-child(2) { order:1; flex:0 0 100%; } .pr-icons img { width:56px; height:56px; }
+  .pr-starts { grid-template-columns:minmax(0,1fr); gap:16px; }
+  .pr-starts li { display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); align-content:center; column-gap:14px; padding:12px; } .pr-art { grid-row:1/3; } .pr-starts h3 { align-self:end; margin-top:0; }
+}
+@media (max-width:600px) {
+  .pr-shelf { gap:16px; } .pr-text,.pr-texelvane .pr-text { padding:22px 20px 22px; } .pr-app { border-radius:24px; }
+  .pr-app header { gap:14px; } .pr-app header img { width:58px; height:58px; } .pr-app h3 { font-size:21px; } .pr-app strong,.pr-texelvane strong { margin-top:20px; font-size:26px; } .pr-text > p { font-size:16px; line-height:24px; }
+  .pr-media,.pr-texelvane .pr-media { height:58vw; margin-left:20px; } .pr-texelvane .pr-media { height:47vw; } .pr-window { border-radius:11px; } .pr-play { right:14px; bottom:14px; }
+  .pr-starts li { display:block; padding:12px 12px 24px; } .pr-starts h3 { margin:18px 10px 6px; } .pr-starts p { margin:0 10px; }
+  .pr-builds { padding:28px 24px; flex-direction:column; align-items:flex-start; } .pr-builds > div:nth-child(2) { order:0; flex:none; } .pr-icons { width:100%; gap:8px; } .pr-icons img { width:calc(20% - 7px); max-width:50px; height:auto; } .pr-builds > a { width:100%; justify-content:center; }
+}
+@media (max-width:370px) { .pr-links { gap:8px; } .pr-links a { padding:0 12px; font-size:14px; gap:6px; } .pr-links a:last-child svg { display:none; } }
+@media (prefers-reduced-motion:reduce) {
+  .pr-app *,.pr-starts *,.pr-builds,.pr-builds * { animation:none !important; transition:none !important; }
+  .pr-window { opacity:1; scale:1; } .pr-app:hover .pr-window { translate:none; } .pr-icons img { opacity:1; translate:none; rotate:none; }
+}
