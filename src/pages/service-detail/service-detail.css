@@ -104,4 +104,4 @@
 @media (prefers-reduced-motion:reduce) { .sd-play *,.sd-pieces *,.sd-qa p { animation:none !important; } .sd-pieces li { transform:none !important; transition:none !important; } .sd-caps li,.sd-screen::before,.sd-qa * { transition:none !important; } }
 
 /* The shared process section is wider than a 320px screen; hold it to the page here. */
-@media (max-width:360px) { .sd-process .process { grid-template-columns:minmax(0,1fr); } .sd-process .process svg { width:56px; } .sd-process .process header { gap:8px; } }
+@media (max-width:360px) { .sd-process .process { grid-template-columns:minmax(0,1fr); } .sd-process .process ol { grid-template-columns:minmax(0,1fr); } .sd-process .process li { padding-inline:14px; } .sd-process .process svg { width:42px; } .sd-process .process header { gap:6px; } }
