@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Download, Maximize2, Pause, Play } from '../icons.js'
+import { ArrowRight, Download, Pause, Play } from '../icons.js'
 import { a } from '../data.js'
 import { PlatformMark, systems } from './Platforms.jsx'
 
@@ -52,7 +52,6 @@ export default function ProductCard({ item, offset, on, seen, dragged, onOpen, o
         {on && (
           <div className="controls">
             <button onClick={stop(() => setPaused(!paused))} aria-label={paused ? `Play ${title} preview` : `Pause ${title} preview`}>{paused ? <Play size={16} /> : <Pause size={16} />}</button>
-            <button onClick={stop(onDemo)}><Maximize2 size={15} />Watch Demo</button>
           </div>
         )}
       </div>
