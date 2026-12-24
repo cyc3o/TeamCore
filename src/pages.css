@@ -290,7 +290,7 @@ a:hover .read-on::after,.read-on:hover::after { transform:translateX(5px); }
 
 /* ---------- The closing band ---------- */
 .cta-band { display:grid; align-items:center; min-height:600px; padding:90px 0; color:#fff; background:#09143c; overflow:hidden; }
-.cta-band h2 { max-width:800px; font-size:clamp(34px,5vw,72px); font-weight:600; line-height:1.18; }
+.cta-band h2 { max-width:min(800px,58%); font-size:clamp(34px,4.7vw,72px); font-weight:600; line-height:1.18; text-wrap:balance; }
 .cta-band p { max-width:570px; margin:34px 0 40px; font-size:18px; line-height:27px; }
 .cta-band h2,.cta-band p,.cta-band .actions { position:relative; }
 .cta-art { position:absolute; right:-75px; top:50%; width:580px; aspect-ratio:1; translate:0 -50%; pointer-events:none; }
@@ -310,7 +310,7 @@ a:hover .read-on::after,.read-on:hover::after { transform:translateX(5px); }
   .faq-side img { max-height:380px; object-fit:cover; } .talk > div { padding-top:0; }
   .reach { position:static; width:min(480px,100%); margin-top:32px; }
   .article-cols { grid-template-columns:minmax(0,1fr); gap:40px; padding:60px 0 0; } .article-cols aside { position:static; } .article-cover { height:52vw; margin-top:-26vw; } .with-cover { min-height:0; } .with-cover .page-head { padding-bottom:calc(26vw + 48px); }
-  .cta-art { opacity:.16; right:-160px; }
+  .cta-band h2 { max-width:800px; } .cta-art { opacity:.16; right:-160px; }
 }
 @media (max-width:760px) {
   .block.joined { padding-top:0; } .page-top { min-height:520px; } .page-head { padding:30px 0 56px; } .page-head h1 { margin:24px 0; } .low-start .page-head { padding-top:50px; } .crumb > span::before { width:22px; }
