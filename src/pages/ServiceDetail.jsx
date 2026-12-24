@@ -1,4 +1,3 @@
-import { Blocks, Box, Cloud, Code, LayoutGrid, Link2, RefreshCw, Settings, Spline, TrendingUp } from '../icons.js'
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
 import Foundations from '../components/Foundations.jsx'
@@ -8,8 +7,13 @@ import { Process } from '../sections/Middle.jsx'
 import { Work } from '../sections/Top.jsx'
 import { faqPage, serviceDetails } from '../pagedata.js'
 import { Eyebrow } from '../components/ui.jsx'
-import { Cells, Intro, Questions, SplitHead } from './parts.jsx'
+import { SplitHead } from './parts.jsx'
 import NotFound from './NotFound.jsx'
+import ServiceAdvantages from './service-detail/ServiceAdvantages.jsx'
+import ServiceCapabilities from './service-detail/ServiceCapabilities.jsx'
+import ServiceQuestions from './service-detail/ServiceQuestions.jsx'
+import ServiceStage from './service-detail/ServiceStage.jsx'
+import './service-detail/service-detail.css'
 
 const [general, services, project, support] = faqPage.categories.map(([, items]) => items)
 const questions = [general[2], project[2], project[1], services[2], support[0]]
@@ -23,11 +27,18 @@ export default function ServiceDetail({ slug }) {
       <main>
         <section className="paper block">
           <div className="wrap">
-            <Intro eyebrow={s.intro.eyebrow} title={s.intro.title}>
-              <p>{s.intro.body[0]}</p>
-              <p className="intro-lead">{s.intro.point}</p>
-              <p>{s.intro.body[1]}</p>
-            </Intro>
+            <div className="sd-open">
+              <div>
+                <Eyebrow>{s.intro.eyebrow}</Eyebrow>
+                <h2>{s.intro.title.split(/(?<=\.) /).map((part, i) => <span key={i}>{i > 0 && ' '}<span className="sentence">{part}</span></span>)}</h2>
+                <div className="intro-text">
+                  <p>{s.intro.body[0]}</p>
+                  <p className="intro-lead">{s.intro.point}</p>
+                  <p>{s.intro.body[1]}</p>
+                </div>
+              </div>
+              <ServiceStage key={slug} of={s.intro.scene} />
+            </div>
           </div>
         </section>
 
@@ -36,7 +47,7 @@ export default function ServiceDetail({ slug }) {
             <SplitHead eyebrow="OUR CAPABILITIES" title="Everything You Need to Build the Right Solution.">
               <p>We bring together the expertise and capabilities needed to take your software from concept to completion.</p>
             </SplitHead>
-            <Cells cols={3} items={s.capabilities} icons={[LayoutGrid, Cloud, Box, Link2, RefreshCw, Code]} />
+            <ServiceCapabilities key={slug} items={s.capabilities} />
           </div>
         </section>
 
@@ -45,11 +56,11 @@ export default function ServiceDetail({ slug }) {
             <SplitHead eyebrow="THE ADVANTAGE" title="Built for Your Needs. Ready for What's Next.">
               <p>The right software should do more than solve today's problems. It should create room for tomorrow's opportunities.</p>
             </SplitHead>
-            <Cells tall items={s.advantages} icons={[Blocks, TrendingUp, Spline, Settings]} />
+            <ServiceAdvantages key={slug} items={s.advantages} />
           </div>
         </section>
 
-        <Process />
+        <div className="sd-process"><Process /></div>
 
         <section className="dark glow block">
           <div className="wrap">
@@ -72,12 +83,12 @@ export default function ServiceDetail({ slug }) {
         <Work />
 
         <section className="paper block">
-          <div className="wrap faq-side">
+          <div className="wrap sd-ask">
             <div>
               <Eyebrow>FAQ</Eyebrow><h2>Frequently Asked Questions</h2>
               <img src="/assets/pages/faq-help.webp" alt="" loading="lazy" />
             </div>
-            <Questions items={questions} />
+            <ServiceQuestions items={questions} />
           </div>
         </section>
 
