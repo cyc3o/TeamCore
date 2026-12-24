@@ -2,9 +2,12 @@ import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
 import { Footer } from '../sections/Bottom.jsx'
 import { Industries as IndustryBand } from '../sections/Middle.jsx'
-import { industries, slug } from '../data.js'
-import { industryApproach } from '../pagedata.js'
-import { Cells, PhotoIntro, SplitHead } from './parts.jsx'
+import { Eyebrow } from '../components/ui.jsx'
+import { SplitHead } from './parts.jsx'
+import IndustriesPhone from './industries/IndustriesPhone.jsx'
+import IndustriesStreet from './industries/IndustriesStreet.jsx'
+import IndustriesGround from './industries/IndustriesGround.jsx'
+import './industries/industries.css'
 
 export default function Industries() {
   return (
@@ -14,15 +17,22 @@ export default function Industries() {
       <main>
         <section className="paper block">
           <div className="wrap">
-            <PhotoIntro big eyebrow="OUR EXPERTISE" title="Industry Knowledge Makes Better Software." photo="ind-expertise">
-              <p>Strong technology starts with understanding the environment it needs to work in.</p>
-              <p>We look beyond features to understand your users, operational realities, competitive landscape and long-term goals. That perspective helps us make smarter product and engineering decisions from the start.</p>
-            </PhotoIntro>
+            <div className="in-open">
+              <div>
+                <Eyebrow>OUR EXPERTISE</Eyebrow>
+                <h2>Industry Knowledge Makes Better Software.</h2>
+                <div className="in-read">
+                  <p>Strong technology starts with understanding the environment it needs to work in.</p>
+                  <p>We look beyond features to understand your users, operational realities, competitive landscape and long-term goals. That perspective helps us make smarter product and engineering decisions from the start.</p>
+                </div>
+              </div>
+              <IndustriesPhone />
+            </div>
           </div>
         </section>
 
         <IndustryBand>
-          <ul className="ind-links">{industries.map(([name]) => <li key={name}><a className="read-on" href={`/industries/${slug(name)}`}>Explore {name}</a></li>)}</ul>
+          <IndustriesStreet />
         </IndustryBand>
 
         <section className="paper block">
@@ -30,7 +40,7 @@ export default function Industries() {
             <SplitHead eyebrow="OUR APPROACH" title="Deep Enough to Understand. Agile Enough to Adapt.">
               <p>End-to-end digital expertise, brought together around your goals.</p>
             </SplitHead>
-            <Cells cols={3} items={industryApproach.slice(0, 3)} photos={['ind-context', 'ind-real', 'ind-change']} />
+            <IndustriesGround />
           </div>
         </section>
 
