@@ -1,5 +1,7 @@
 import { useState } from 'react'
 
+const failed = 'Could not send. Please try again.'
+
 // Sends an enquiry form and reports how it went; both contact forms share it.
 export function useEnquiry() {
   const [status, setStatus] = useState({ text: '', kind: '' })
@@ -13,12 +15,12 @@ export function useEnquiry() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(Object.fromEntries(new FormData(form))),
       })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.error)
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) return setStatus({ text: data.error || failed, kind: 'err' })
       form.reset()
       setStatus({ text: 'Thanks — we’ve got it. We’ll reply within one business day.', kind: 'ok' })
-    } catch (err) {
-      setStatus({ text: err.message || 'Could not send. Please try again.', kind: 'err' })
+    } catch {
+      setStatus({ text: failed, kind: 'err' })
     }
   }
   return { status, submit, busy: status.kind === 'busy' }
