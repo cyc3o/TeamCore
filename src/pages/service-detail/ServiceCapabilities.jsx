@@ -33,7 +33,7 @@ export default function ServiceCapabilities({ items }) {
     <ul className="sd-caps" ref={list} onPointerLeave={() => setHeld(false)}>
       {items.map(([title, text, scene], i) => (
         <li key={title} className={i === on ? 'sd-on' : ''} onPointerEnter={(e) => e.pointerType === 'mouse' && hold(i)}>
-          <div className={i === on ? 'sd-screen sd-dusk sd-play' : 'sd-screen'}><ServiceScene of={scene} /></div>
+          <div className={i === on ? 'sd-screen sd-awake sd-play' : 'sd-screen'}><ServiceScene of={scene} /></div>
           <h3>{title}</h3>
           <p>{text}</p>
         </li>

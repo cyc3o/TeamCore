@@ -42,7 +42,7 @@ export default function ServiceDetail({ slug }) {
           </div>
         </section>
 
-        <section className="paper block joined">
+        <section className="cream block">
           <div className="wrap">
             <SplitHead eyebrow="OUR CAPABILITIES" title="Everything You Need to Build the Right Solution.">
               <p>We bring together the expertise and capabilities needed to take your software from concept to completion.</p>

@@ -69,7 +69,7 @@ export default function ServiceStage({ of }) {
     return () => clearInterval(t)
   }, [seen])
   return (
-    <div className={`sd-stage sd-dusk ${seen ? 'sd-play' : ''}`} ref={box} aria-hidden="true">
+    <div className={`sd-stage sd-of-${of} ${seen ? 'sd-play' : ''}`} ref={box} aria-hidden="true">
       <svg key={run} viewBox="0 0 480 480" className="sd-scene">{scenes[of]}</svg>
     </div>
   )
