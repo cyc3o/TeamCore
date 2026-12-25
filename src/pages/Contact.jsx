@@ -1,4 +1,4 @@
-import { Mail, Phone } from '../icons.js'
+import { Mail } from '../icons.js'
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
 import { Footer } from '../sections/Bottom.jsx'
@@ -14,7 +14,6 @@ export default function Contact() {
         lead="From the first idea to a fully developed digital product, we bring together strategy, design and engineering to create solutions that solve real challenges and open new opportunities.">
         <dl className="reach">
           <div><dt><Mail size={22} />Email us</dt><dd><a href="mailto:info@ryvont.com">info@ryvont.com</a></dd></div>
-          <div><dt><Phone size={22} />Call us</dt><dd><a href="tel:+15125550186">+1 512-555-0186</a></dd></div>
         </dl>
       </PageTop>
       <main>
