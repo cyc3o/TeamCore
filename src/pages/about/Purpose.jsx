@@ -14,9 +14,9 @@ const Doors = () => (
 const Dawn = () => (
   <svg className="ab-dawn" viewBox="0 0 600 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <circle className="ab-sun" cx="392" cy="126" r="62" />
-    <path fill="#7a4fd0" d="M0 178C90 128 170 150 250 172S430 120 600 164V260H0Z" />
-    <path fill="#4b2fa3" d="M0 214C130 168 250 206 360 204S520 176 600 196V260H0Z" />
-    <path fill="#241760" d="M0 208C120 190 230 200 330 226S520 250 600 236V262H0Z" />
+    <path fill="#cdb6ff" d="M0 178C90 128 170 150 250 172S430 120 600 164V260H0Z" />
+    <path fill="#b297fb" d="M0 214C130 168 250 206 360 204S520 176 600 196V260H0Z" />
+    <path fill="#fff" d="M0 208C120 190 230 200 330 226S520 250 600 236V262H0Z" />
     <g className="ab-pair" transform="translate(40 6)">
       <circle cx="150" cy="140" r="11" /><path d="M136 198v-28a14 14 0 0 1 28 0v28Z" />
       <path className="ab-arm" d="M160 170l32-15" />

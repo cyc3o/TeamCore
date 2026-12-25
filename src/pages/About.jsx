@@ -26,7 +26,7 @@ export default function About() {
                 <p>{about.story.body[1]}</p>
               </div>
             </div>
-            <img className="wide-photo" src="/assets/pages/about-story.webp" alt="" loading="lazy" width="1400" height="826" />
+            <img className="wide-photo ab-wide" src="/assets/pages/about-story.webp" alt="" loading="lazy" width="1400" height="826" />
           </div>
         </section>
 
@@ -39,7 +39,7 @@ export default function About() {
           </div>
         </section>
 
-        <section className="dark block joined">
+        <section className="paper block">
           <div className="wrap">
             <SplitHead eyebrow="OUR EVOLUTION" title="Every Milestone Moves Us Forward.">
               <p>A studio shaped by a shared passion for technology, creativity and meaningful problem-solving.</p>
@@ -48,7 +48,7 @@ export default function About() {
           </div>
         </section>
 
-        <section className="cream block">
+        <section className="block ab-drives">
           <div className="wrap ab-oneline">
             <SplitHead eyebrow="WHAT DRIVES US" title="A Clear Purpose. A Bigger Vision." />
             <Purpose />
@@ -63,12 +63,12 @@ export default function About() {
             <h2>Visionary Minds. Significant Influence.</h2>
             <p className="people-lead">Behind every great solution is a team of people who care about getting it right.</p>
             <p className="people-text">Our people bring together diverse perspectives, specialised expertise and a shared passion for building meaningful digital experiences. The best work happens when talented people collaborate, challenge ideas and grow together.</p>
-            <Button href="/careers" variant="blue">Meet The Team</Button>
+            <Button href="/careers" variant="light">Meet The Team</Button>
           </div>
           <img src="/assets/pages/about-team.webp" alt="" loading="lazy" />
         </section>
 
-        <section className="paper ab-partners">
+        <section className="ab-partners">
           <div className="wrap">
             <h2>Your Trusted Software Development Partner</h2>
             <Partners />
