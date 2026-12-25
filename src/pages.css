@@ -108,11 +108,11 @@ a:hover .read-on::after,.read-on:hover::after { transform:translateX(5px); }
 .faq-side h2 { font-size:clamp(28px,3.4vw,48px); font-weight:600; }
 .faq-side img { width:100%; margin-top:26px; border-radius:12px; }
 .qa { display:grid; gap:9px; }
-.qa article { border-radius:8px; background:#fff; }
+.qa article { border-radius:18px; background:#fff; box-shadow:0 18px 40px -30px #2743e066; }
 .qa h3 { font-size:18px; font-weight:500; line-height:27px; }
 .qa button { display:flex; align-items:center; gap:14px; width:100%; min-height:81px; padding:16px 20px; text-align:left; font-weight:500; }
-.qa button svg { flex:none; } .qa button:hover { color:#2f49ff; }
-.qa article > p { padding:0 20px 28px; line-height:24px; color:#585d64; animation:page-in .4s ease both; }
+.qa button svg { flex:none; color:#2f55e8; } .qa button:hover { color:#2f55e8; }
+.qa article > p { padding:0 20px 28px; line-height:24px; color:#3a4668; animation:page-in .4s ease both; }
 
 /* ---------- Technologies ---------- */
 

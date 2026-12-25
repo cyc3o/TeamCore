@@ -29,7 +29,7 @@ const pairs = {
     () => <>{[0, 1, 2].map((i) => <g key={i}><Box x={24} y={22 + i * 62} width="192" height="50" r={16} /><Line c="g" x={42} y={43 + i * 62} w={64} /><Box c="d" x={152} y={33 + i * 62} width="50" height="28" r={14} /><circle className="id-f-w" cx="188" cy={47 + i * 62} r="10" /></g>)}</>],
   next: [() => <>{[0, 1, 2].map((i) => <g key={i}><Box c="q" x={24} y={22 + i * 62} width="192" height="50" r={16} /><Question x={36} y={34 + i * 62} size={26} color="#ffffff80" /><Line c="q" x={76} y={43 + i * 62} w={[84, 62, 96][i]} /></g>)}</>,
     () => <>{[0, 1].map((i) => <g key={i}><Box c="h" x={24} y={22 + i * 62} width="192" height="50" r={16} /><Check x={36} y={34 + i * 62} size={26} weight="bold" color="#fff" /><Line c="h" x={76} y={43 + i * 62} w={[84, 62][i]} /></g>)}<Box x={12} y={142} width="216" height="58" r={18} /><Chip of={ArrowRight} x={20} y={150} s={42} c="d" /><Line c="g" x={76} y={160} w={104} h={9} /><Line x={76} y={177} w={68} /></>],
-  remind: [() => [[22, 14, 0], [92, 34, 9], [40, 74, -7], [124, 92, 5], [26, 132, 4], [104, 146, -8]].map(([x, y, r]) => <g key={x} transform={tilt(r, x + 40, y + 30)}><ChatCircle x={x} y={y} size={76} weight="fill" color="#ffffff2e" /></g>),
+  remind: [() => [[22, 14, 0], [92, 34, 9], [40, 74, -7], [124, 92, 5], [26, 132, 4], [104, 146, -8]].map(([x, y, r]) => <g key={x} transform={tilt(r, x + 40, y + 30)}><ChatCircle x={x} y={y} size={76} weight="fill" className="id-bubble" /></g>),
     () => <><Chip of={Bell} x={76} y={22} s={88} c="w" ink="var(--c)" /><Box c="d" x={28} y={128} width="184" height="56" r={18} /><Tick x={58} y={156} r={14} /><Line c="w" x={84} y={144} w={96} /><Line c="s" x={84} y={161} w={62} /></>],
 }
 

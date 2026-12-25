@@ -37,7 +37,7 @@ const scenes = {
   hand: () => <>
     {['Agent', 'Buyer', 'Lender', 'Manager'].map((name, i) => (
       <g key={name}><Box c="l" x={24} y={18 + i * 73} width="352" height="65" r={20} /><Chip of={User} x={34} y={28 + i * 73} s={45} c={i === 3 ? 'd' : 't'} ink={i === 3 ? '#fff' : 'var(--deep)'} /><Say x={96} y={57 + i * 73}>{name}</Say>
-        {i < 3 && <g className={`id-l-done id-k${i}`}><Tick x={343} y={51 + i * 73} r={13} c="s" /></g>}</g>
+        {i < 3 && <g className={`id-l-done id-k${i}`}><Tick x={343} y={51 + i * 73} r={13} /></g>}</g>
     ))}
     <g className="id-l-hand"><Chip of={FileText} x={320} y={247} s={45} /></g>
   </>,
