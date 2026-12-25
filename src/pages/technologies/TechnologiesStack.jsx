@@ -7,12 +7,8 @@ import { techGroups } from '../../pagedata.js'
 const order = ['frontend', 'mobile', 'ai', 'backend', 'web3', 'data', 'cloud']
 const layers = [...techGroups].sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug))
 const N = layers.length
-// Brand colours that are too dark for the site's dark tiles come back as white; here the tiles are white.
-const onWhite = (name) => {
-  if (name === 'Flutter') return '#02569b'
-  const c = brandColor(name)
-  return !c || c === '#fff' ? '#09143c' : c
-}
+// Brand colours on white tiles; a tool without one is inked.
+const onWhite = (name) => brandColor(name) || '#09143c'
 
 // Sizes for a stack that is w wide. A slab is a by b seen from a corner: a runs along its left face, b along its right.
 function measure(w) {

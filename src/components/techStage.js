@@ -2,14 +2,36 @@ import { BackSide, BufferAttribute, BufferGeometry, CatmullRomCurve3, Color, Con
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js'
 import { mergeGeometries, toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { glassPaint, mat, solidPaint } from './studio.js'
+import { mat } from './studio.js'
 import { iconPath } from './TechIcon.jsx'
 import scenes from './techScenes.js'
 
 // One small stage that shows any technology of the menu as a moving 3D object (techScenes.js holds the objects).
 
+// Paint, metal and glass under white lamps: a shadow is a deeper shade of the same colour, so nothing turns grey on the pale pages.
+const lamps = `varying vec3 n, v; varying vec3 o; uniform float glow, bad, dim;
+float lamp(vec3 r) { return smoothstep(.5, .9, r.y) * smoothstep(.8, .4, abs(r.x)) + smoothstep(.3, .1, abs(r.x + .66)) * smoothstep(.75, .3, abs(r.y - .05)) * .8; }
+// White has no deeper shade of its own; it gets a blue one.
+vec3 deep(vec3 c) { float w = min(c.r, min(c.g, c.b)); return (c * c * .5 + c * .22) * mix(vec3(1.), vec3(.82,.93,1.3), w); }`
+const solidPaint = `${lamps} uniform vec3 paint; uniform float metal;
+void main() {
+  vec3 N = normalize(n), V = normalize(v), r = reflect(-V, N);
+  float d = dot(N, normalize(vec3(-.35,.8,.55))) * .5 + .5, f = pow(1. - clamp(dot(N, V), 0., 1.), 3.), l = lamp(r);
+  vec3 c = mix(deep(paint), paint, smoothstep(.12, .8, mix(d, r.y * .5 + .5, metal * .7)));
+  c += (1. - c) * min(.9, l * mix(.3, .62, metal) + f * .14);
+  c = mix(c, min(vec3(1.), paint * 1.2 + .1), min(.85, glow * .5));
+  gl_FragColor = vec4(c, 1.) * dim;
+}`
+const glassPaint = `${lamps} uniform float back, tall; uniform vec3 low, high;
+void main() {
+  vec3 N = normalize(n) * (back > .5 ? -1. : 1.), V = normalize(v);
+  float f = pow(1. - clamp(dot(N, V), 0., 1.), 2.4), a = back > .5 ? .26 + f * .3 : .2 + f * .5;
+  vec3 c = mix(low, high, clamp(o.y / tall + .5, 0., 1.));
+  a = min(1., a + glow * (.16 + f * .2)); c += (1. - c) * lamp(reflect(-V, N)) * .5;
+  gl_FragColor = vec4(c * a, a) * dim;
+}`
 const lightPaint = `varying vec3 n, v; varying vec3 o; uniform vec3 paint; uniform float glow, bad, dim, soft;
-void main() { float f = clamp(dot(normalize(n), normalize(v)), 0., 1.); float a = mix(1., pow(f, 2.2), soft); gl_FragColor = vec4(paint * a, a * .85) * dim; }`
+void main() { float f = clamp(dot(normalize(n), normalize(v)), 0., 1.); float a = mix(1., pow(f, 2.2), soft); gl_FragColor = vec4(paint * a, a * .96) * dim; }`
 // Light running along a tube: uv.x is the way along it.
 const flowVertex = `varying float u; void main() { u = uv.x; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`
 const flowPaint = `varying float u; uniform vec3 paint; uniform float t, n, base, dim, glow, bad; uniform float len;
@@ -32,7 +54,7 @@ function toolkit(root) {
     glass: (geo, hex, parent = root, x = 0, y = 0, z = 0) => {
       const g = kit.group(parent, x, y, z), c = hue(hex)
       geo.computeBoundingBox()
-      const u = { low: { value: c.clone().multiplyScalar(0.5) }, high: { value: c }, tall: { value: geo.boundingBox.max.y - geo.boundingBox.min.y }, glow: { value: 0 } }
+      const u = { low: { value: c.clone().multiply(c).lerp(c, 0.45) }, high: { value: c }, tall: { value: geo.boundingBox.max.y - geo.boundingBox.min.y }, glow: { value: 0 } }
       const back = kit.add(geo, mat(glassPaint, { ...u, back: { value: 1 } }, { side: BackSide, depthWrite: false }), g); back.renderOrder = 2
       const front = kit.add(geo, mat(glassPaint, { ...u, back: { value: 0 } }, { side: FrontSide, depthWrite: false }), g); front.renderOrder = 4
       g.glow = u.glow

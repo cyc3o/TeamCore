@@ -22,12 +22,15 @@ const drawn = {
 
 const extra = { Avalanche: '#E84142', Filecoin: '#0090FF' }
 
-// Brand colour, or white when the brand colour is too dark for the dark tiles.
+// Brand colours that are too pale for white tiles, in the deeper shade.
+const deeper = { React: '#149eca', 'React Native': '#149eca', 'Vue.js': '#2f9e6b', IPFS: '#2a93a0', Flutter: '#02569b' }
+
+// Brand colour, or ink when the brand is all but black.
 export function brandColor(name) {
-  const hex = brands[name] ? `#${brands[name].hex}` : extra[name]
+  const hex = deeper[name] || (brands[name] ? `#${brands[name].hex}` : extra[name])
   if (!hex) return undefined
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
-  return r * 0.3 + g * 0.59 + b * 0.11 < 70 ? '#fff' : hex
+  return r * 0.3 + g * 0.59 + b * 0.11 < 70 ? '#09143c' : hex
 }
 
 // The same for white tiles: colours too pale to see there (React's cyan, Bitcoin's orange) are deepened to 3:1.

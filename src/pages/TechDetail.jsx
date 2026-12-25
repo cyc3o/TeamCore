@@ -80,7 +80,7 @@ export default function TechDetail({ slug, tool: at }) {
           </div>
         </section>
 
-        <section className="paper block joined">
+        <section className="paper block">
           <div className="wrap">
             <SplitHead small eyebrow="WORKING TOGETHER" title="Better Technology. Stronger Solutions.">
               <p>{g.name} works alongside the rest of the stack to create complete digital products.</p>

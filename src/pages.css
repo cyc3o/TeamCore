@@ -183,16 +183,16 @@ main:has(> .paper:last-child) + footer { --up:var(--paper); } main:has(> .cream:
 .page-top + main > :first-child::after { content:''; position:absolute; z-index:1; inset:0 0 auto; height:var(--sag); pointer-events:none; background:radial-gradient(108% calc(var(--sag) * 8.8) at 50% calc(var(--sag) * -7.8),transparent 95%,#ffffffb3 calc(var(--edge) - .5%),#8fa8ff var(--edge),transparent); -webkit-mask:linear-gradient(90deg,transparent 4%,#000 40%,#000 70%,transparent 96%); mask:linear-gradient(90deg,transparent 4%,#000 40%,#000 70%,transparent 96%); }
 
 /* ---------- A technology page opens on that technology, alive (TechStage.jsx) ---------- */
-.tech-top::before { content:none; } .tech-top::after { background:linear-gradient(180deg,#e9eeff00 72%,var(--hero) 97%); }
+.tech-top::before,.tech-top::after { content:none; }
 .page-top > .tech-stage { position:absolute; inset:0; z-index:0; pointer-events:none; } .tech-stage > * { position:absolute; inset:0; }
-.tech-glow { background-color:var(--glow); opacity:.3; transition:background-color .9s; -webkit-mask:radial-gradient(min(38vw,640px) min(38vw,560px) at min(77%,50% + 420px) 52%,#000,transparent); mask:radial-gradient(min(38vw,640px) min(38vw,560px) at min(77%,50% + 420px) 52%,#000,transparent); }
-.tech-3d canvas { position:absolute; inset:0; display:block; width:100%; height:100%; animation:tech-in .4s; } @keyframes tech-in { from { opacity:0; } }
+.tech-glow { background-color:var(--glow); opacity:.36; transition:background-color .9s; -webkit-mask:linear-gradient(#000 60%,transparent 97%),radial-gradient(min(38vw,640px) min(38vw,560px) at min(77%,50% + 420px) 52%,#000,transparent); -webkit-mask-composite:source-in; mask:linear-gradient(#000 60%,transparent 97%),radial-gradient(min(38vw,640px) min(38vw,560px) at min(77%,50% + 420px) 52%,#000,transparent); mask-composite:intersect; }
+.tech-stage:not(.small) .tech-3d::before { content:''; position:absolute; left:min(77%,50% + 420px); top:90%; width:min(26vw,400px); height:44px; translate:-50% -50%; background:radial-gradient(closest-side,var(--glow),transparent); opacity:.5; } .tech-3d canvas { position:absolute; inset:0; display:block; width:100%; height:100%; animation:tech-in .4s; } @keyframes tech-in { from { opacity:0; } }
 .tech-flat { position:absolute; left:min(77%,50% + 420px); top:53%; translate:-50% -50%; opacity:.9; transition:opacity .3s; } .tech-3d.ready .tech-flat { opacity:0; }
 .tech-top .page-head h1 { max-width:min(700px,56%); } .tech-top .page-head > p { max-width:min(560px,50%); } .tech-top h1 .small { display:block; font-size:.62em; line-height:1.25; }
 .tech-now { position:absolute; top:calc(100% - 42px); left:min(77%,50% + 420px); display:flex; align-items:center; gap:8px; translate:-50% 0; font-weight:600; animation:page-in .6s var(--spring) both; } .tech-now svg { transition:translate .3s; } .tech-now:hover svg { translate:4px 0; }
 .m-live { position:absolute; z-index:2; width:126px; height:126px; margin:-8px 0 0 -124px; opacity:0; scale:.6; pointer-events:none; transition:opacity .2s,scale .45s var(--spring); } .m-live.on { opacity:1; scale:1; } .m-live .tech-stage { position:absolute; inset:0; } .m-tiles { position:relative; } .m-tiles.three a .go { transition:opacity .2s; } @media (hover:hover) { .m-tiles.three a:hover .go { opacity:0; } }
 @media (max-width:900px) {
   .tech-top .page-head { padding-bottom:366px; } .tech-top .page-head h1,.tech-top .page-head > p { max-width:none; }
-  .tech-glow { -webkit-mask:radial-gradient(300px 230px at 50% calc(100% - 190px),#000,transparent); mask:radial-gradient(300px 230px at 50% calc(100% - 190px),#000,transparent); }
+  .tech-glow { -webkit-mask-image:linear-gradient(#000 60%,transparent 97%),radial-gradient(300px 230px at 50% calc(100% - 190px),#000,transparent); mask-image:linear-gradient(#000 60%,transparent 97%),radial-gradient(300px 230px at 50% calc(100% - 190px),#000,transparent); } .tech-stage:not(.small) .tech-3d::before { left:50%; top:calc(100% - 58px); width:230px; height:32px; }
   .tech-flat { left:50%; top:calc(100% - 190px); scale:.8; } .tech-now { left:50%; top:auto; bottom:22px; }
 }

@@ -1,7 +1,7 @@
 import TechIcon, { brandColor } from '../../components/TechIcon.jsx'
 
-// Brand colours on white: the ones that come back white for dark tiles are inked instead.
-export const tint = (name) => { const c = brandColor(name); return name === 'Flutter' ? '#02569b' : !c || c === '#fff' ? '#09143c' : c }
+// Brand colours on white; a tool without one is inked.
+export const tint = (name) => brandColor(name) || '#09143c'
 
 // The parts the drawings are made of. Every x and y is the middle of the part, on a 600 by 540 sheet.
 export const Box = ({ x = 0, y = 0, w, h, r = 10, c = 'w', ...rest }) => <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={r} className={`td-c-${c}`} {...rest} />
