@@ -1,0 +1,11 @@
+/* the Ryvont robot (Robot.jsx) */
+.rb { display:block; overflow:visible; } .rb * { transform-box:view-box; }
+.rb-gaze { transform:translate(var(--gx,0),var(--gy,0)); transition:transform .35s cubic-bezier(.3,.8,.3,1); }
+.rb-eyes { transform-origin:80px 56px; animation:rb-blink 4.6s infinite; } @keyframes rb-blink { 0%,94%,100% { transform:none; } 97% { transform:scaleY(.08); } }
+.rb-smile,.rb-hearts,.rb-brows,.rb-blush,.rb-mouth > * { opacity:0; transition:opacity .2s; } .rb-eyes { transition:opacity .2s; } .rb-m1 { opacity:1; }
+.is-happy .rb-eyes,.is-love .rb-eyes,.is-happy .rb-m1,.is-love .rb-m1,.is-sorry .rb-m1,.is-wow .rb-m1,.is-think .rb-m1 { opacity:0; }
+.is-happy .rb-smile,.is-happy .rb-m2,.is-happy .rb-blush,.is-love .rb-hearts,.is-love .rb-m2,.is-sorry .rb-brows,.is-sorry .rb-m3,.is-wow .rb-m4,.is-think .rb-m4 { opacity:1; }
+.is-think .rb-gaze { transform:translate(5px,-5px); } .is-wow .rb-aerial { animation:rb-ring .5s ease-in-out 2; } .rb-aerial { transform-origin:80px 24px; } @keyframes rb-ring { 25% { transform:rotate(-16deg); } 75% { transform:rotate(16deg); } }
+.is-love .rb-hearts { transform-origin:80px 58px; animation:rb-beat .7s ease-in-out infinite alternate; } @keyframes rb-beat { to { transform:scale(1.12); } }
+.rb-line { stroke-dasharray:1.02; stroke-dashoffset:1.02; } .rb-hand { transform:translate(var(--px,58px),var(--py,127px)); transition:transform .12s; }
+@media (prefers-reduced-motion:reduce) { .rb *,.rb { animation:none !important; transition:none !important; } }

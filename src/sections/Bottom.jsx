@@ -1,5 +1,5 @@
-import { useEnquiry } from '../components/useEnquiry.js'
-import { ArrowRight, Building2, Mail, PenLine, Phone, User } from '../icons.js'
+import EnquiryForm from '../components/enquiry/EnquiryForm.jsx'
+import { Mail } from '../icons.js'
 import { siInstagram, siX } from 'simple-icons'
 import { a, footer, slug } from '../data.js'
 
@@ -44,27 +44,10 @@ export const Promises = () => (
 )
 
 export function Contact() {
-  const { status, submit, busy } = useEnquiry()
   return (
     <section className="cream block" id="contact">
       <div className="wrap contact">
-        <form onSubmit={submit}>
-          <h3>Have a big idea? Let’s make it real.</h3>
-          <p>Tell us what you’re working on. A senior engineer reads every message and replies within one business day.</p>
-          <div className="row">
-            <label>Full name<span className="field"><User size={18} /><input name="name" required autoComplete="name" placeholder="Your name" /></span></label>
-            <label>Email<span className="field"><Mail size={18} /><input name="email" type="email" required autoComplete="email" placeholder="you@company.com" /></span></label>
-          </div>
-          <div className="row">
-            <label>Company<span className="field"><Building2 size={18} /><input name="company" autoComplete="organization" placeholder="Company name" /></span></label>
-            <label>Phone number<span className="field"><Phone size={18} /><input name="phone" type="tel" autoComplete="tel" placeholder="Phone number" /></span></label>
-          </div>
-          <label>Tell us about your project<span className="field area"><PenLine size={18} /><textarea name="details" required rows="4" placeholder="What are you building, and where are you now?" /></span></label>
-          <div className="form-end">
-            <output className={status.kind} aria-live="polite">{status.text}</output>
-            <button className="btn blue send" disabled={busy}>{busy ? 'Sending…' : <>Send inquiry <ArrowRight size={18} /></>}</button>
-          </div>
-        </form>
+        <EnquiryForm />
         <img src={a('contact.webp')} alt="" loading="lazy" />
       </div>
     </section>

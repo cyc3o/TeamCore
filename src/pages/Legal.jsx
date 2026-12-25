@@ -13,9 +13,9 @@ const pages = {
   privacy: {
     crumb: 'Privacy Policy',
     title: 'What We Do With What You Send Us.',
-    lead: 'Short version: we only hold what you type into the contact form, and we use it to reply to you.',
+    lead: 'Short version: we only hold what you send us through the contact form or the chat assistant, and we use it to reply to you.',
     sections: [
-      ['What We Collect', 'The contact form asks for your name, email address, company, phone number and a description of your project. Nothing else about your visit is collected, and the site sets no advertising or analytics cookies.'],
+      ['What We Collect', 'The contact form asks for your name, email address, company, phone number and a description of your project. The chat assistant works inside your browser and sends nothing unless you ask it to pass on your name, email address and idea. Nothing else about your visit is collected, and the site sets no advertising or analytics cookies.'],
       ['Why We Hold It', 'We use those details to answer your enquiry and to continue the conversation if you want one. We do not sell them, and we do not pass them to anyone outside Ryvont for marketing.'],
       ['How Long We Keep It', 'We keep enquiries while they are live and for as long as our business records require. Ask us to delete yours and we will.'],
       ['Your Choices', 'Write to info@ryvont.com to see what we hold about you, to correct it, or to have it removed.'],
