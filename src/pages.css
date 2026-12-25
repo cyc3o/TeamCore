@@ -20,11 +20,6 @@
 .wide .page-head h1 { max-width:1060px; }
 .page-head > p:not(.read-time) { max-width:641px; font-size:18px; line-height:27px; text-wrap:pretty; }
 .page-head .actions { margin-top:32px; }
-.crumb { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
-.crumb > span { display:flex; align-items:center; gap:10px; }
-.crumb > span::before { content:''; width:40px; height:1px; background:#ffffff80; }
-.crumb b { font-weight:400; }
-.crumb a:hover { text-decoration:underline; }
 
 /* A product's hero stands in the middle, with its facts underneath. */
 .centred .page-head { display:grid; justify-items:center; text-align:center; padding-bottom:64px; }
@@ -159,7 +154,7 @@ a:hover .read-on::after,.read-on:hover::after { transform:translateX(5px); }
   .cta-band h2 { max-width:800px; } .cta-art { opacity:.16; right:-160px; }
 }
 @media (max-width:760px) {
-  .block.joined { padding-top:0; } .page-top { min-height:520px; } .page-head { padding:30px 0 56px; } .page-head h1 { margin:24px 0; } .low-start .page-head { padding-top:50px; } .crumb > span::before { width:22px; }
+  .block.joined { padding-top:0; } .page-top { min-height:520px; } .page-head { padding:30px 0 56px; } .page-head h1 { margin:24px 0; } .low-start .page-head { padding-top:50px; }
   .story-body,.intro .two { grid-template-columns:minmax(0,1fr); }
   .seg button { min-height:44px; padding:0 16px; font-size:14px; } .tool-tiles { grid-template-columns:1fr 1fr; }
   .seg.systems { width:100%; flex-wrap:nowrap; } .seg.systems button { flex:1; justify-content:center; padding:0 6px; }

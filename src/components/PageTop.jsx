@@ -1,3 +1,4 @@
+import Crumb from './Crumb.jsx'
 import HeroScene, { heroPicture } from './HeroScene.jsx'
 import Nav from './Nav.jsx'
 
@@ -10,11 +11,7 @@ export default function PageTop({ crumb, trail = [], title, lead, pic = 'about',
       {stage || <HeroScene pic={pic} nearer={className.includes('nearer')} />}
       <Nav />
       <div className="wrap page-head">
-        <nav className="crumb" aria-label="Breadcrumb">
-          <a href="/">Home</a>
-          {trail.map(([label, href]) => <span key={href}><a href={href}>{label}</a></span>)}
-          <span><b>{crumb}</b></span>
-        </nav>
+        <Crumb trail={trail} here={crumb} />
         <h1>{title}</h1>
         {lead && <p>{lead}</p>}
         {children}
