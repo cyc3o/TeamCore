@@ -21,7 +21,7 @@ export function Partners() {
   return (
   <section className="paper partners">
     <div className="wrap split">
-      <div><Eyebrow>Your technology partner</Eyebrow><h2>More than a software provider. A partner in your digital growth.</h2></div>
+      <div><Eyebrow>Your technology partner</Eyebrow><h2>More Than A Software Provider. A Partner In Your Digital Growth.</h2></div>
       <div className={seen ? 'marquee' : 'marquee away'} ref={row}>
         {logoRows.map((names, r) => (
           <div key={r}>
@@ -38,7 +38,7 @@ export function Partners() {
 }
 
 export const Services = ({ eyebrow = 'WHAT WE DO', title = <>From First Thought<br />To Full Scale.</>, children = 'We bring strategy, design, and technology under one roof—so your product gets to market faster, stronger, and ready to grow.' }) => (
-  <section className="paper block" id="services">
+  <section className="cream block" id="services">
     <div className="wrap">
       <Head eyebrow={eyebrow} title={title}>{children}</Head>
       <ServiceLab />
@@ -80,7 +80,7 @@ export function Work() {
     <section className="dark glow block">
       <div className="wrap">
         <div className="head">
-          <div><Eyebrow>SELECTED WORK</Eyebrow><h2>Things We’re Building For<br />Ourselves.</h2></div>
+          <div><Eyebrow>SELECTED WORK</Eyebrow><h2>Things We’re Building<br />For Ourselves.</h2></div>
           <ProductThought pos={pos} text={work[active].thought} />
         </div>
       </div>

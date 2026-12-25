@@ -7,7 +7,7 @@ const icons = [Heart, GraduationCap, ShoppingBag, Building2]
 const photos = ['health', 'edu', 'retail', 'estate']
 const N = industries.length
 
-// One wide photo; the next one opens as a circle out of the name that was chosen.
+// Names on the left, their photo beside them; the next photo opens as a circle from the side of the name that was chosen.
 export default function IndustryStage() {
   const [[now, before], setPair] = useState([0, -1])
   const [held, setHeld] = useState(false)
@@ -17,10 +17,11 @@ export default function IndustryStage() {
   const go = (to) => {
     const i = (to + N) % N
     if (i === now) return
-    const card = box.current.getBoundingClientRect()
+    const photo = box.current.querySelector('img').getBoundingClientRect()
+    const inside = (v, most) => `${Math.max(0, Math.min(most, v))}px`
     const icon = box.current.querySelectorAll('.stage-list button > i')[i].getBoundingClientRect()
-    box.current.style.setProperty('--x', `${icon.left + icon.width / 2 - card.left}px`)
-    box.current.style.setProperty('--y', `${icon.top + icon.height / 2 - card.top}px`)
+    box.current.style.setProperty('--x', inside(icon.left + icon.width / 2 - photo.left, photo.width))
+    box.current.style.setProperty('--y', inside(icon.top + icon.height / 2 - photo.top, photo.height))
     setPair([i, now])
   }
   const auto = seen && !held && !still()

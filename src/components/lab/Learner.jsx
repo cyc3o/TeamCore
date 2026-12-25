@@ -4,7 +4,7 @@ import { still, useSeen } from '../useSeen.js'
 import { brain, puzzles } from './brain.js'
 
 const COLS = 64, ROWS = 36
-const ground = [9, 13, 38], sides = [[255, 138, 61], [73, 113, 255]]
+const ground = [240, 243, 255], sides = [[255, 138, 61], [73, 113, 255]]
 
 // A real neural network, training in the page: it colours the field by what it thinks belongs there, and every dot added changes its mind.
 export default function Learner() {
@@ -20,7 +20,7 @@ export default function Learner() {
     const say = () => { words.current.textContent = `Trained ${steps.toLocaleString('en-US')} Times · ${Math.round(last.right * 100)}% Right` }
     function draw() {
       for (let r = 0, i = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++, i += 4) {
-        const p = net.ask(((c + 0.5) / COLS * 2 - 1) * wide, (r + 0.5) / ROWS * 2 - 1), sure = Math.abs(p * 2 - 1) ** 1.3 * 0.72, to = sides[p > 0.5 ? 1 : 0]
+        const p = net.ask(((c + 0.5) / COLS * 2 - 1) * wide, (r + 0.5) / ROWS * 2 - 1), sure = Math.abs(p * 2 - 1) ** 1.3 * 0.62, to = sides[p > 0.5 ? 1 : 0]
         for (let k = 0; k < 3; k++) pixels.data[i + k] = ground[k] + (to[k] - ground[k]) * sure
         pixels.data[i + 3] = 255
       }
@@ -30,7 +30,7 @@ export default function Learner() {
       const size = Math.min(w, h) * 0.017 + 1
       for (const d of dots) {
         ctx.beginPath(); ctx.arc((d.x / wide + 1) / 2 * w, (d.y + 1) / 2 * h, size, 0, 7)
-        ctx.fillStyle = d.c ? '#8fa8ff' : '#ffb27a'; ctx.fill(); ctx.lineWidth = size * 0.36; ctx.strokeStyle = '#fff'; ctx.stroke()
+        ctx.fillStyle = d.c ? '#2f55e8' : '#ec6410'; ctx.fill(); ctx.lineWidth = size * 0.36; ctx.strokeStyle = '#fff'; ctx.stroke()
       }
     }
     const settled = () => (last.loss < 0.02 && fresh > 300) || fresh > 5000

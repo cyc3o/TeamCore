@@ -30,9 +30,20 @@ export function brandColor(name) {
   return r * 0.3 + g * 0.59 + b * 0.11 < 70 ? '#fff' : hex
 }
 
+// The same for white tiles: colours too pale to see there (React's cyan, Bitcoin's orange) are deepened to 3:1.
+export function brandOnWhite(name) {
+  const hex = brands[name] ? `#${brands[name].hex}` : extra[name]
+  if (!hex) return '#09143c'
+  let rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+  const light = () => { const [r, g, b] = rgb.map((v) => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return r * 0.2126 + g * 0.7152 + b * 0.0722 }
+  if (light() < 0.012) return '#09143c'
+  while (light() > 0.295) rgb = rgb.map((v) => v * 0.96)
+  return `rgb(${rgb.map(Math.round).join(' ')})`
+}
+
 export default function TechIcon({ name, size = 22, brand = false }) {
   const icon = brands[name]
-  const style = brand ? { color: brandColor(name) } : undefined
+  const style = brand ? { color: brandOnWhite(name) } : undefined
   if (drawn[name]) return <svg width={size} height={size} viewBox={drawn[name][0]} fill="currentColor" aria-hidden="true" style={style}>{drawn[name][1]}</svg>
   if (!icon) return <Boxes size={size} style={style} />
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style={style}><path d={icon.path} /></svg>

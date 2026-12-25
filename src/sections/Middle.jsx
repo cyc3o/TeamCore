@@ -10,7 +10,7 @@ import { useSeen } from '../components/useSeen.js'
 export const Toolkit = () => (
   <section className="dark glow block">
     <div className="wrap">
-      <Head eyebrow="OUR TOOLKIT" title={<>Built with the best.<br />Chosen for you.</>}>
+      <Head eyebrow="OUR TOOLKIT" title={<>Built With The Best.<br />Chosen For You.</>}>
         We stay stack-agnostic and select the right tools for your product—not the other way around.
       </Head>
       <Honeycomb />
@@ -22,7 +22,7 @@ export const Journal = () => (
   <section className="cream block" id="journal">
     <div className="wrap">
       <div className="head">
-        <div><Eyebrow>THE JOURNAL</Eyebrow><h2>Ideas worth sharing.</h2></div>
+        <div><Eyebrow>THE JOURNAL</Eyebrow><h2>Ideas Worth Sharing.</h2></div>
         <Button href="/blog" variant="outline">Explore All Insights</Button>
       </div>
     </div>
@@ -58,7 +58,7 @@ export const Stats = () => (
 export const Process = () => (
   <section className="cream block">
     <div className="wrap">
-      <Head eyebrow="HOW WE WORK" title={<>Clear process.<br />Better outcomes.</>}>
+      <Head eyebrow="HOW WE WORK" title={<>Clear Process.<br />Better Outcomes.</>}>
         Transparent, collaborative, and designed to keep everyone focused on what matters.
       </Head>
       <ProcessSteps />
@@ -69,7 +69,7 @@ export const Process = () => (
 export const Industries = ({ children }) => (
   <section className="dark glow block" id="industries">
     <div className="wrap">
-      <Head eyebrow="Our Industries" title={<>Deep expertise.<br />Fresh perspective.</>} />
+      <Head eyebrow="Our Industries" title={<>Deep Expertise.<br />Fresh Perspective.</>} />
       <IndustryStage />
       {children}
     </div>

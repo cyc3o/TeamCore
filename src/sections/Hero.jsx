@@ -11,7 +11,7 @@ export default function Hero() {
       <Nav />
       <div className="wrap hero-body">
         <div className="hero-copy">
-          <h1>We Build Software<br />That Earns Its Place.</h1>
+          <h1>We Build Software<br />That Earns Its&nbsp;Place.</h1>
           <p><b className="brand">Ryvont</b> turns ambitious ideas into useful digital products—combining product strategy, AI and serious engineering.</p>
           <div className="actions">
             <Button>Get Started</Button>

@@ -33,7 +33,7 @@ export default function PostSlider() {
               <div className="post-text">
                 <small>PRODUCT · 8 MIN READ</small>
                 <h3>{title}</h3>
-                <a href={`/blog/${slug}`} draggable="false" tabIndex={d ? -1 : undefined}>Read article <ArrowRight size={16} /></a>
+                <a href={`/blog/${slug}`} draggable="false" tabIndex={d ? -1 : undefined}>Read Article <ArrowRight size={16} /></a>
               </div>
             </article>
           )

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import TechIcon, { brandColor } from './TechIcon.jsx'
+import TechIcon, { brandOnWhite } from './TechIcon.jsx'
 import { toolkit, toolkitGroups } from '../data.js'
 
 const N = toolkit.length
@@ -126,7 +126,7 @@ export default function Honeycomb() {
   const [name, kind, text] = toolkit[active]
   return (
     <div className="stack">
-      <div className="stack-info" style={{ '--c': brandColor(name) }}>
+      <div className="stack-info" style={{ '--c': brandOnWhite(name) }}>
         <div className="stack-now" key={name}>
           <div className="stack-icon"><TechIcon name={name} size={56} brand /></div>
           <div><small>{kind}</small><h3>{name}</h3><p>{text}</p></div>
@@ -143,7 +143,7 @@ export default function Honeycomb() {
         onPointerLeave={() => setHeld(false)} onPointerCancel={() => setHeld(false)}
         onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
         {toolkit.map(([t], i) => (
-          <button key={t} className={i === active ? 'now' : ''} style={{ '--c': brandColor(t) }} disabled={!has(i)}
+          <button key={t} className={i === active ? 'now' : ''} style={{ '--c': brandOnWhite(t) }} disabled={!has(i)}
             tabIndex={i === active ? 0 : -1} aria-pressed={i === active}>
             <TechIcon name={t} size={30} brand /><span>{t}</span>
           </button>
