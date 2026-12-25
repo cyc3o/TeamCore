@@ -15,7 +15,7 @@ const Wallpapers = () => (
   <div className="dw-walls" aria-hidden="true">
     <svg className="windows" viewBox="0 0 1200 740" preserveAspectRatio="xMidYMax slice"><path fill="#2f5bf0" d="M0 470C260 330 470 390 690 500s360 80 510-40v280H0z" /><path fill="#1f45cf" d="M0 610c220-110 420-70 620 0s400 40 580-90v220H0z" /></svg>
     <svg className="macos" viewBox="0 0 1200 740" preserveAspectRatio="xMidYMax slice"><path fill="#8d5be0" d="M0 430 190 250l150 150 210-230 230 260 170-170 250 240v240H0z" /><path fill="#5f35b8" d="m0 600 230-190 190 170 240-210 220 220 160-130 160 130v150H0z" /></svg>
-    <svg className="linux" viewBox="0 0 1200 740" preserveAspectRatio="xMidYMax slice"><path fill="#b83a5e" d="M0 0h420L180 420 0 300z" /><path fill="#8b2458" d="m180 420 240-420 330 360-260 380H0V300z" /><path fill="#d9593f" d="M1200 740H860l-110-380L1200 90z" /></svg>
+    <svg className="linux" viewBox="0 0 1200 740" preserveAspectRatio="xMidYMax slice"><path fill="#ff7f8f" d="M0 0h420L180 420 0 300z" /><path fill="#c65bb0" d="m180 420 240-420 330 360-260 380H0V300z" /><path fill="#ffd07a" d="M1200 740H860l-110-380L1200 90z" /></svg>
   </div>
 )
 
@@ -24,9 +24,9 @@ const Glyph = ({ d }) => <i><svg viewBox="0 0 10 10" width="10" height="10"><pat
 // What the machine stands on: a monitor foot, a laptop deck, a two-legged stand.
 const Stand = () => (
   <div className="dw-stand" aria-hidden="true">
-    <svg className="windows" viewBox="0 0 360 64"><path fill="#1a2138" d="M140 0h80l10 50H130z" /><rect x="70" y="48" width="220" height="14" rx="7" fill="#2a3352" /></svg>
+    <svg className="windows" viewBox="0 0 360 64"><path fill="#b4bfdf" d="M140 0h80l10 50H130z" /><rect x="70" y="48" width="220" height="14" rx="7" fill="#cdd6ef" /></svg>
     <i className="macos" />
-    <svg className="linux" viewBox="0 0 360 64"><path fill="none" stroke="#2a3352" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" d="m64 57 34-54m198 54L262 3" /></svg>
+    <svg className="linux" viewBox="0 0 360 64"><path fill="none" stroke="#bcc7e6" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" d="m64 57 34-54m198 54L262 3" /></svg>
   </div>
 )
 

@@ -25,11 +25,11 @@
 
 /* A product's hero stands in the middle, with its facts underneath. */
 .centred .page-head { display:grid; justify-items:center; text-align:center; padding-bottom:64px; }
-.centred h1 { margin:24px 0 16px; }
+.centred h1 { margin:24px 0 16px; } .centred .page-head > p { text-wrap:balance; }
 .centred .actions { justify-content:center; }
-.prod-facts { display:flex; margin-top:40px; border-radius:12px; background:#ffffff14; }
+.prod-facts { display:flex; margin-top:40px; border-radius:20px; background:#ffffffd9; box-shadow:0 24px 50px -28px #2743e066; }
 .prod-facts div { display:grid; justify-items:center; gap:6px; min-width:180px; padding:20px 28px; }
-.prod-facts div + div { box-shadow:-1px 0 #ffffff1f; }
+.prod-facts div + div { box-shadow:-1px 0 #09143c1a; }
 .prod-facts dt { order:2; font-size:14px; opacity:.75; }
 .prod-facts dd { display:flex; align-items:center; gap:12px; height:32px; font:600 24px/32px var(--display); }
 

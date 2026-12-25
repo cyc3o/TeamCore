@@ -24,7 +24,7 @@ export default function About({ slug, page }) {
       <div className="pd-about-text">
         <Eyebrow>THE PRODUCT</Eyebrow>
         <h2>{page.title}</h2>
-        <p className="pd-lead">{page.lead}</p>
+        <p className="pd-lead">{page.lead.replace(/-(?=\w)/g, '\u2060-\u2060')}</p>
         <p>{page.body}</p>
       </div>
       <div className="pd-icon" aria-hidden="true"><i /><i /><i /><img src={a(`app-${slug}.webp`)} width="192" height="192" alt="" /></div>

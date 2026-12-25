@@ -109,7 +109,7 @@ const lens = (
     <clipPath id="pd-lens"><circle cx="240" cy="140" r="58" /></clipPath>
     {lensUi(false)}
     <g className="pd-lens"><g clipPath="url(#pd-lens)"><g className="pd-lens-back">{lensUi(true)}</g></g>
-      <path d="M284 184l34 34" stroke="#fff" strokeWidth="13" strokeLinecap="round" /><circle cx="240" cy="140" r="58" fill="none" stroke="#fff" strokeWidth="6" />
+      <path d="M284 184l34 34" stroke="var(--pd-deep)" strokeWidth="13" strokeLinecap="round" /><circle cx="240" cy="140" r="58" fill="none" stroke="var(--pd-deep)" strokeWidth="6" />
     </g>
   </>
 )
@@ -118,9 +118,9 @@ const lens = (
 const starts = (
   <>
     <clipPath id="pd-wheel"><rect x="44" y="30" width="170" height="220" rx="20" /></clipPath>
-    <linearGradient id="pd-fade" x2="0" y2="1"><stop stopColor="#1d1b52" /><stop offset=".34" stopColor="#1d1b52" stopOpacity="0" /><stop offset=".66" stopColor="#1d1b52" stopOpacity="0" /><stop offset="1" stopColor="#1d1b52" /></linearGradient>
-    <rect x="44" y="30" width="170" height="220" rx="20" fill="#1d1b52" /><rect x="54" y="117" width="150" height="46" rx="13" fill={A} />
-    <g clipPath="url(#pd-wheel)"><Roll className="pd-roll6" words={['Rust', 'Python', 'React', 'Next.js', 'Godot', 'Unity']} x={129} y={147} step={46} size={22} fill="#fff" /></g>
+    <linearGradient id="pd-fade" x2="0" y2="1"><stop stopColor="#fff" /><stop offset=".34" stopColor="#fff" stopOpacity="0" /><stop offset=".66" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#fff" /></linearGradient>
+    <rect x="44" y="30" width="170" height="220" rx="20" fill="#fff" /><rect x="54" y="117" width="150" height="46" rx="13" fill="#d9d4ff" />
+    <g clipPath="url(#pd-wheel)"><Roll className="pd-roll6" words={['Rust', 'Python', 'React', 'Next.js', 'Godot', 'Unity']} x={129} y={147} step={46} size={22} fill={T} /></g>
     <rect x="44" y="30" width="170" height="220" rx="20" fill="url(#pd-fade)" pointerEvents="none" />
     <rect x="236" y="30" width="200" height="220" rx="20" fill="#f6f6ff" />
     {[[250, 44, 172, 26, '#cfcef0'], [250, 80, 108, 74, A], [368, 80, 54, 74, '#ffb469'], [250, 164, 54, 72, '#1c1a58'], [314, 164, 108, 72, B]].map(([x, y, w, h, fill], i) => <rect key={i} className="pd-forge" style={at(i * 0.05)} x={x} y={y} width={w} height={h} rx="10" fill={fill} />)}
@@ -130,7 +130,7 @@ const starts = (
 // Two ways to plug in: an agent you already have, or a key.
 const plug = (y, text, glyph, n) => (
   <g className={`pd-plug${n}`}>
-    <rect x="196" y={y + 22} width="34" height="7" rx="2" fill="#cfcef0" /><rect x="196" y={y + 39} width="34" height="7" rx="2" fill="#cfcef0" />
+    <rect x="196" y={y + 22} width="34" height="7" rx="2" fill="#8d88d8" /><rect x="196" y={y + 39} width="34" height="7" rx="2" fill="#8d88d8" />
     <rect x="44" y={y} width="156" height="68" rx="18" fill="#f6f6ff" /><rect x="56" y={y + 13} width="42" height="42" rx="12" fill={n === 1 ? A : '#1c1a58'} />
     <g transform={`translate(77 ${y + 34})`} fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">{glyph}</g>
     <Label x={110} y={y + 40} size={18} fill="#1c1a58">{text}</Label>
@@ -138,8 +138,8 @@ const plug = (y, text, glyph, n) => (
 )
 const plugs = (
   <>
-    <rect x="262" y="30" width="174" height="220" rx="24" fill="#1d1b52" />
-    {[54, 158].map((y, i) => <g key={y}><rect x="262" y={y + 12} width="10" height="44" rx="4" fill="#0c0b2b" /><rect className={`pd-lit${i + 1}`} x="282" y={y + 12} width="8" height="44" rx="4" fill={B} /></g>)}
+    <rect x="262" y="30" width="174" height="220" rx="24" fill="#fff" />
+    {[54, 158].map((y, i) => <g key={y}><rect x="262" y={y + 12} width="10" height="44" rx="4" fill="#cfcef0" /><rect className={`pd-lit${i + 1}`} x="282" y={y + 12} width="8" height="44" rx="4" fill={B} /></g>)}
     <image href={a('app-mirrorforge.webp')} x="312" y="95" width="90" height="90" />
     {plug(54, 'Agent', <path d="M-9 -7l7 7-7 7M2 8h8" />, 1)}
     {plug(158, 'API Key', <path d="M-1 1a6 6 0 1 0-6 6 6 6 0 0 0 6-6zM-2 -3L9 -13M5 -9l5 5" />, 2)}
@@ -153,9 +153,9 @@ const board = (
       const x = 41 + (i % 6) * 68, y = 43 + Math.floor(i / 6) * 68, big = i === 0
       return (
         <Pop key={i} t={0.1 + ((i % 6) + Math.floor(i / 6)) * 0.07}>
-          <rect x={x} y={y} width={big ? 126 : 58} height="58" rx="15" fill={big ? '#f6f6ff' : '#29276b'} />
-          {big ? <Label x={x + 63} y={y + 37} size={21} fill="#1c1a58" anchor="middle">English</Label>
-            : <><Bar x={x + 14} y={y + 20} w={[30, 22, 26, 18][(i * 7) % 4]} h={6} fill="#a7a4f5" /><Bar x={x + 14} y={y + 32} w={[16, 28, 20, 24][(i * 5) % 4]} h={6} fill="#6b67cf" /></>}
+          <rect x={x} y={y} width={big ? 126 : 58} height="58" rx="15" fill={big ? 'var(--pd-deep)' : '#fff'} />
+          {big ? <Label x={x + 63} y={y + 37} size={21} fill="#fff" anchor="middle">English</Label>
+            : <><Bar x={x + 14} y={y + 20} w={[30, 22, 26, 18][(i * 7) % 4]} h={6} fill="#a7a4f5" /><Bar x={x + 14} y={y + 32} w={[16, 28, 20, 24][(i * 5) % 4]} h={6} fill="#d0cdf7" /></>}
         </Pop>
       )
     })}
@@ -171,9 +171,9 @@ const Padlock = ({ x, y, fill = A }) => <g transform={`translate(${x} ${y})`}><p
 // A sealed packet loses one wrapper at every relay. Then a relay drops, and the kill switch holds the line.
 const tor = (
   <>
-    <path className="pd-lost" d="M132 112h290" stroke={L} strokeWidth="4" strokeLinecap="round" />
+    <path className="pd-lost" d="M132 112h290" stroke="#9db75a" strokeWidth="4" strokeLinecap="round" />
     <Window x={26} y={64} w={106} h={96}><Bar x={40} y={78} w={52} h={7} /><Padlock x={79} y={117} /></Window>
-    {[184, 250, 316].map((x, i) => <g key={x} className={i === 1 ? 'pd-lost' : undefined}><rect x={x - 21} y="91" width="42" height="42" rx="13" fill={W} stroke={L} strokeWidth="3" /><rect x={x - 9} y="103" width="18" height="6" rx="3" fill={L} /><rect x={x - 9} y="114" width="18" height="6" rx="3" fill={L} /></g>)}
+    {[184, 250, 316].map((x, i) => <g key={x} className={i === 1 ? 'pd-lost' : undefined}><rect x={x - 21} y="91" width="42" height="42" rx="13" fill={W} stroke="#9db75a" strokeWidth="3" /><rect x={x - 9} y="103" width="18" height="6" rx="3" fill={L} /><rect x={x - 9} y="114" width="18" height="6" rx="3" fill={L} /></g>)}
     <g transform="translate(418 112)"><circle r="33" fill={W} /><path d="M-20 0a20 20 0 1 0 40 0a20 20 0 1 0-40 0M-19 -6h38M-19 6h38M0 -20c-12 12-12 28 0 40M0 -20c12 12 12 28 0 40" fill="none" stroke={T} strokeWidth="2.4" /></g>
     <g className="pd-hop"><rect className="pd-skin1" x="102" y="96" width="32" height="32" rx="10" fill="#5d7d0a" /><rect className="pd-skin2" x="107" y="101" width="22" height="22" rx="7" fill="#8fbe0f" /><rect x="112" y="106" width="12" height="12" rx="4" fill="#fff" /></g>
     <rect x="120" y="196" width="240" height="54" rx="18" fill={W} /><Label x={142} y={229} size={19}>Kill Switch</Label>
@@ -185,14 +185,14 @@ const tor = (
 const block = (
   <>
     <Window x={290} y={30} w={156} h={222}><Bar x={306} y={46} w={70} h={8} fill={T} /></Window>
-    {[[306, 66, 124, 54], [306, 130, 124, 42], [306, 182, 124, 54]].map(([x, y, w, h], i) => <g key={y} className="pd-pass" style={at(0.4 + i * 1.1)}><rect x={x} y={y} width={w} height={h} rx="10" fill={L} /><Bar x={x + 12} y={y + 14} w={74} h={7} fill="#8c9380" /><Bar x={x + 12} y={y + 27} w={48} h={6} fill="#6a705f" /></g>)}
+    {[[306, 66, 124, 54], [306, 130, 124, 42], [306, 182, 124, 54]].map(([x, y, w, h], i) => <g key={y} className="pd-pass" style={at(0.4 + i * 1.1)}><rect x={x} y={y} width={w} height={h} rx="10" fill={L} /><Bar x={x + 12} y={y + 14} w={74} h={7} fill="#8c9380" /><Bar x={x + 12} y={y + 27} w={48} h={6} fill="#a9b592" /></g>)}
     {[[84, 0.8], [150, 1.7], [212, 2.7], [118, 3.6]].map(([y, t], i) => (
       <g key={t} className="pd-bounce" style={at(t)}><rect x="176" y={y - 22} width="62" height="44" rx="12" fill="#ff5a4f" />
         {i % 2 ? <Label x={207} y={y + 7} size={19} fill="#fff" anchor="middle" weight={700}>Ad</Label> : <><path d={`M190 ${y}q17-18 34 0q-17 18-34 0z`} fill="#fff" /><circle cx="207" cy={y} r="5" fill="#ff5a4f" /></>}
       </g>
     ))}
     <rect x="248" y="24" width="12" height="232" rx="6" fill={A} />
-    <path d="M254 108l26 9v20c0 18-12 28-26 34-14-6-26-16-26-34v-20z" fill={A} stroke="#12150d" strokeWidth="6" /><Tick x={253} y={139} k={1.5} stroke="#12150d" />
+    <path d="M254 108l26 9v20c0 18-12 28-26 34-14-6-26-16-26-34v-20z" fill={A} stroke="#fff" strokeWidth="6" /><Tick x={253} y={139} k={1.5} />
   </>
 )
 
@@ -201,13 +201,13 @@ const ghostShape = 'M-26 26v-30a26 26 0 0 1 52 0v30l-8.7-8-8.6 8-8.7-8-8.6 8-8.7
 const ghost = (
   <>
     <Window x={56} y={30} w={368} h={222} />
-    <path d="M56 78h368" stroke="#0c0e09" strokeWidth="3" />
+    <path d="M56 78h368" stroke="#e6eed2" strokeWidth="3" />
     {[72, 176].map((x) => <g key={x}><rect x={x} y="42" width="96" height="28" rx="9" fill={L} /><Bar x={x + 14} y={53} w={52} h={6} fill="#8c9380" /></g>)}
     <Bar x={84} y={106} w={150} h={13} /><Bar x={84} y={134} w={312} /><Bar x={84} y={152} w={270} /><Bar x={84} y={170} w={296} /><Bar x={84} y={188} w={180} />
     <g className="pd-visit" style={at(0.5)}>
-      <rect x="280" y="42" width="110" height="28" rx="9" fill="#12150d" stroke={A} strokeWidth="2.5" strokeDasharray="5 5" /><g transform="translate(300 57) scale(.32)"><path d={ghostShape} fill={A} /></g><Bar x={318} y={53} w={50} h={6} fill={A} />
-      <rect x="66" y="86" width="348" height="156" rx="12" fill="#12150d" />
-      <g className="pd-float"><g transform="translate(240 160) scale(1.5)"><path d={ghostShape} fill={A} /><path d="M-9 -6v6M9 -6v6" stroke="#12150d" strokeWidth="6" strokeLinecap="round" /></g></g>
+      <rect x="280" y="42" width="110" height="28" rx="9" fill="#f4fbd9" stroke={A} strokeWidth="2.5" strokeDasharray="5 5" /><g transform="translate(300 57) scale(.32)"><path d={ghostShape} fill={A} /></g><Bar x={318} y={53} w={50} h={6} fill={A} />
+      <rect x="66" y="86" width="348" height="156" rx="12" fill="#edf8c4" />
+      <g className="pd-float"><g transform="translate(240 160) scale(1.5)"><path d={ghostShape} fill={A} /><path d="M-9 -6v6M9 -6v6" stroke="#fff" strokeWidth="6" strokeLinecap="round" /></g></g>
     </g>
   </>
 )
@@ -217,11 +217,11 @@ const panic = (
   <>
     <Window x={66} y={24} w={348} h={176} />
     <g className="pd-clean pd-from" style={at(2.55, { '--y': '14px' })}><rect x="130" y="98" width="220" height="38" rx="19" fill={L} /><circle cx="152" cy="116" r="6" fill="none" stroke={T} strokeWidth="2.5" /><path d="M156.5 120.500l5 5" stroke={T} strokeWidth="2.5" strokeLinecap="round" /></g>
-    {[[80, 38, 92, 26, -120, -60, L], [180, 38, 92, 26, 0, -80, L], [280, 38, 92, 26, 120, -60, L], [80, 76, 196, 110, -190, 30, '#4a5139'], [286, 76, 114, 50, 180, -10, '#5d7d0a'], [286, 136, 114, 50, 180, 50, L]].map(([x, y, w, h, dx, dy, fill], i) => (
-      <g key={i} className="pd-flee" style={at(2.2 + i * 0.03, { '--x': `${dx}px`, '--y': `${dy}px` })}><rect x={x} y={y} width={w} height={h} rx="9" fill={fill} /><Bar x={x + 12} y={y + 10} w={w * 0.5} h={6} fill="#ffffff59" /></g>
+    {[[80, 38, 92, 26, -120, -60, L], [180, 38, 92, 26, 0, -80, L], [280, 38, 92, 26, 120, -60, L], [80, 76, 196, 110, -190, 30, '#c3dd7a'], [286, 76, 114, 50, 180, -10, '#8db51f'], [286, 136, 114, 50, 180, 50, L]].map(([x, y, w, h, dx, dy, fill], i) => (
+      <g key={i} className="pd-flee" style={at(2.2 + i * 0.03, { '--x': `${dx}px`, '--y': `${dy}px` })}><rect x={x} y={y} width={w} height={h} rx="9" fill={fill} /><Bar x={x + 12} y={y + 10} w={w * 0.5} h={6} fill="#ffffffb3" /></g>
     ))}
-    <rect x="178" y="216" width="124" height="48" rx="16" fill="#5d7d0a" />
-    <g className="pd-stamp" style={at(1.7)}><rect x="178" y="210" width="124" height="48" rx="16" fill={A} /><Label x={240} y={241} size={20} fill="#12150d" anchor="middle" weight={700}>Panic</Label></g>
+    <rect x="178" y="216" width="124" height="48" rx="16" fill="#7f9f22" />
+    <g className="pd-stamp" style={at(1.7)}><rect x="178" y="210" width="124" height="48" rx="16" fill={B} /><Label x={240} y={241} size={20} fill="#12150d" anchor="middle" weight={700}>Panic</Label></g>
   </>
 )
 
@@ -256,7 +256,7 @@ const grading = (
       <path d={hills[1]} fill="#5e6065" /><path className="pd-from" style={at(0.8)} d={hills[1]} fill="#7a2f2a" />
     </g>
     {[[130, 0.5, -11, 8], [240, 1.6, 12, 9], [350, 2.7, -9, -13]].map(([x, t, dx, dy]) => (
-      <g key={x} transform={`translate(${x} 218)`}><circle r="42" fill={W} />{wheel}<circle className="pd-shift" style={at(t, { '--x': `${-dx}px`, '--y': `${-dy}px` })} cx={dx} cy={dy} r="7" fill="#fff" /></g>
+      <g key={x} transform={`translate(${x} 218)`}><circle r="42" fill="#fff" />{wheel}<circle className="pd-shift" style={at(t, { '--x': `${-dx}px`, '--y': `${-dy}px` })} cx={dx} cy={dy} r="7" fill="#24262d" /></g>
     ))}
   </>
 )
@@ -269,15 +269,15 @@ const mixing = (
       const x = 36 + i * 74
       return (
         <g key={i}>
-          <rect x={x} y="24" width="64" height="232" rx="16" fill={W} /><rect x={x + 21} y="44" width="5" height="190" rx="2.5" fill="#0e0f12" />
-          <rect x={x + 42} y="44" width="9" height="190" rx="4" fill="#0e0f12" /><rect className="pd-meter" style={{ '--d': `${1.3 + i * 0.27}s`, '--k': 0.5 + (i % 3) * 0.12 }} x={x + 42} y="44" width="9" height="190" rx="4" fill="url(#pd-level)" />
-          <g className="pd-fader" style={{ '--d': `${4 + i * 0.7}s`, '--y': `${[44, -36, 30, -50][i]}px` }}><rect x={x + 9} y={[104, 150, 118, 170][i]} width="29" height="20" rx="6" fill={i === 1 ? A : '#f1f1f3'} /><rect x={x + 14} y={[113, 159, 127, 179][i]} width="19" height="2.5" rx="1" fill="#00000059" /></g>
+          <rect x={x} y="24" width="64" height="232" rx="16" fill="#fff" /><rect x={x + 21} y="44" width="5" height="190" rx="2.5" fill="#efdcd8" />
+          <rect x={x + 42} y="44" width="9" height="190" rx="4" fill="#efdcd8" /><rect className="pd-meter" style={{ '--d': `${1.3 + i * 0.27}s`, '--k': 0.5 + (i % 3) * 0.12 }} x={x + 42} y="44" width="9" height="190" rx="4" fill="url(#pd-level)" />
+          <g className="pd-fader" style={{ '--d': `${4 + i * 0.7}s`, '--y': `${[44, -36, 30, -50][i]}px` }}><rect x={x + 9} y={[104, 150, 118, 170][i]} width="29" height="20" rx="6" fill={i === 1 ? A : '#3d404b'} /><rect x={x + 14} y={[113, 159, 127, 179][i]} width="19" height="2.5" rx="1" fill="#ffffffa6" /></g>
         </g>
       )
     })}
-    <rect x="334" y="24" width="110" height="232" rx="16" fill={W} />
-    {[356, 394].map((x, i) => <g key={x}><rect x={x} y="44" width="28" height="190" rx="7" fill="#0e0f12" /><rect className="pd-meter" style={{ '--d': `${1.7 + i * 0.2}s`, '--k': 0.62 }} x={x} y="44" width="28" height="190" rx="7" fill="url(#pd-level)" /></g>)}
-    <path d={Array.from({ length: 11 }, (_, i) => `M354 ${60 + i * 16}h70`).join('')} stroke="#24262d" strokeWidth="3" />
+    <rect x="334" y="24" width="110" height="232" rx="16" fill="#fff" />
+    {[356, 394].map((x, i) => <g key={x}><rect x={x} y="44" width="28" height="190" rx="7" fill="#efdcd8" /><rect className="pd-meter" style={{ '--d': `${1.7 + i * 0.2}s`, '--k': 0.62 }} x={x} y="44" width="28" height="190" rx="7" fill="url(#pd-level)" /></g>)}
+    <path d={Array.from({ length: 11 }, (_, i) => `M354 ${60 + i * 16}h70`).join('')} stroke="#fff" strokeWidth="3" />
   </>
 )
 
@@ -287,21 +287,21 @@ const codecs = (
     <clipPath id="pd-in"><rect x="0" y="60" width="200" height="160" /></clipPath><clipPath id="pd-out"><rect x="290" y="60" width="190" height="160" /></clipPath><clipPath id="pd-name"><rect x="172" y="114" width="136" height="52" /></clipPath>
     <g clipPath="url(#pd-in)"><g className="pd-belt" style={{ '--x': '92px' }}>{[-60, 32, 124].map((x) => <g key={x}><rect x={x} y="92" width="82" height="96" rx="12" fill="#f1f1f3" /><path d={`M${x + 10} 170v-14l22-24 18 18 10-9 12 13v16z`} fill="#8d92a0" /><circle cx={x + 58} cy="116" r="8" fill={A} /></g>)}</g></g>
     <g clipPath="url(#pd-out)"><g className="pd-belt" style={{ '--x': '38px' }}>{[0, 1, 2, 3, 4, 5].map((i) => <g key={i}><rect x={258 + i * 38} y="118" width="30" height="44" rx="8" fill={A} /><rect x={266 + i * 38} y="132" width="14" height="4" rx="2" fill="#fff" /><rect x={266 + i * 38} y="142" width="9" height="4" rx="2" fill="#ffffffa6" /></g>)}</g></g>
-    <rect x="162" y="60" width="156" height="160" rx="30" fill={W} /><rect x="172" y="114" width="136" height="52" rx="16" fill="#0e0f12" />
-    <path d="M200 60v-16M227 60v-16M253 60v-16M280 60v-16M200 236v-16M227 236v-16M253 236v-16M280 236v-16" stroke="#6d717e" strokeWidth="7" strokeLinecap="round" />
+    <rect x="162" y="60" width="156" height="160" rx="30" fill="#fff" /><rect x="172" y="114" width="136" height="52" rx="16" fill="var(--pd-deep)" />
+    <path d="M200 60v-16M227 60v-16M253 60v-16M280 60v-16M200 236v-16M227 236v-16M253 236v-16M280 236v-16" stroke="#a8756d" strokeWidth="7" strokeLinecap="round" />
     <g clipPath="url(#pd-name)"><Roll className="pd-roll4" words={['H.264', 'HEVC', 'ProRes', 'AAC']} x={240} y={149} step={60} size={26} fill="#fff" /></g>
   </>
 )
 
 /* ---------- Texelvane ---------- */
 
-const plate = (y, fill, holes) => <><polygon points={points([[130, y - 48], [226, y], [130, y + 48], [34, y]])} fill={fill} stroke="#ffffff40" strokeWidth="2" />{holes?.map(([i, j]) => { const x = 130 + (i - j) * 24, t = y - 48 + (i + j) * 12; return <polygon key={`${i}${j}`} points={points([[x, t], [x + 24, t + 12], [x, t + 24], [x - 24, t + 12]])} fill="#241c40" /> })}</>
-const shade = { top: ['#5a4b8a', '#ff9a4d', '#ffe08a'], left: ['#3a2f62', '#e8623f', '#ffc56b'], right: ['#483b75', '#f2784a', '#ffd27a'] }
+const plate = (y, fill, holes) => <><polygon points={points([[130, y - 48], [226, y], [130, y + 48], [34, y]])} fill={fill} stroke="#ffffff80" strokeWidth="2" />{holes?.map(([i, j]) => { const x = 130 + (i - j) * 24, t = y - 48 + (i + j) * 12; return <polygon key={`${i}${j}`} points={points([[x, t], [x + 24, t + 12], [x, t + 24], [x - 24, t + 12]])} fill="#f7e8f0" /> })}</>
+const shade = { top: ['#b9a8ef', '#ff9a4d', '#ffe08a'], left: ['#7f69cb', '#e8623f', '#ffc56b'], right: ['#9a86dd', '#f2784a', '#ffd27a'] }
 const paint = (n, keep) => (f, i, j) => keep(f, i, j) ? shade[f][n] : null
 // Each layer that lands on the stack also lands on the model.
 const layers = (
   <>
-    {plate(206, '#5a4b8a')}
+    {plate(206, '#8d78d6')}
     <g className="pd-from" style={at(0.9, { '--y': '-70px' })}>{plate(148, '#ff8a4a', [[0, 3], [1, 1], [2, 2], [3, 0]])}</g>
     <g className="pd-from" style={at(2.4, { '--y': '-70px' })}>{plate(90, '#ffd27a', [[0, 0], [0, 1], [1, 0], [1, 2], [2, 1], [2, 3], [3, 2], [1, 3], [3, 3], [0, 2]])}</g>
     <IsoCube x={346} y={50} w={84} h={96} cell={paint(0, () => true)} />
@@ -318,7 +318,7 @@ const baking = (
     <clipPath id="pd-bake"><rect x="28" y="30" width="190" height="220" rx="18" /></clipPath>
     <rect x="28" y="30" width="190" height="220" rx="18" fill={W} />
     <IsoCube x={123} y={62} w={69} h={84} cell={(f) => ({ top: '#d9d2ea', left: '#8a80a8', right: '#aea4c9' })[f]} />
-    <g clipPath="url(#pd-bake)"><g className="pd-scan"><rect x="82" y="30" width="38" height="220" fill={B} opacity=".22" /><rect x="118" y="30" width="4" height="220" fill={B} /></g></g>
+    <g clipPath="url(#pd-bake)"><g className="pd-scan"><rect x="82" y="30" width="38" height="220" fill={A} opacity=".22" /><rect x="118" y="30" width="4" height="220" fill={A} /></g></g>
     <rect x="236" y="30" width="216" height="220" rx="18" fill={W} />
     {net.map(([i, j], n) => { const x = 249 + i * 48, y = 70 + j * 48; return (
       <g key={n}><rect x={x} y={y} width="45" height="45" rx="5" fill="none" stroke={L} strokeWidth="2" strokeDasharray="4 4" />
@@ -338,14 +338,14 @@ const grain = Array.from({ length: 8 }, (_, set) => {
 const tracing = (
   <>
     <radialGradient id="pd-ball" cx=".32" cy=".28" r=".85"><stop stopColor="#fff0c9" /><stop offset=".22" stopColor="#ffa75a" /><stop offset=".62" stopColor="#d8433f" /><stop offset="1" stopColor="#4a1a4c" /></radialGradient>
-    <linearGradient id="pd-room" x2="0" y2="1"><stop stopColor="#3a2f62" /><stop offset="1" stopColor="#251c44" /></linearGradient>
+    <linearGradient id="pd-room" x2="0" y2="1"><stop stopColor="#c8b6f7" /><stop offset="1" stopColor="#f0e7ff" /></linearGradient>
     <clipPath id="pd-view"><rect x="32" y="24" width="416" height="232" rx="18" /></clipPath>
     <g clipPath="url(#pd-view)">
-      <rect x="32" y="24" width="416" height="232" fill="url(#pd-room)" /><rect x="32" y="196" width="416" height="60" fill="#5a4b8a" /><ellipse cx="292" cy="214" rx="84" ry="13" fill="#1a1230" opacity=".7" />
+      <rect x="32" y="24" width="416" height="232" fill="url(#pd-room)" /><rect x="32" y="196" width="416" height="60" fill="#ab95e6" /><ellipse cx="292" cy="214" rx="84" ry="13" fill="#4b358f" opacity=".45" />
       <circle cx="270" cy="146" r="68" fill="url(#pd-ball)" />
-      {grain.map((d, i) => <path key={i} className="pd-grain" style={at(1 + i * 0.4)} d={d} fill={['#fff', '#0b0718', '#ffb469', '#0b0718', '#8d7bd0', '#ffdca6', '#0b0718', '#c9bdf0'][i]} />)}
-      <rect x="62" y="42" width="66" height="14" rx="7" fill="#fff3cf" />
-      {['M96 58L222 98L330 24', 'M104 58L212 136L128 220L60 150', 'M110 58L232 90L420 60'].map((d, i) => <path key={d} className="pd-ray" style={at(0.3 + i * 0.35)} d={d} pathLength="1" fill="none" stroke="#fff3cf" strokeWidth="3" strokeLinejoin="round" />)}
+      {grain.map((d, i) => <path key={i} className="pd-grain" style={at(1 + i * 0.4)} d={d} fill={['#fff', '#6a55b8', '#ffb469', '#4b358f', '#8d7bd0', '#ffdca6', '#6a55b8', '#f6f1ff'][i]} />)}
+      <rect x="62" y="42" width="66" height="14" rx="7" fill="#ffb020" />
+      {['M96 58L222 98L330 24', 'M104 58L212 136L128 220L60 150', 'M110 58L232 90L420 60'].map((d, i) => <path key={d} className="pd-ray" style={at(0.3 + i * 0.35)} d={d} pathLength="1" fill="none" stroke="#ff8a1f" strokeWidth="3" strokeLinejoin="round" />)}
     </g>
   </>
 )

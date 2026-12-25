@@ -64,7 +64,8 @@ export default function ProductDetail({ slug }) {
           </div>
         </section>
 
-        <Cta title={`Want to Follow ${p.title}?`} action="Contact the product team" second="View all products" secondHref="/products"
+        {/* The joiners keep a name such as Q-metiooma on one line. */}
+        <Cta title={`Want to Follow ${p.title.replace('-', '\u2060-\u2060')}?`} action="Contact the product team" second="View all products" secondHref="/products"
           text="Talk to our team about the product direction, supported platforms or a workflow of your own." />
       </main>
       <Footer />
