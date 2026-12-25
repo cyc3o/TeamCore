@@ -17,14 +17,18 @@ export const Faq = () => <section className="cream block"><FaqChat /></section>
 
 export const Web3 = () => (
   <section className="night block web3-section">
-    <div className="wrap split web3">
-      <div>
-        <Eyebrow>WEB3 & BLOCKCHAIN</Eyebrow>
-        <h2>Build the Next Generation of Digital Products.</h2>
-        <p>From smart contracts and decentralized applications to wallet integrations and blockchain infrastructure, our Web3 developers help teams move from an ambitious idea to secure, useful software.</p>
-        <div className="actions">
-          <Button>Hire blockchain developers</Button>
-          <Button variant="text">Discuss a Web3 project</Button>
+    <div className="wrap web3">
+      <div className="web3-head">
+        <div>
+          <Eyebrow>WEB3 & BLOCKCHAIN</Eyebrow>
+          <h2>Build the Next Generation of Digital Products.</h2>
+        </div>
+        <div>
+          <p>From smart contracts and decentralized applications to wallet integrations and blockchain infrastructure, our Web3 developers help teams move from an ambitious idea to secure, useful software.</p>
+          <div className="actions">
+            <Button>Hire blockchain developers</Button>
+            <Button variant="text">Discuss a Web3 project</Button>
+          </div>
         </div>
       </div>
       <HashChain />
