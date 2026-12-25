@@ -38,7 +38,7 @@ export const Web3 = () => (
 
 export const Promises = () => (
   <section className="lilac block center">
-    <div className="wrap"><Eyebrow>Our promise</Eyebrow><h2>What you can count on</h2></div>
+    <div className="wrap"><Eyebrow>Our promise</Eyebrow><h2>What You Can Count On</h2></div>
     <QuoteArc />
   </section>
 )

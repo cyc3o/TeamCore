@@ -37,12 +37,12 @@ export default async function chainScene(host, slots, { quiet }) {
   const shell = new RoundedBoxGeometry(1, 1, 1, 6, 0.17), ring = oval(0.085), inside = []
   for (const make of glyphs) { await breath(); inside.push(make()) }
   await breath()
-  const white = new Color('#eef2ff'), steel = new Color('#c9d4ff')
+  const white = new Color('#ffffff'), steel = new Color('#c9d4ff')
   let blocks = [], joins = [], size = 100, across = true, t = 0, last = 0, raf = 0, seen = false, gone = false
   let broken = -1, brokeAt = 0, hover = -1, pulse = -1.5
   const mouse = { x: 0, y: 0 }
 
-  const tint = { low: { value: new Color(0.13, 0.2, 0.72) }, high: { value: new Color(0.32, 0.46, 1) }, tall: { value: 1 } }
+  const tint = { low: { value: new Color(0.1, 0.22, 0.86) }, high: { value: new Color(0.36, 0.42, 1) }, tall: { value: 1 }, rich: { value: 1 } }
   const block = (n) => {
     const g = new Group()
     const back = new Mesh(shell, mat(glassPaint, { back: { value: 1 }, ...tint }, { side: BackSide, depthWrite: false }))
@@ -50,7 +50,7 @@ export default async function chainScene(host, slots, { quiet }) {
     back.renderOrder = 2; front.renderOrder = 4
     g.add(back, front)
     let core
-    if (n >= 0 && n < inside.length) { core = new Mesh(inside[n], mat(solidPaint, { paint: { value: white }, metal: { value: 0 } })); core.renderOrder = 3; g.add(core) }
+    if (n >= 0 && n < inside.length) { core = new Mesh(inside[n], mat(solidPaint, { paint: { value: white }, metal: { value: 0 }, bright: { value: 0.72 } })); core.renderOrder = 3; g.add(core) }
     scene.add(g)
     return { n, g, core, mats: g.children.map((m) => m.material), home: new Vector3(), away: { x: 0, v: 0 }, drop: { x: 0, v: 0 }, lift: { x: 0, v: 0 }, enter: { x: quiet ? 1 : 0, v: 0 }, bad: 0, glow: 0 }
   }

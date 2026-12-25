@@ -8,7 +8,7 @@ import { menus } from './Menus.jsx'
 const icons = { 'About Us': Info, Products: LayoutGrid, Services: Briefcase, Technologies: Cpu, Industries: Building2, Downloads: Download, Blog: Article }
 const Mark = ({ label }) => { const Icon = icons[label]; return <Icon className="nav-icon" /> }
 
-// The same bar sits on every page: over the home globe, and on the navy band of the rest.
+// The same bar sits on every page: over the home globe, and on the pale top of the rest.
 export default function Nav() {
   const [open, setOpen] = useState(false)
   const [menu, setMenu] = useState(null)
@@ -18,7 +18,7 @@ export default function Nav() {
     <nav className="nav wrap" onMouseLeave={() => setMenu(null)} onKeyDown={(e) => e.key === 'Escape' && close()}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setMenu(null)}>
       <Logo />
-      <button className="menu" aria-expanded={open} onClick={() => setOpen(!open)}>Menu</button>
+      <button className="menu" aria-expanded={open} onClick={() => (open ? close() : setOpen(true))}>{open ? 'Close' : 'Menu'}</button>
       <div className={`links ${open ? 'open' : ''}`}>
         {nav.map(([label, drop, href]) => drop ? (
           <button key={label} className="drop" aria-expanded={menu === label}

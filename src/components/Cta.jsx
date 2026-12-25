@@ -1,6 +1,6 @@
 import { Button } from './ui.jsx'
 
-// The closing invitation: navy, words on the left, the Ryvont mark inside its rings on the right.
+// The closing invitation: bright blue, words on the left, the Ryvont mark inside its rings on the right.
 export default function Cta({
   title = 'Have an Idea Worth Building?',
   text = "Let's turn your next big idea into something meaningful. Tell us what you're working on, and let's explore what's possible together.",

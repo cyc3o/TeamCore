@@ -35,15 +35,15 @@ const Side = ({ label, title, children }) => (
 
 const Services = () => (
   <>
-    <Side label="SERVICES" title="Software built around your business.">
+    <Side label="SERVICES" title="Software Built Around Your Business.">
       <p>Explore our complete digital expertise.</p>
-      <a className="side-btn" href="/services">View all services <ArrowRight size={16} /></a>
+      <a className="side-btn" href="/services">View All Services <ArrowRight size={16} /></a>
     </Side>
     <div className="m-services">
       {services.map(([Icon, title, text]) => (
         <a key={title} href={serviceHref(title)}><i><Icon size={19} /></i><span><b>{title}</b><small>{text}</small></span><ArrowUpRight className="go" size={16} /></a>
       ))}
-      <a className="ask" href="/contact"><i><MessageCircle size={19} /></i><span><b>Not sure where to start?</b><small>Book a free consultation.</small></span></a>
+      <a className="ask" href="/contact"><i><MessageCircle size={19} /></i><span><b>Not Sure Where to Start?</b><small>Book a free consultation.</small></span></a>
     </div>
   </>
 )
@@ -57,7 +57,7 @@ function Technologies() {
   const show = (e, name) => { if (e.pointerType !== 'mouse') return; used.current = true; const c = e.currentTarget; setLive({ name, left: c.offsetLeft + c.offsetWidth, top: c.offsetTop }) }
   return (
     <>
-      <Side label="TECHNOLOGIES" title="The stack behind your product.">
+      <Side label="TECHNOLOGIES" title="The Stack Behind Your Product.">
         <ul>
           {tech.map(([name], i) => (
             <li key={name}>
@@ -76,7 +76,7 @@ function Technologies() {
           ))}
           {used.current && <div className={live ? 'm-live on' : 'm-live'} style={live ? { left: live.left, top: live.top } : undefined}><TechStage name={live?.name} small /></div>}
         </div>
-        <footer><span>Looking for something else? We work across the full modern stack.</span><a href="/technologies">View all technologies <ArrowRight size={16} /></a></footer>
+        <footer><span>Looking for something else? We work across the full modern stack.</span><a href="/technologies">View All Technologies <ArrowRight size={16} /></a></footer>
       </div>
     </>
   )
@@ -84,9 +84,9 @@ function Technologies() {
 
 const Industries = () => (
   <>
-    <Side label="INDUSTRIES" title={<>Deep expertise.<br />Fresh perspective.</>}>
+    <Side label="INDUSTRIES" title={<>Deep Expertise.<br />Fresh Perspective.</>}>
       <p>See every industry we support.</p>
-      <a className="side-btn bottom" href="/industries">View all industries <ArrowRight size={16} /></a>
+      <a className="side-btn bottom" href="/industries">View All Industries <ArrowRight size={16} /></a>
     </Side>
     <div className="m-main">
       <div className="m-tiles two">
@@ -94,7 +94,7 @@ const Industries = () => (
           <a key={name} href={`/industries/${slug(name)}`}><i><Icon size={20} /></i><b>{name}</b><small>{desc}</small><ArrowUpRight className="go" size={16} /></a>
         ))}
       </div>
-      <footer><span>Not listed? We build for any industry with a real problem to solve.</span><a href="/contact">Talk to us <ArrowRight size={16} /></a></footer>
+      <footer><span>Not listed? We build for any industry with a real problem to solve.</span><a href="/contact">Talk to Us <ArrowRight size={16} /></a></footer>
     </div>
   </>
 )

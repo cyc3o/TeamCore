@@ -9,6 +9,8 @@
 .page-top > :not(.hero-scene) { position:relative; z-index:1; }
 .hero-scene { position:absolute; inset:0; pointer-events:none; animation:hero-settle 1.5s var(--spring) both; } .hero-scene canvas { display:block; width:100%; height:100%; opacity:0; transition:opacity .4s; } .hero-scene canvas.ready { opacity:1; }
 .page-top .nav { z-index:5; margin-inline:auto; }
+/* An open menu may be taller than the picture it hangs over. */
+.page-top:has(.mega,.links.open) { z-index:6; overflow:visible; }
 /* The crop each photo has in the design. */
 [data-pic=technologies]::before,[data-pic=products]::before { background-size:max(128%,1150px) auto; background-position:left 45%; }
 [data-pic=products].nearer::before { background-size:max(120%,1150px) auto; }
@@ -134,24 +136,25 @@ a:hover .read-on::after,.read-on:hover::after { transform:translateX(5px); }
 .talk form > p { font-size:14px; line-height:21px; color:#585d64; } .talk form .btn { justify-self:end; } .talk output:empty { display:none; } .talk output.ok { color:#1a7f4b; } .talk output.err { color:#c0392b; }
 
 /* ---------- The closing band ---------- */
-.cta-band { display:grid; align-items:center; min-height:600px; padding:90px 0; color:#fff; background:radial-gradient(60% 90% at 88% 40%,#8fb0ff,transparent 70%),linear-gradient(105deg,#2b4fe0,#4a72ff 60%,#7d8dff); overflow:hidden; }
+.cta-band { display:grid; align-items:center; min-height:600px; padding:90px 0; color:#fff; background:linear-gradient(#3f63f200 55%,#3f63f2),radial-gradient(46% 80% at 86% 42%,#7f9dff,transparent 72%),linear-gradient(105deg,#2b4fe0,#3f63f2 52%,#6a63f5); overflow:hidden; }
 .cta-band h2 { max-width:min(800px,58%); font-size:clamp(34px,4.7vw,72px); font-weight:600; line-height:1.18; text-wrap:balance; }
 .cta-band p { max-width:570px; margin:34px 0 40px; font-size:18px; line-height:27px; }
 .cta-band h2,.cta-band p,.cta-band .actions { position:relative; }
 .cta-art { position:absolute; right:-75px; top:50%; width:580px; aspect-ratio:1; translate:0 -50%; pointer-events:none; }
 .cta-art i { position:absolute; inset:0; border-radius:50%; border:1px solid #ffffff52; } .cta-art i + i { inset:19%; }
-.cta-art img { position:absolute; left:55px; top:112px; width:470px; rotate:3deg; }
+.cta-band :focus-visible { outline-color:#fff; } .cta-band .btn.light { color:#1f3fc9; box-shadow:0 18px 34px -16px #0b1f8a99; }
+.cta-art img { filter:drop-shadow(0 26px 30px #1b34b359); position:absolute; left:55px; top:112px; width:470px; rotate:3deg; }
 
 @media (max-width:1180px) {
   .page-top:has(.links.open) { min-height:660px; }
-  .nav .links.open { justify-items:stretch; gap:2px; padding:8px; border-radius:22px; } .links.open > :is(a,button):not(.btn) { display:flex; align-items:center; gap:16px; min-height:52px; padding:8px 14px; border-radius:14px; font-size:17px; } .links.open > :is(a,button):not(.btn):active { background:#ffffff1a; } .links.open .nav-icon { display:block; } .links.open .caret { margin-left:auto; rotate:-90deg; } .links.open .btn { margin-top:8px; }
+  .nav .links.open { justify-items:stretch; gap:2px; padding:8px; border-radius:22px; } .links.open > :is(a,button):not(.btn) { display:flex; align-items:center; gap:16px; min-height:52px; padding:8px 14px; border-radius:14px; font-size:17px; } .links.open > :is(a,button):not(.btn):is(:hover,:active) { background:#edf1ff; } .links.open .nav-icon { display:block; color:#2f55e8; } .links.open .caret { margin-left:auto; rotate:-90deg; } .links.open .btn { margin-top:8px; }
   .split-head { flex-direction:column; align-items:flex-start; margin-bottom:44px; } .split-head > div:first-child,.split-text { flex:none; max-width:640px; }
   .intro,.intro.big,.story,.faq-side,.faq-side.even,.talk,.people-band { grid-template-columns:minmax(0,1fr); gap:40px; justify-content:stretch; }
   .people-band { gap:0; } .people-copy { justify-self:center; width:min(var(--page),100% - 48px); padding:90px 0 60px; } .people-band > img { min-height:0; max-height:560px; }
   .tool-tiles { grid-template-columns:repeat(3,1fr); }
   .faq-side img { max-height:380px; object-fit:cover; } .talk > div { padding-top:0; }
   .reach { position:static; width:min(480px,100%); margin-top:32px; } .article-cover { height:52vw; margin-top:-26vw; } .with-cover { min-height:0; } .with-cover .page-head { padding-bottom:calc(26vw + 48px); }
-  .cta-band h2 { max-width:800px; } .cta-art { opacity:.16; right:-160px; }
+  .cta-band { background:linear-gradient(#3f63f200 70%,#3f63f2),linear-gradient(105deg,#2b4fe0,#3458ea); } .cta-band h2 { max-width:800px; } .cta-art { opacity:.1; right:-160px; }
 }
 @media (max-width:760px) {
   .block.joined { padding-top:0; } .page-top { min-height:520px; } .page-head { padding:30px 0 56px; } .page-head h1 { margin:24px 0; } .low-start .page-head { padding-top:50px; }
@@ -172,7 +175,7 @@ a:hover .read-on::after,.read-on:hover::after { transform:translateX(5px); }
 :root { --sag:max(clamp(22px,3.9vw,56px),min(1.7vw,80px)); --edge:99.75%; } @media (max-width:700px) { :root { --edge:99.3%; } }
 .page-top + main > :first-child,footer.night { position:relative; } footer.night { padding-top:calc(60px + var(--sag)); } main > .story-band { padding-top:calc(60px + var(--sag)); }
 .page-top + main > :first-child { --up:var(--hero); }
-main:has(> .paper:last-child) + footer { --up:var(--paper); } main:has(> .cream:last-child) + footer { --up:var(--cream); } main:has(> .cta-band:last-child) + footer { --up:#4a72ff; }
+main:has(> .paper:last-child) + footer { --up:var(--paper); } main:has(> .cream:last-child) + footer { --up:var(--cream); } main:has(> .cta-band:last-child) + footer { --up:#3f63f2; }
 /* The colour above also starts the section itself, in one stroke: two layers ending on half a pixel leave a hairline when the page is zoomed. */
 .page-top + main > .paper:first-child { background:linear-gradient(var(--up) 1px,var(--paper) 1px); } main + footer.night { background:linear-gradient(var(--up) 1px,var(--foot) 1px); }
 .page-top + main > :first-child::before,main + footer.night::before { content:''; position:absolute; z-index:1; inset:0 0 auto; height:var(--sag); pointer-events:none; background:radial-gradient(108% calc(var(--sag) * 8.8) at 50% calc(var(--sag) * -7.8),var(--up) var(--edge),transparent); }
