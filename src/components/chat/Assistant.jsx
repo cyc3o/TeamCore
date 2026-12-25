@@ -74,12 +74,13 @@ export default function Assistant() {
     let had = true
     try { had = sessionStorage.ryvo } catch { /* storage can be switched off */ }
     if (had) return
-    const t = setTimeout(() => { if (!shown.current) { setNudge(true); setMood('happy'); try { sessionStorage.ryvo = 1 } catch { /* as above */ } } }, 7000), u = setTimeout(() => setNudge(false), 16000)
+    const t = setTimeout(() => { if (!shown.current) { setNudge(true); setMood('happy'); try { sessionStorage.ryvo = 1 } catch { /* as above */ } } }, 7000), u = setTimeout(() => setNudge(false), 13000)
     return () => { clearTimeout(t); clearTimeout(u) }
   }, [])
+  useEffect(() => { if (!nudge) return; const y = scrollY, off = () => { if (Math.abs(scrollY - y) > 60) setNudge(false) }; addEventListener('scroll', off, { passive: true }); return () => removeEventListener('scroll', off) }, [nudge])
   useEffect(() => {
     let t
-    const look = () => { const x = innerWidth - 50, y = innerHeight - 50; setAside([[0, 0], [-34, 0], [0, -34]].some(([a, b]) => document.elementsFromPoint(x + a, y + b).some((el) => !el.closest('.ch') && el.closest('form')))) }
+    const look = () => { const x = innerWidth - 50, y = innerHeight - 50; setAside([[0, 0], [-34, 0], [0, -34]].some(([a, b]) => document.elementsFromPoint(x + a, y + b).some((el) => !el.closest('.ch') && el.closest('form, main .btn, footer a')))) }
     const soon = () => { clearTimeout(t); t = setTimeout(look, 90) }
     addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon)
     return () => { clearTimeout(t); removeEventListener('scroll', soon); removeEventListener('resize', soon) }
