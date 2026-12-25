@@ -11,7 +11,7 @@ import NotFound from './NotFound.jsx'
 import Points from './blogpost/Points.jsx'
 import { PageMap, PocketMap } from './blogpost/ReadingMap.jsx'
 import Related from './blogpost/Related.jsx'
-import Scene from './blogpost/Scene.jsx'
+import Scene, { tones } from './blogpost/Scene.jsx'
 import Share from './blogpost/Share.jsx'
 import { sectionsOf, useReading } from './blogpost/reading.js'
 import './blogpost/blogpost.css'
@@ -20,7 +20,7 @@ import './blogpost/blogpost.css'
 function Idea({ slug, quote }) {
   const box = useRef(null)
   const seen = useSeen(box, 0.45)
-  return <blockquote className="bp-idea" ref={box}><Scene slug={slug} on={seen} /><small>THE CENTRAL IDEA</small><p>{quote}</p></blockquote>
+  return <blockquote className="bp-idea" style={tones(slug)} ref={box}><Scene slug={slug} on={seen} /><small>THE CENTRAL IDEA</small><p>{quote}</p></blockquote>
 }
 
 function Final({ title, text }) {
@@ -81,7 +81,7 @@ export default function BlogPost({ slug }) {
       <main>
         <Article key={slug} p={p} />
 
-        <section className="paper block joined">
+        <section className="dark block">
           <div className="wrap">
             <div className="head"><div><Eyebrow>KEEP READING</Eyebrow><h2>Related Perspectives.</h2></div><Button href="/blog" variant="outline">Explore All Insights</Button></div>
             <Related key={slug} slug={slug} />

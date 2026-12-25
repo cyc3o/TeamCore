@@ -29,7 +29,7 @@ export default function Blog() {
             <FrontPage items={articles} pick={pick === blogCategories[0] ? '' : pick} />
           </div>
         </section>
-        <section className="paper block bl-ideas">
+        <section className="dark block bl-ideas">
           <div className="wrap">
             <Eyebrow>THE CENTRAL IDEAS</Eyebrow>
             <h2>One Line From Each Article.</h2>

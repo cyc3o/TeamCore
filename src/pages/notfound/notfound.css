@@ -4,32 +4,35 @@
 .block.nf-block { padding:96px 0 120px; }
 .nf-page { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:16px; }
 
-.nf-puzzle { position:relative; display:grid; grid-template-rows:auto 1fr auto; justify-items:center; padding:44px 32px 36px; border-radius:28px; background:#080d20; color:#fff; text-align:center; overflow:hidden; }
+.nf-puzzle { position:relative; display:grid; grid-template-rows:auto 1fr auto; justify-items:center; padding:44px 32px 36px; border-radius:28px; background:radial-gradient(70% 60% at 50% 60%,#fff9,transparent),linear-gradient(150deg,#dbe4ff,#e6dfff); text-align:center; overflow:hidden; }
 .nf-words { min-height:104px; }
 .nf-words h2 { font-size:clamp(26px,3vw,40px); line-height:1.2; font-weight:600; text-wrap:balance; }
-.nf-words p { max-width:440px; margin:12px auto 0; font-size:17px; line-height:26px; color:#ffffffc4; text-wrap:balance; }
+.nf-words p { max-width:440px; margin:12px auto 0; font-size:17px; line-height:26px; color:var(--muted); text-wrap:balance; }
 .nf-puzzle svg { width:100%; max-width:560px; height:auto; margin:4px 0 8px; user-select:none; }
 .btn.nf-all { min-width:190px; } .btn.nf-all:disabled { opacity:1; }
 
-.nf-ghost { fill:#ffffff12; }
+.nf-ghost { fill:#ffffffb3; }
+/* Loose pieces each have a colour of their own; once home they are the logo again. */
+.nf-piece { --pc:#4971ff; } .nf-piece:nth-child(2) { --pc:#7a55ff; } .nf-piece:nth-child(3) { --pc:#38a6ff; } .nf-piece:nth-child(4) { --pc:#ff6fb5; } .nf-piece:nth-child(5) { --pc:#ffb020; }
 .nf-piece { transition:transform .75s var(--late) var(--spring); }
 .nf-turn { transition:transform .75s var(--late) var(--spring); }
 .nf-held { transition:none; }
 .nf-held .nf-turn { transition-duration:.3s; }
-.nf-sides path { fill:#aab3d6; transition:fill .25s; } .nf-faces path { fill:#fff; transition:fill .25s; }
-.nf-sides .nf-loose path { fill:#22389f; } .nf-faces .nf-loose path { fill:var(--blue); }
+.nf-sides path { fill:#1f3cb4; transition:fill .25s; } .nf-faces path { fill:var(--blue); transition:fill .25s; }
+.nf-sides .nf-loose path { fill:color-mix(in srgb,var(--pc) 68%,#09143c); } .nf-faces .nf-loose path { fill:var(--pc); }
 .nf-faces .nf-piece { outline:none; } .nf-faces .nf-loose { cursor:grab; } .nf-faces .nf-held { cursor:grabbing; }
-.nf-faces .nf-loose:hover path,.nf-faces .nf-held path { fill:#6b8aff; }
-.nf-faces .nf-piece:focus-visible path { stroke:#ffd66b; stroke-width:5; }
+.nf-faces .nf-loose:hover path,.nf-faces .nf-held path { fill:color-mix(in srgb,var(--pc) 82%,#fff); }
+.nf-faces .nf-piece:focus-visible path { stroke:var(--ink); stroke-width:5; }
 
 .nf-ways { display:grid; gap:12px; grid-auto-rows:1fr; }
-.nf-way { display:grid; grid-template-columns:84px minmax(0,1fr) auto; align-items:center; gap:20px; padding:20px 28px 20px 20px; border-radius:28px; background:#fff; }
-.nf-way i { display:grid; place-items:center; width:84px; aspect-ratio:1; border-radius:22px; background:#e9eeff; }
+.nf-way { display:grid; grid-template-columns:84px minmax(0,1fr) auto; align-items:center; gap:20px; padding:20px 28px 20px 20px; border-radius:28px; background:#fff; box-shadow:0 0 0 1px #4971ff14,0 24px 50px -28px #2743e066; }
+.nf-way { --m:#4068fb; } .nf-w-apps { --m:#7a55ff; } .nf-w-code { --m:#0e9585; } .nf-w-talk { --m:#e2581a; }
+.nf-way i { display:grid; place-items:center; width:84px; aspect-ratio:1; border-radius:22px; background:color-mix(in srgb,var(--m) 14%,#fff); }
 .nf-way i svg { width:44px; height:44px; fill:none; stroke:var(--ink); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
-.nf-way i .f { fill:var(--blue); stroke:var(--blue); } .nf-way i .blue { stroke:var(--blue); }
+.nf-way i .f { fill:var(--m); stroke:var(--m); } .nf-way i .blue { stroke:var(--m); }
 .nf-way b { display:block; font-size:20px; line-height:28px; font-weight:600; }
 .nf-way small { display:block; margin-top:2px; font-size:15px; line-height:22px; color:var(--muted); text-wrap:balance; }
-.nf-go { color:var(--blue); }
+.nf-go { color:var(--m); }
 
 @media (prefers-reduced-motion:no-preference) {
   .nf-seen .nf-loose:not(.nf-held) .nf-sway { animation:nf-sway 4.6s ease-in-out infinite alternate; }

@@ -2,12 +2,12 @@ import { Article, Layers, LayoutGrid, Rocket, Shield, Sparkles, Users } from '..
 
 // The icon and colour each category wears, in the picker and on its cards.
 const topics = {
-  'Product Engineering': [Rocket, '#4971ff'],
-  'Artificial Intelligence': [Sparkles, '#7a5cff'],
-  Strategy: [Layers, '#e0662a'],
-  'User Experience': [LayoutGrid, '#0f9688'],
-  Engineering: [Shield, '#2b8f4a'],
-  Collaboration: [Users, '#d3478f'],
+  'Product Engineering': [Rocket, '#2f55e8'],
+  'Artificial Intelligence': [Sparkles, '#6a45f0'],
+  Strategy: [Layers, '#b8480f'],
+  'User Experience': [LayoutGrid, '#0b776b'],
+  Engineering: [Shield, '#1f7a3c'],
+  Collaboration: [Users, '#b8307a'],
 }
 
-export const topic = (category) => topics[category] || [Article, '#09143c']
+export const topic = (category) => topics[category] || [Article, '#3b61f0']

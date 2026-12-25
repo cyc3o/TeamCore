@@ -13,7 +13,7 @@ export default function Contact() {
       <PageTop pic="contact" className="with-facts" crumb="Contact Us" title={<>Let's Build<br />Something Meaningful.</>}
         lead="From the first idea to a fully developed digital product, we bring together strategy, design and engineering to create solutions that solve real challenges and open new opportunities.">
         <dl className="reach">
-          <div><dt><Mail size={22} />Email us</dt><dd><a href="mailto:info@ryvont.com">info@ryvont.com</a></dd></div>
+          <div><dt><Mail size={22} />Email Us</dt><dd><a href="mailto:info@ryvont.com">info@ryvont.com</a></dd></div>
         </dl>
       </PageTop>
       <main>

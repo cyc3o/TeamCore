@@ -41,9 +41,9 @@
 
 .with-facts .page-head { padding-bottom:60px; }
 .with-facts .page-head > p { max-width:460px !important; }
-.reach { position:absolute; right:0; bottom:88px; width:480px; border-bottom:1px solid #09143c26; }
-.reach div { display:flex; justify-content:space-between; padding:13px 0; border-top:1px solid #09143c26; }
-.reach dd { font-weight:600; }
+.reach { position:absolute; right:0; bottom:84px; width:440px; padding:0 24px; border-radius:20px; background:#fff; box-shadow:0 0 0 1px #4971ff1f,0 24px 50px -28px #2743e066; }
+.reach div { display:flex; justify-content:space-between; align-items:center; gap:6px 16px; flex-wrap:wrap; padding:10px 0; }
+.reach dd a { display:flex; align-items:center; min-height:48px; font-weight:600; color:#2f55e8; } .reach dd a:hover { text-decoration:underline; text-underline-offset:4px; }
 .low-start .page-head { padding-top:100px; }
 
 /* ---------- Headings and openings ---------- */
@@ -120,11 +120,11 @@ a:hover .read-on::after,.read-on:hover::after { transform:translateX(5px); }
 
 /* ---------- Menus: an outline icon and a plain label on each row ---------- */
 .seg button:has(svg) { display:flex; align-items:center; gap:10px; }
-.reach dt { display:flex; align-items:center; gap:12px; }
+.reach dt { display:flex; align-items:center; gap:12px; } .reach dt svg { color:#2f55e8; }
 
 /* ---------- Blog ---------- */
 .article { display:flow-root; overflow:visible; padding-top:0; }
-.article-cover { position:relative; z-index:2; width:100%; height:761px; margin-top:-407px; object-fit:cover; border-radius:12px; }
+.article-cover { position:relative; z-index:2; width:100%; height:761px; margin-top:-407px; object-fit:cover; border-radius:28px; box-shadow:0 40px 80px -44px #2743e080; }
 
 /* ---------- FAQ, contact, careers ---------- */
 .talk { display:grid; grid-template-columns:minmax(0,518px) 620px; justify-content:space-between; gap:40px; align-items:start; }

@@ -2,33 +2,35 @@
 .block.lg-block { overflow:visible; padding:96px 0 120px; }
 .lg-page { display:grid; grid-template-columns:336px minmax(0,1fr); gap:32px; align-items:start; }
 
-.lg-contents { position:sticky; top:32px; z-index:3; padding:12px; border-radius:28px; background:#080d20; color:#fff; }
+.lg-contents { position:sticky; top:32px; z-index:3; padding:12px; border-radius:28px; background:#fff; box-shadow:0 0 0 1px #4971ff14,0 24px 50px -28px #2743e066; }
 .lg-label { padding:14px 16px 16px; font-size:18px; font-weight:600; }
 .lg-now { display:none; }
 .lg-contents ol { position:relative; }
-.lg-contents ol::before { content:''; position:absolute; inset:0 0 auto; height:54px; border-radius:18px; background:var(--blue); transform:translateY(calc(var(--at)*54px)); transition:transform .6s var(--spring); }
-.lg-contents a { position:relative; display:flex; align-items:center; gap:12px; height:54px; padding:0 16px; border-radius:18px; font-size:16px; font-weight:500; color:#ffffffb8; }
-.lg-contents a:hover,.lg-contents [aria-current] { color:#fff; }
-.lg-contents :focus-visible { outline-color:#fff; outline-offset:-4px; }
+.lg-contents ol::before { content:''; position:absolute; inset:0 0 auto; height:54px; border-radius:18px; background:#2f55e8; transform:translateY(calc(var(--at)*54px)); transition:transform .6s var(--spring); }
+.lg-contents a { position:relative; display:flex; align-items:center; gap:12px; height:54px; padding:0 16px; border-radius:18px; font-size:16px; font-weight:500; color:var(--muted); transition:color .25s; }
+.lg-contents a:hover { color:var(--ink); } .lg-contents [aria-current],.lg-contents [aria-current]:hover { color:#fff; }
+.lg-contents :focus-visible { outline-offset:-4px; } .lg-contents [aria-current]:focus-visible { outline-color:#fff; }
 .lg-no { flex:none; width:16px; font-weight:600; font-variant-numeric:tabular-nums; }
 
+/* Every clause has its own colour. */
+.lg-clauses li { --m:#4068fb; } .lg-clauses li:nth-child(2) { --m:#7a55ff; } .lg-clauses li:nth-child(3) { --m:#0e9585; } .lg-clauses li:nth-child(4) { --m:#e2581a; } .lg-clauses li:nth-child(5) { --m:#d63f87; }
 /* A clause that is jumped to lands in the middle of the screen, where the marker reads from. */
 .lg-clauses { display:grid; gap:16px; }
-.lg-clauses li { display:grid; grid-template-columns:104px minmax(0,1fr); gap:32px; align-items:center; padding:32px 40px 32px 32px; border-radius:28px; background:#fff; scroll-margin-top:calc(50vh - 100px); }
+.lg-clauses li { display:grid; grid-template-columns:104px minmax(0,1fr); gap:32px; align-items:center; padding:32px 40px 32px 32px; border-radius:28px; background:#fff; box-shadow:0 0 0 1px #4971ff14,0 24px 50px -28px #2743e066; scroll-margin-top:calc(50vh - 100px); }
 .lg-clauses h2 { display:flex; gap:12px; font-size:clamp(23px,2.2vw,28px); line-height:1.25; font-weight:600; letter-spacing:-.03em; }
-.lg-clauses h2 span { font-family:'Inter Variable',sans-serif; color:var(--blue); }
+.lg-clauses h2 span { font-family:'Inter Variable',sans-serif; color:color-mix(in srgb,var(--m) 82%,var(--ink)); }
 .lg-clauses p { margin-top:10px; font-size:17px; line-height:29px; color:#09143cd1; text-wrap:pretty; }
 .lg-clauses p a { color:#2f52d9; font-weight:500; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; }
 
-.lg-mark { --tile:#e9eeff; position:relative; display:grid; place-items:center; width:104px; aspect-ratio:1; border-radius:24px; background:var(--tile); }
-.lg-mark::before { content:''; position:absolute; inset:0; border-radius:inherit; background:var(--blue); opacity:0; transition:opacity .35s; } .lg-on .lg-mark::before { opacity:1; }
+.lg-mark { --tile:color-mix(in srgb,var(--m) 14%,#fff); position:relative; display:grid; place-items:center; width:104px; aspect-ratio:1; border-radius:24px; background:var(--tile); }
+.lg-mark::before { content:''; position:absolute; inset:0; border-radius:inherit; background:var(--m); opacity:0; transition:opacity .35s; } .lg-on .lg-mark::before { opacity:1; }
 .lg-mark svg { position:relative; width:56px; height:56px; overflow:visible; fill:none; stroke:var(--ink); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
-.lg-mark .f { fill:var(--blue); stroke:var(--blue); } .lg-mark .s { fill:var(--tile); }
+.lg-mark .f { fill:var(--m); stroke:var(--m); } .lg-mark .s { fill:var(--tile); }
 .lg-mark svg,.lg-mark svg * { transition:stroke .35s,fill .35s; }
-.lg-on .lg-mark svg { stroke:#fff; } .lg-on .lg-mark .f { fill:#fff; stroke:#fff; } .lg-on .lg-mark .s { fill:var(--blue); }
+.lg-on .lg-mark svg { stroke:#fff; } .lg-on .lg-mark .f { fill:#fff; stroke:#fff; } .lg-on .lg-mark .s { fill:var(--m); }
 .lg-on .lg-m-choice .f { stroke:none; }
 
-.lg-other { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:16px; padding:26px 40px 26px 32px; border-radius:28px; background:#d1dbff; font-size:20px; font-weight:600; }
+.lg-other { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:16px; padding:26px 40px 26px 32px; border-radius:28px; background:linear-gradient(120deg,var(--lilac),#e6dfff); font-size:20px; font-weight:600; }
 .lg-other svg { transition:transform .5s var(--spring); }
 .lg-other:hover svg { transform:translateX(6px); }
 
@@ -63,7 +65,7 @@
   .lg-label { display:none; }
   .lg-now { display:flex; align-items:center; gap:12px; width:100%; min-height:52px; padding:0 16px; border-radius:16px; text-align:left; font-size:16px; }
   .lg-now b { flex:1; font-weight:600; } .lg-now svg { transition:transform .4s var(--spring); } .lg-open .lg-now svg { transform:rotate(180deg); }
-  .lg-contents ol { position:absolute; inset:calc(100% + 8px) 0 auto; padding:6px; border-radius:22px; background:#080d20; visibility:hidden; opacity:0; transform:translateY(-8px); transition:transform .4s var(--spring),opacity .2s,visibility .2s; }
+  .lg-contents ol { position:absolute; inset:calc(100% + 8px) 0 auto; padding:6px; border-radius:22px; background:#fff; box-shadow:0 0 0 1px #4971ff1f,0 24px 50px -16px #2743e066; visibility:hidden; opacity:0; transform:translateY(-8px); transition:transform .4s var(--spring),opacity .2s,visibility .2s; }
   .lg-contents ol::before { inset:6px 6px auto; }
   .lg-open ol { visibility:visible; opacity:1; transform:none; }
 }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Pause, Play } from '../../icons.js'
 import { art } from '../../components/picture.js'
 import { still, useSeen } from '../../components/useSeen.js'
+import { topic } from './topics.js'
 
 // Long enough to read the line as its words light up, and a moment more.
 const secondsFor = (text) => text.split(' ').length * 0.26 + 1.8
@@ -30,7 +31,7 @@ export default function Lines({ items }) {
   }, [n])
 
   return (
-    <div className={`bl-player ${play && seen ? 'bl-run' : ''}`} ref={box}>
+    <div className={`bl-player ${play && seen ? 'bl-run' : ''}`} style={{ '--c': topic(now.category)[1] }} ref={box}>
       <div className="bl-now">
         <div className="bl-art" aria-hidden="true">
           {items.map((p, i) => <img key={p.slug} className={i === n ? 'on' : ''} {...art(p.photo, '(max-width: 700px) 160px, 560px')} alt="" loading="lazy" />)}
