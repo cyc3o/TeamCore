@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, X } from '../icons.js'
 import ProductCard from '../components/ProductCard.jsx'
 import LineNav from '../components/LineNav.jsx'
+import ServiceLab from '../components/lab/ServiceLab.jsx'
 import ProductThought from '../components/ProductThought.jsx'
 import WhyArt from '../components/WhyArt.jsx'
 import WhyGlyph from '../components/WhyGlyph.jsx'
-import { a, services, slug, work, why } from '../data.js'
+import { a, work, why } from '../data.js'
 import { Button, Eyebrow, Head } from '../components/ui.jsx'
 import { useSeen } from '../components/useSeen.js'
 
@@ -36,21 +37,11 @@ export function Partners() {
   )
 }
 
-export const Services = ({ eyebrow = 'WHAT WE DO', title = <>From first thought<br />to full scale.</>, children = 'We bring strategy, design, and technology under one roof—so your product gets to market faster, stronger, and ready to grow.' }) => (
+export const Services = ({ eyebrow = 'WHAT WE DO', title = <>From First Thought<br />To Full Scale.</>, children = 'We bring strategy, design, and technology under one roof—so your product gets to market faster, stronger, and ready to grow.' }) => (
   <section className="paper block" id="services">
     <div className="wrap">
       <Head eyebrow={eyebrow} title={title}>{children}</Head>
-      <div className="grid-services">
-        {services.map(([icon, title, text, link]) => (
-          <article key={title}>
-            <div className="icon">
-              {icon === 'hex' ? <img src={a('hexagon.svg')} alt="" /> : <i className={icon} />}
-            </div>
-            <h3>{title}</h3><p>{text}</p>
-            <a className="more" href={`/services/${slug(title)}`}>{link || title}<ArrowRight size={20} /></a>
-          </article>
-        ))}
-      </div>
+      <ServiceLab />
     </div>
   </section>
 )
