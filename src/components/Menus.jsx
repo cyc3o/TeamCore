@@ -1,11 +1,12 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Box, Building2, ChevronRight, Code, Globe, GraduationCap, Heart, MessageCircle, ShoppingBag, Smartphone, Sparkles, UserPlus, Users } from '../icons.js'
 import TechIcon from './TechIcon.jsx'
+import TechStage from './TechStage.jsx'
 import { slug } from '../data.js'
+import { tech, toolHref } from '../techs.js'
 
 // Outsourcing is sold under the dedicated-team page.
 const serviceHref = (title) => `/services/${title === 'Software Development Outsourcing' ? 'hire-software-developers' : slug(title)}`
-const techSlugs = ['frontend', 'backend', 'mobile', 'ai', 'data', 'web3', 'cloud']
 
 const services = [
   [Sparkles, 'AI-Powered Software Solutions', 'Machine learning, automation and LLM-powered products.'],
@@ -15,17 +16,6 @@ const services = [
   [UserPlus, 'Hire Software Developers', 'Add skilled engineers to your team.'],
   [Smartphone, 'Mobile App Development', 'iOS and Android apps people love to use.'],
   [Box, 'Blockchain & Web3 Development', 'Smart contracts, dApps and on-chain products.'],
-]
-
-// Frontend copy is from the design; descriptions for the other groups are written to match.
-const tech = [
-  ['Frontend Development', 'Fast, interactive interfaces for modern web products.', [['React', 'Component-driven web interfaces'], ['Next.js', 'Full-stack React framework'], ['Vue.js', 'Progressive UI framework'], ['Angular', 'Enterprise-grade web apps'], ['TypeScript', 'Typed JavaScript at scale']]],
-  ['Backend Development', 'Reliable services and APIs behind your product.', [['Node.js', 'JavaScript on the server'], ['Python', 'Services, data and automation'], ['PHP', 'Server-side web apps'], ['Laravel', 'PHP application framework'], ['.NET', 'Enterprise services'], ['Java', 'Large-scale systems']]],
-  ['Mobile Development', 'Apps for iOS and Android.', [['React Native', 'Cross-platform with React'], ['Flutter', 'One codebase, two stores'], ['Swift', 'Native iOS'], ['Kotlin', 'Native Android']]],
-  ['AI & Machine Learning', 'Intelligent features built on your data.', [['Python', 'Modelling and pipelines'], ['TensorFlow', 'Training and serving models'], ['PyTorch', 'Deep learning'], ['OpenAI APIs', 'Language model features']]],
-  ['Database & Storage', 'A sound foundation for your data.', [['PostgreSQL', 'Relational database'], ['MySQL', 'Relational database'], ['MongoDB', 'Document database'], ['Redis', 'Caching and queues'], ['Firebase', 'Hosted app backend']]],
-  ['Blockchain & Web3', 'Decentralized products built for real use.', [['Ethereum', 'Smart contract platform'], ['Solidity', 'Contract language'], ['Polygon', 'Low-fee scaling'], ['Web3.js', 'Wallet and chain access'], ['Chainlink', 'Oracle networks'], ['IPFS', 'Distributed storage']]],
-  ['Cloud & DevOps', 'Infrastructure ready to scale.', [['AWS', 'Cloud infrastructure'], ['Google Cloud', 'Cloud infrastructure'], ['Docker', 'Containers'], ['Kubernetes', 'Orchestration'], ['CI/CD', 'Automated delivery']]],
 ]
 
 const industries = [
@@ -60,7 +50,11 @@ const Services = () => (
 
 function Technologies() {
   const [active, setActive] = useState(0)
-  const [title, text, items] = tech[active]
+  const [title, text, items, group] = tech[active]
+  // The card under the mouse shows its technology alive, on one stage that moves from card to card.
+  const [live, setLive] = useState(null)
+  const used = useRef(false)
+  const show = (e, name) => { if (e.pointerType !== 'mouse') return; used.current = true; const c = e.currentTarget; setLive({ name, left: c.offsetLeft + c.offsetWidth, top: c.offsetTop }) }
   return (
     <>
       <Side label="TECHNOLOGIES" title="The stack behind your product.">
@@ -76,10 +70,11 @@ function Technologies() {
       </Side>
       <div className="m-main">
         <header><div><h4>{title}</h4><p>{text}</p></div><span>{items.length} technologies</span></header>
-        <div className="m-tiles three">
+        <div className="m-tiles three" onPointerLeave={() => setLive(null)}>
           {items.map(([name, desc]) => (
-            <a key={name} href={`/technologies/${techSlugs[active]}`}><i><TechIcon name={name} /></i><b>{name}</b><small>{desc}</small><ArrowUpRight className="go" size={16} /></a>
+            <a key={name} href={toolHref(group, name)} onPointerEnter={(e) => show(e, name)}><i><TechIcon name={name} /></i><b>{name}</b><small>{desc}</small><ArrowUpRight className="go" size={16} /></a>
           ))}
+          {used.current && <div className={live ? 'm-live on' : 'm-live'} style={live ? { left: live.left, top: live.top } : undefined}><TechStage name={live?.name} small /></div>}
         </div>
         <footer><span>Looking for something else? We work across the full modern stack.</span><a href="/technologies">View all technologies <ArrowRight size={16} /></a></footer>
       </div>

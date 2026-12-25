@@ -1,3 +1,4 @@
+import { toolHref } from '../../techs.js'
 import { useEffect, useRef, useState } from 'react'
 import TechIcon from '../../components/TechIcon.jsx'
 import { useSeen } from '../../components/useSeen.js'
@@ -6,12 +7,12 @@ import { tint } from './kit.jsx'
 import { useTurns } from './useTurns.js'
 
 // The technologies as app icons in their own colours.
-export function Tools({ items }) {
+export function Tools({ items, group, on }) {
   const box = useRef(null)
   const seen = useSeen(box, 0.2, true)
   return (
     <ul className={seen ? 'td-tools in' : 'td-tools'} ref={box} style={{ '--n': items.length > 5 ? 3 : items.length }}>
-      {items.map((name, i) => <li key={name} style={{ '--i': i }}><i style={{ color: tint(name) }}><TechIcon name={name} size={36} /></i>{name}</li>)}
+      {items.map((name, i) => <li key={name} style={{ '--i': i }}><a href={toolHref(group, name)} aria-current={name === on ? 'page' : undefined}><i style={{ color: tint(name) }}><TechIcon name={name} size={36} /></i>{name}</a></li>)}
     </ul>
   )
 }

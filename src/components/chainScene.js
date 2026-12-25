@@ -1,60 +1,9 @@
-import { BackSide, Color, Curve, CustomBlending, ExtrudeGeometry, FrontSide, Group, Mesh, OneFactor, OneMinusSrcAlphaFactor, Path, PerspectiveCamera, Quaternion, Scene, ShaderMaterial, Shape, TubeGeometry, Vector3, WebGLRenderer } from 'three'
+import { BackSide, Color, ExtrudeGeometry, FrontSide, Group, Mesh, Path, PerspectiveCamera, Quaternion, Scene, Shape, Vector3, WebGLRenderer } from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
+import { glassPaint, mat, oval, solidPaint } from './studio.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
 // Glass blocks joined by metal links. One unit is one CSS pixel, so every block stands exactly over its own caption.
-
-const vertex = `varying vec3 n, v; varying vec3 o;
-void main() { o = position; n = normalMatrix * normal; vec4 p = modelViewMatrix * vec4(position, 1.); v = -p.xyz; gl_Position = projectionMatrix * p; }`
-// A small photo studio in a formula: a big light above, a tall one at the left, a violet one low at the right.
-const studio = `varying vec3 n, v; varying vec3 o; uniform float glow, bad, dim;
-vec3 studio(vec3 r) {
-  vec3 c = mix(vec3(.02,.03,.1), vec3(.12,.17,.42), r.y * .5 + .5);
-  c += vec3(.92,.96,1.) * smoothstep(.62, .82, r.y) * smoothstep(.75, .45, abs(r.x));
-  c += vec3(.6,.72,1.) * smoothstep(.3, .1, abs(r.x + .66)) * smoothstep(.75, .3, abs(r.y - .05)) * .9;
-  c += vec3(.55,.3,1.) * smoothstep(.5, .95, dot(r, normalize(vec3(.8,-.45,.3)))) * .8;
-  return c;
-}
-vec3 warn(vec3 c) { return mix(c, vec3(dot(c, vec3(.45,.45,.3))) * vec3(1.45,.3,.36), bad); }`
-const glassPaint = `${studio} uniform float back;
-void main() {
-  vec3 N = normalize(n) * (back > .5 ? -1. : 1.), V = normalize(v);
-  float f = pow(1. - clamp(dot(N, V), 0., 1.), 2.4);
-  vec3 s = studio(reflect(-V, N));
-  vec3 tint = mix(vec3(.13,.2,.72), vec3(.32,.46,1.), o.y + .5);
-  vec3 c; float a;
-  if (back > .5) { a = .3; c = tint * (.2 + f * .55) + s * .2; }
-  else { a = .12 + f * .4; c = tint * (.06 + f * .8) + s * (.24 + f * .8); }
-  c += vec3(.3,.46,1.) * glow * (.16 + f * .7);
-  gl_FragColor = vec4(warn(c), a) * dim;
-}`
-const solidPaint = `${studio} uniform vec3 paint; uniform float metal;
-void main() {
-  vec3 N = normalize(n), V = normalize(v), s = studio(reflect(-V, N));
-  float d = clamp(dot(N, normalize(vec3(-.35,.8,.55))), 0., 1.), f = pow(1. - clamp(dot(N, V), 0., 1.), 3.);
-  vec3 c = mix(paint * (.42 + d * .62) + s * .22, paint * (s * 1.15 + .1) + f * .25, metal);
-  c += vec3(.35,.5,1.) * glow * mix(.35, .75, metal);
-  // What is inside stays readable when its block turns red.
-  gl_FragColor = vec4(mix(mix(c, c * vec3(1.05,.82,.84), bad), warn(c), metal), 1.) * dim;
-}`
-const mat = (fragmentShader, uniforms, more) => new ShaderMaterial({
-  vertexShader: vertex, fragmentShader, uniforms: { glow: { value: 0 }, bad: { value: 0 }, dim: { value: 1 }, ...uniforms },
-  transparent: true, blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor, ...more,
-})
-
-// A chain link: two straight sides and two half circles, one unit long.
-class Oval extends Curve {
-  getPoint(u, out = new Vector3()) {
-    const r = 0.27, side = 0.46, round = Math.PI * r, all = 2 * (side + round)
-    let d = (u % 1) * all
-    if (d < side) return out.set(d - side / 2, r, 0)
-    if ((d -= side) < round) return out.set(side / 2 + Math.sin(d / r) * r, Math.cos(d / r) * r, 0)
-    if ((d -= round) < side) return out.set(side / 2 - d, -r, 0)
-    d -= side
-    return out.set(-side / 2 - Math.sin(d / r) * r, -Math.cos(d / r) * r, 0)
-  }
-}
-const oval = (thick, along = 72) => new TubeGeometry(new Oval(), along, thick, 12, true)
 
 // What each block holds, drawn within one unit: a product being assembled, code, a link, a shield.
 const raise = (shape, depth = 0.12) => new ExtrudeGeometry(shape, { depth, bevelThickness: 0.03, bevelSize: 0.025, bevelSegments: 4, curveSegments: 20 }).translate(0, 0, -depth / 2)
@@ -93,10 +42,11 @@ export default async function chainScene(host, slots, { quiet }) {
   let broken = -1, brokeAt = 0, hover = -1, pulse = -1.5
   const mouse = { x: 0, y: 0 }
 
+  const tint = { low: { value: new Color(0.13, 0.2, 0.72) }, high: { value: new Color(0.32, 0.46, 1) }, tall: { value: 1 } }
   const block = (n) => {
     const g = new Group()
-    const back = new Mesh(shell, mat(glassPaint, { back: { value: 1 } }, { side: BackSide, depthWrite: false }))
-    const front = new Mesh(shell, mat(glassPaint, { back: { value: 0 } }, { side: FrontSide, depthWrite: false }))
+    const back = new Mesh(shell, mat(glassPaint, { back: { value: 1 }, ...tint }, { side: BackSide, depthWrite: false }))
+    const front = new Mesh(shell, mat(glassPaint, { back: { value: 0 }, ...tint }, { side: FrontSide, depthWrite: false }))
     back.renderOrder = 2; front.renderOrder = 4
     g.add(back, front)
     let core

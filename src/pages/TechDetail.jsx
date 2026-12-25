@@ -1,4 +1,8 @@
+import { useEffect, useState } from 'react'
 import PageTop from '../components/PageTop.jsx'
+import TechStage from '../components/TechStage.jsx'
+import { still } from '../components/useSeen.js'
+import { toolAt, toolHref, toolsOf } from '../techs.js'
 import Cta from '../components/Cta.jsx'
 import { Footer } from '../sections/Bottom.jsx'
 import { Work } from '../sections/Top.jsx'
@@ -9,16 +13,38 @@ import Build, { Tools } from './tech-detail/Build.jsx'
 import Mates from './tech-detail/Mates.jsx'
 import Mind from './tech-detail/Mind.jsx'
 import Strata from './tech-detail/Strata.jsx'
+import { ArrowRight } from '../icons.js'
 import NotFound from './NotFound.jsx'
 import './tech-detail/tech-detail.css'
 
-export default function TechDetail({ slug }) {
+// A technology's own page shows that technology; its group's page shows each of them in turn.
+function Top({ g, tool }) {
+  const tools = toolsOf(g.slug)
+  const [turn, setTurn] = useState(0)
+  useEffect(() => {
+    setTurn(0)
+    if (tool || still()) return
+    const next = setInterval(() => document.hidden || scrollY > 600 || setTurn((n) => (n + 1) % tools.length), 6500)
+    return () => clearInterval(next)
+  }, [g.slug, tool])
+  const name = tool ? tool[0] : tools[turn % tools.length][0]
+  return (
+    <PageTop className="tech-top" stage={<TechStage name={name} />}
+      trail={[['Technologies', '/technologies'], ...(tool ? [[g.name, `/technologies/${g.slug}`]] : [])]} crumb={tool ? name : g.name}
+      title={tool ? <><span className="sentence">{name}.</span> <span className="sentence small">{tool[1].replace(/(^|[\s-])[a-z]/g, (c) => c.toUpperCase())}.</span></> : g.title} lead={g.text}>
+      {!tool && <a className="tech-now" href={toolHref(g.slug, name)} key={name}>{name} <ArrowRight size={16} /></a>}
+    </PageTop>
+  )
+}
+
+export default function TechDetail({ slug, tool: at }) {
   const g = techGroups.find((t) => t.slug === slug)
-  if (!g) return <NotFound />
+  const tool = g && at ? toolAt(slug, at) : null
+  if (!g || (at && !tool)) return <NotFound />
   const page = techPages[slug]
   return (
     <>
-      <PageTop pic="tech-detail" trail={[['Technologies', '/technologies']]} crumb={g.name} title={g.title} lead={g.text} />
+      <Top g={g} tool={tool} />
       <main className={`td-${slug}`}>
         <section className="paper block">
           <div className="wrap">
@@ -32,7 +58,7 @@ export default function TechDetail({ slug }) {
           <div className="wrap">
             <div className="split-head small">
               <div><Eyebrow>WHAT WE BUILD</Eyebrow><h2><span className="sentence">{g.name}</span> <span className="sentence">for Modern Businesses.</span></h2></div>
-              <Tools items={g.items} />
+              <Tools items={toolsOf(slug).map(([name]) => name)} group={slug} on={tool?.[0]} />
             </div>
             <Build slug={slug} items={page.build} />
           </div>

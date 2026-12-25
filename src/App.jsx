@@ -6,12 +6,15 @@ const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 const Legal = lazy(() => import('./pages/Legal.jsx'))
 
 // Home ships with the first load; every other page arrives only when it is asked for.
+// One page for both addresses, so moving between technologies only changes the picture and the words.
+const TechDetail = lazy(() => import('./pages/TechDetail.jsx'))
 const pages = [
   ['/about', lazy(() => import('./pages/About.jsx'))],
   ['/services', lazy(() => import('./pages/Services.jsx'))],
   ['/services/:slug', lazy(() => import('./pages/ServiceDetail.jsx'))],
   ['/technologies', lazy(() => import('./pages/Technologies.jsx'))],
-  ['/technologies/:slug', lazy(() => import('./pages/TechDetail.jsx'))],
+  ['/technologies/:slug', TechDetail],
+  ['/technologies/:slug/:tool', TechDetail],
   ['/industries', lazy(() => import('./pages/Industries.jsx'))],
   ['/industries/:slug', lazy(() => import('./pages/IndustryDetail.jsx'))],
   ['/products', lazy(() => import('./pages/Products.jsx'))],

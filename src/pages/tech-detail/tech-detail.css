@@ -8,6 +8,8 @@
 .td-tools { flex:none; display:flex; gap:18px 14px; }
 .td-tools li { width:76px; text-align:center; font-size:13px; font-weight:500; line-height:17px; color:#3a4668; }
 .td-tools i { display:grid; place-items:center; width:68px; height:68px; margin:0 auto 9px; border-radius:20px; background:#fff; box-shadow:0 1px 2px #09143c0f,0 10px 24px -12px #09143c2e; }
+.td-tools a { display:block; } .td-tools a i { transition:transform .45s var(--spring); } .td-tools a[aria-current] { color:#2f5bff; font-weight:600; } .td-tools a[aria-current] i { box-shadow:0 0 0 2px #2f5bff,0 10px 24px -12px #09143c2e; }
+@media (hover:hover) { .td-tools a:hover i { transform:translateY(-4px); } }
 .td-tools.in li { animation:td-pop .6s calc(var(--i) * 60ms) var(--spring) backwards; } .td-tools:not(.in) li { opacity:0; }
 .td-make { display:grid; grid-template-columns:minmax(0,1fr) 452px; gap:20px; }
 .td-stage { position:relative; display:grid; place-items:center; min-height:600px; border-radius:28px; background:linear-gradient(155deg,var(--g1),var(--g2) 78%); overflow:hidden; }
