@@ -26,3 +26,8 @@
   .enq-legs { top:calc(var(--seat) - 3px); right:36px; } .thanks .enq-bot { top:25%; right:calc(50% - 39px); } .thanks .enq-legs { top:calc(25% - 3px); right:calc(50% - 39px); } .enq-bot p { bottom:44%; right:calc(100% - 4px); padding:8px 13px; font-size:14px; max-width:210px; }
 }
 @media (prefers-reduced-motion:reduce) { .enq *,.enq { transition-duration:.01s !important; animation:none !important; } .enq-plane { display:none; } .enq-spin i { opacity:calc(1 - var(--i) * .1); } }
+/* The section rises into the one above in an arc, so the robot has air over its head. */
+#contact { --bow:clamp(36px,7vw,120px); overflow-x:clip; overflow-y:visible; } .lilac:has(+ #contact) { padding-bottom:calc(120px + var(--bow)); --bow:clamp(36px,7vw,120px); }
+#contact::before { content:''; position:absolute; left:0; right:0; bottom:calc(100% - 1px); height:var(--bow); background:inherit; clip-path:ellipse(108% 880% at 50% 880%); }
+@media (max-width:767px) { .lilac:has(+ #contact) { padding-bottom:calc(72px + var(--bow)); } }
+@media (min-width:768px) and (max-width:1180px) { #contact { padding-top:160px; } }
