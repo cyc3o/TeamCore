@@ -88,7 +88,7 @@ export const Footer = () => (
         {Object.entries(footer).map(([title, items]) => (
           <div key={title}><h4>{title}</h4>{items.map((i) => <a key={i} href={footerHref(i)}>{i}</a>)}</div>
         ))}
-        <div><h4>Contact</h4><a className="with-icon" href="mailto:info@ryvont.com"><Mail size={18} />info@ryvont.com</a><a className="with-icon" href="tel:+15125550186"><Phone size={18} />+1 512-555-0186</a></div>
+        <div><h4>Contact</h4><a className="with-icon" href="mailto:info@ryvont.com"><Mail size={18} />info@ryvont.com</a></div>
       </div>
       <div className="legal"><span>© 2026 Copyright Ryvont. All rights reserved.</span><span><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a></span></div>
     </div>

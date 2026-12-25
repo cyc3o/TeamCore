@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, X } from '../icons.js'
 import ProductCard from '../components/ProductCard.jsx'
 import LineNav from '../components/LineNav.jsx'
-import ThoughtCloud from '../components/ThoughtCloud.jsx'
+import ProductThought from '../components/ProductThought.jsx'
 import WhyArt from '../components/WhyArt.jsx'
 import WhyGlyph from '../components/WhyGlyph.jsx'
 import { a, services, slug, work, why } from '../data.js'
@@ -88,9 +88,9 @@ export function Work() {
   return (
     <section className="dark glow block">
       <div className="wrap">
-        <div className="head thinking">
+        <div className="head">
           <div><Eyebrow>SELECTED WORK</Eyebrow><h2>Things We’re Building For<br />Ourselves.</h2></div>
-          <ThoughtCloud pos={pos} text={work[active].thought} />
+          <ProductThought pos={pos} text={work[active].thought} />
         </div>
       </div>
       <div className="rail work" ref={rail} role="group" aria-label="Products" tabIndex={0} onWheel={onWheel}
