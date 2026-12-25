@@ -7,7 +7,7 @@ void main() { o = position; n = normalMatrix * normal; vec4 p = modelViewMatrix 
 // A small photo studio in a formula: a big light above, a tall one at the left, a violet one low at the right.
 const studio = `varying vec3 n, v; varying vec3 o; uniform float glow, bad, dim;
 vec3 studio(vec3 r) {
-  vec3 c = mix(vec3(.02,.03,.1), vec3(.12,.17,.42), r.y * .5 + .5);
+  vec3 c = mix(vec3(.3,.36,.66), vec3(.62,.72,.98), r.y * .5 + .5);
   c += vec3(.92,.96,1.) * smoothstep(.62, .82, r.y) * smoothstep(.75, .45, abs(r.x));
   c += vec3(.6,.72,1.) * smoothstep(.3, .1, abs(r.x + .66)) * smoothstep(.75, .3, abs(r.y - .05)) * .9;
   c += vec3(.55,.3,1.) * smoothstep(.5, .95, dot(r, normalize(vec3(.8,-.45,.3)))) * .8;
@@ -21,9 +21,10 @@ void main() {
   vec3 s = studio(reflect(-V, N));
   vec3 tint = mix(low, high, clamp(o.y / tall + .5, 0., 1.));
   vec3 c; float a;
-  if (back > .5) { a = .3; c = tint * (.2 + f * .55) + s * .2; }
-  else { a = .12 + f * .4; c = tint * (.06 + f * .8) + s * (.24 + f * .8); }
-  c += high * glow * (.16 + f * .7);
+  // Coloured glass on a pale page: it holds back light instead of adding it.
+  if (back > .5) { a = .3 + f * .3; c = tint * a * .95 + s * .05; }
+  else { a = .16 + f * .5; c = tint * a * .8 + s * a * .34; }
+  c += high * glow * (.1 + f * .3); a += glow * (.12 + f * .2);
   gl_FragColor = vec4(warn(c), a) * dim;
 }`
 export const solidPaint = `${studio} uniform vec3 paint; uniform float metal;

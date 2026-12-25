@@ -35,11 +35,11 @@ function Mark() {
       {/* SVG y points down, so flip it */}
       <group scale={[scale, -scale, scale]}>
         <mesh geometry={backGeometry} position={[offset.x - 40, offset.y - 4, offset.z - 90]}>
-          <meshBasicMaterial color="#dfe2ee" />
+          <meshBasicMaterial color="#a9bbff" />
         </mesh>
         <mesh geometry={geometry} position={offset}>
-          <meshBasicMaterial attach="material-0" color="#ffffff" />
-          <meshBasicMaterial attach="material-1" color="#b9bfd8" />
+          <meshBasicMaterial attach="material-0" color="#3f68f5" />
+          <meshBasicMaterial attach="material-1" color="#2340bd" />
         </mesh>
       </group>
     </group>

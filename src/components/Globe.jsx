@@ -60,16 +60,15 @@ export default function Globe() {
       const sin = Math.sin(turn), cos = Math.cos(turn), ts = Math.sin(TILT), tc = Math.cos(TILT)
       c.globalCompositeOperation = 'source-over'
       c.clearRect(0, 0, w, h)
-      c.globalCompositeOperation = 'lighter'
 
       for (const [x, y, r, p] of stars) {
         c.globalAlpha = 0.25 + 0.3 * Math.sin(t * 0.8 + p)
-        c.fillStyle = '#bcd2ff'
+        c.fillStyle = '#5b7dff'
         c.fillRect(x, y, r, r)
       }
       c.globalAlpha = 1
 
-      glow(X, Y, R * 1.75, [[0, '#1d1bd055'], [0.5, '#1d1bd04d'], [1, '#1d1bd000']])
+      glow(X, Y, R * 1.75, [[0, '#8fa4ff66'], [0.5, '#8fa4ff59'], [1, '#8fa4ff00']])
 
       const orbit = ([size, tilt, lean, speed, light], front) => {
         const at = (k) => {
@@ -83,7 +82,7 @@ export default function Globe() {
           const [x, y, z] = at((i / 120) * TAU)
           if (front ? z >= -0.05 : z <= 0.02) { pen ? c.lineTo(x, y) : c.moveTo(x, y); pen = true } else pen = false
         }
-        c.strokeStyle = '#c23bff'
+        c.strokeStyle = '#9a5cff'
         for (const [width, alpha] of [[16, 0.1], [7, 0.24], [2.4, 0.95]]) {
           c.globalAlpha = alpha * light * (front ? 1 : 0.6)
           c.lineWidth = width
@@ -98,14 +97,14 @@ export default function Globe() {
           c.beginPath()
           c.moveTo(x1, y1)
           c.lineTo(x2, y2)
-          c.strokeStyle = '#ff7df2'
+          c.strokeStyle = '#ff5fc8'
           c.lineWidth = 4 * (1 - i / 26)
           c.globalAlpha = light * (1 - i / 26)
           c.stroke()
         }
         const [hx, hy, hz] = at(head)
         c.globalAlpha = light
-        if (hz >= 0 === front) glow(hx, hy, R * 0.16, [[0, '#ffffff'], [0.12, '#ffb3f8cc'], [0.4, '#d63bff44'], [1, '#d63bff00']])
+        if (hz >= 0 === front) glow(hx, hy, R * 0.16, [[0, '#ffffff'], [0.12, '#ff8fe0cc'], [0.4, '#c66bff44'], [1, '#c66bff00']])
         c.globalAlpha = 1
       }
       rings.forEach((r) => orbit(r, false))
@@ -113,14 +112,13 @@ export default function Globe() {
       // The ball hides what is behind it, then gets its lit edge.
       c.globalCompositeOperation = 'source-over'
       const body = c.createRadialGradient(X + R * 0.25, Y + R * 0.2, R * 0.1, X, Y, R)
-      body.addColorStop(0, '#1a12b8'); body.addColorStop(0.6, '#0d0a6b'); body.addColorStop(0.9, '#0a2f86'); body.addColorStop(1, '#1b8fd0')
+      body.addColorStop(0, '#ffffff'); body.addColorStop(0.55, '#dfe7ff'); body.addColorStop(0.9, '#b3c6ff'); body.addColorStop(1, '#86a6ff')
       c.beginPath()
       c.arc(X, Y, R, 0, TAU)
       c.fillStyle = body
       c.fill()
-      c.globalCompositeOperation = 'lighter'
       const rim = c.createRadialGradient(X, Y, R * 0.97, X, Y, R * 1.14)
-      rim.addColorStop(0, '#2fb7ff66'); rim.addColorStop(1, '#2fb7ff00')
+      rim.addColorStop(0, '#6f95ff66'); rim.addColorStop(1, '#6f95ff00')
       c.beginPath()
       c.arc(X, Y, R * 1.14, 0, TAU)
       c.arc(X, Y, R, 0, TAU, true)
@@ -129,7 +127,7 @@ export default function Globe() {
 
       {
         const ink = c.createRadialGradient(X - R * 0.35, Y - R * 0.45, 0, X - R * 0.35, Y - R * 0.45, R * 1.5)
-        ink.addColorStop(0, '#ffd9ff'); ink.addColorStop(0.35, '#d9a6ff'); ink.addColorStop(0.7, '#5fc4ff'); ink.addColorStop(1, '#2f7bd6')
+        ink.addColorStop(0, '#b04bff'); ink.addColorStop(0.35, '#7a55ff'); ink.addColorStop(0.7, '#3f68f5'); ink.addColorStop(1, '#2f55e8')
         const { dots, lines } = land
         c.fillStyle = c.strokeStyle = ink
         const dot = Math.max(0.9, R * 0.0032)
@@ -163,7 +161,7 @@ export default function Globe() {
         for (const [width, alpha] of [[4, 0.16], [1.2, 0.85]]) { c.lineWidth = width; c.globalAlpha = alpha; c.stroke() }
         c.globalAlpha = 1
       }
-      glow(X - R * 0.4, Y - R * 0.5, R * 0.6, [[0, '#ff4df04d'], [0.4, '#a030ff2b'], [1, '#a030ff00']])
+      glow(X - R * 0.4, Y - R * 0.5, R * 0.6, [[0, '#ff9be82e'], [0.4, '#c79bff24'], [1, '#c79bff00']])
       rings.forEach((r) => orbit(r, true))
     }
 

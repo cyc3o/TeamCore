@@ -23,9 +23,9 @@ export const Button = ({ href = '/contact', variant = 'light', children }) => (
   <a className={`btn ${variant}`} href={href}>{children}<ArrowRight size={20} /></a>
 )
 
-// The blue mark stands beside the full name; the white mark doubles as its R.
+// The mark stands beside the full name, or doubles as its R.
 export const Logo = ({ blue }) => (
   <a className={blue ? 'logo blue' : 'logo'} href="/" aria-label="Ryvont home">
-    <img src={a(blue ? 'logo-mark-blue.svg' : 'logo-mark.svg')} width="37" height="32" alt="" /><span>{blue ? 'Ryvont' : 'yvont'}</span>
+    <img src={a('logo-mark-blue.svg')} width="37" height="32" alt="" /><span>{blue ? 'Ryvont' : 'yvont'}</span>
   </a>
 )

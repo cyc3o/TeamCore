@@ -178,7 +178,10 @@ const scenes = {
 
 export const shaderFor = (pic) => scenes[pic] && `${tools}
 vec3 scene(vec2 p) { ${scenes[pic]} }
-void main() { vec2 s = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y) / size; gl_FragColor = vec4(scene(view.xy + s * view.zw), 1.); }`
+void main() { vec2 s = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y) / size; 
+// The pictures are lit from the dark; here light and dark change places and every colour stays, so they read on a pale page.
+vec3 c = clamp(scene(view.xy + s * view.zw), 0., 1.); c = clamp(1. + c - 2. * dot(c, vec3(.213, .715, .072)), 0., 1.);
+gl_FragColor = vec4(mix(vec3(.914, .933, 1.), mix(vec3(.3, .38, .86), vec3(1.), c), .8), 1.); }`
 
 // How the picture sits in the header; the same numbers as its background in pages.css.
 export function placing(pic, nearer, w, h, tall) {

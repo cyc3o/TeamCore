@@ -9,11 +9,11 @@ import scenes from './techScenes.js'
 // One small stage that shows any technology of the menu as a moving 3D object (techScenes.js holds the objects).
 
 const lightPaint = `varying vec3 n, v; varying vec3 o; uniform vec3 paint; uniform float glow, bad, dim, soft;
-void main() { float f = clamp(dot(normalize(n), normalize(v)), 0., 1.); gl_FragColor = vec4(paint * mix(1., pow(f, 2.2), soft) * (1. + glow), 0.) * dim; }`
+void main() { float f = clamp(dot(normalize(n), normalize(v)), 0., 1.); float a = mix(1., pow(f, 2.2), soft); gl_FragColor = vec4(paint * a, a * .85) * dim; }`
 // Light running along a tube: uv.x is the way along it.
 const flowVertex = `varying float u; void main() { u = uv.x; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`
 const flowPaint = `varying float u; uniform vec3 paint; uniform float t, n, base, dim, glow, bad; uniform float len;
-void main() { float d = fract(u * n - t), k = smoothstep(1. - len, 1., d) ; gl_FragColor = vec4(paint * (base + k * 1.5 + glow), 0.) * dim; }`
+void main() { float d = fract(u * n - t), k = smoothstep(1. - len, 1., d) ; float a = min(1., base + k * 1.2 + glow); gl_FragColor = vec4(paint * a, a) * dim; }`
 
 // The paints work in screen colours, so a brand's colour arrives as it is written.
 const hue = (hex) => new Color().setHex(parseInt(hex.slice(1), 16), LinearSRGBColorSpace)
