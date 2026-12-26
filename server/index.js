@@ -1,19 +1,26 @@
 import express from 'express'
 import { appendFile } from 'node:fs/promises'
+import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import applyRoute from './apply.js'
 
 const app = express()
 const here = (p) => fileURLToPath(new URL(p, import.meta.url))
+// What visitors send is kept here. DATA_DIR points it somewhere else, for tests or a disk of its own.
+const data = path.resolve(process.env.DATA_DIR || here('.'))
+// Behind a proxy every visitor would look like one address; TRUST_PROXY=1 says that one proxy may name the real one.
+if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY) || process.env.TRUST_PROXY)
+app.use('/api/apply', applyRoute(data))
 app.use(express.json({ limit: '20kb' }))
 
-// Enquiries are appended to server/inbox.jsonl. Swap for email or a database before going live.
+// Enquiries are appended to inbox.jsonl in the data folder. Swap for email or a database before going live.
 app.post('/api/contact', async (req, res) => {
   const pick = (k) => String(req.body?.[k] ?? '').trim().slice(0, 4000)
   const entry = { name: pick('name'), email: pick('email'), company: pick('company'), phone: pick('phone'), interest: pick('interest'), details: pick('details') }
   if (!entry.name || !/^\S+@\S+\.\S+$/.test(entry.email) || !entry.details)
     return res.status(400).json({ error: 'Name, a valid email and project details are required.' })
   try {
-    await appendFile(here('./inbox.jsonl'), JSON.stringify({ ...entry, at: new Date().toISOString() }) + '\n')
+    await appendFile(path.join(data, 'inbox.jsonl'), JSON.stringify({ ...entry, at: new Date().toISOString() }) + '\n')
     res.json({ ok: true })
   } catch {
     res.status(500).json({ error: 'Could not save your message.' })

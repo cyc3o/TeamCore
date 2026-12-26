@@ -2,3 +2,5 @@ node_modules
 dist
 server/inbox.jsonl
 downloads
+server/applications.jsonl
+server/resumes

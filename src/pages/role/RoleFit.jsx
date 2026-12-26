@@ -2,7 +2,7 @@ import { ArrowRight, Check } from '../../icons.js'
 import RoleEmblem from './RoleEmblem.jsx'
 
 // The expectations as a list to tick. Every line that fits puts one more piece of the role's emblem in place.
-export default function RoleFit({ role, picked, setPicked, mail }) {
+export default function RoleFit({ role, picked, setPicked }) {
   const all = [...role.bring, ...role.nice]
   const count = picked.length
   const flip = (t) => setPicked(picked.includes(t) ? picked.filter((x) => x !== t) : [...picked, t])
@@ -19,12 +19,12 @@ export default function RoleFit({ role, picked, setPicked, mail }) {
       <div className="ro-meter">
         <RoleEmblem slug={role.slug} on={all.map((t) => picked.includes(t))} />
         <p aria-live="polite"><b>{!count ? 'Does It Sound Like You?' : count < all.length ? `${count} of ${all.length} ${count === 1 ? 'Sounds' : 'Sound'} Like You` : 'This Sounds Like You'}</b></p>
-        {count ? <a href={mail}>Apply by Email <ArrowRight size={16} /></a> : <span>Tick the lines that fit.</span>}
+        {count ? <a href="#apply">Apply Now <ArrowRight size={16} /></a> : <span>Tick the lines that fit.</span>}
       </div>
       <div className="ro-lines">
         {group("What You'll Bring", role.bring)}
         {group('Nice to Have', role.nice)}
-        <small>Your ticks stay on this page. If you apply, they are added to your email draft.</small>
+        <small>Your ticks stay on this page until you apply; then they travel with your application.</small>
       </div>
     </div>
   )

@@ -13,7 +13,7 @@
 .ro-cols { display:grid; grid-template-columns:minmax(0,1fr) 372px; gap:56px; align-items:start; }
 .ro-text > section { margin-top:72px; } .ro-text > .ro-note + section { margin-top:44px; }
 .ro-text h2 { font-size:clamp(28px,2.7vw,42px); margin-bottom:22px; text-wrap:balance; }
-.ro-note { display:flex; gap:14px; padding:18px 20px; border-radius:20px; background:#fff3d6; color:#4d3800; line-height:24px; } .ro-note span { text-wrap:pretty; } .ro-note svg { flex:none; margin-top:1px; }
+.ro-note { display:flex; gap:14px; padding:18px 20px; border-radius:20px; background:var(--p); color:var(--ink); line-height:24px; } .ro-note span { text-wrap:pretty; } .ro-note svg { flex:none; margin-top:1px; color:var(--deep); }
 .ro-about { font-size:clamp(19px,1.6vw,23px); line-height:1.6; text-wrap:pretty; }
 
 /* responsibilities */
@@ -65,18 +65,19 @@
 .ro-side { position:sticky; top:28px; padding:8px 28px; border-radius:28px; background:#fff; box-shadow:0 24px 50px -32px #2743e066,0 0 0 1px #4971ff14; } .ro-side section { padding:22px 0; } .ro-side section + section { border-top:1px solid #09143c17; }
 .ro-side h3 { font:500 21px/28px var(--display); letter-spacing:-.02em; margin-bottom:10px; }
 .ro-side p { text-wrap:pretty; line-height:24px; color:var(--muted); margin-bottom:16px; } .ro-side .btn { width:100%; background:linear-gradient(var(--c),var(--deep)); box-shadow:0 14px 26px -16px var(--deep); } .ro-side .ro-mail { display:inline-flex; align-items:center; min-height:32px; margin:-8px 0 -4px; font-weight:600; }
+.ro-side .ro-other { display:flex; justify-content:center; align-items:center; min-height:44px; margin:6px 0 -10px; font-weight:600; font-size:15px; color:var(--deep); }
 .ro-bar { display:none; }
 
 /* on to the other roles */
-.ro-next h2 { font-size:clamp(30px,3.6vw,56px); text-align:center; margin-bottom:44px; } .ro-next ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
-.ro-next a { position:relative; display:flex; flex-direction:column; height:100%; padding:12px; border-radius:28px; background:#fff; box-shadow:0 26px 50px -34px #2743e080; transition:translate .5s var(--spring); } .ro-next a > svg { position:absolute; top:28px; right:28px; color:var(--deep); transition:translate .4s var(--spring); }
-.ro-badge { display:grid; place-items:center; height:216px; border-radius:20px; background:var(--p); } .ro-badge .ro-emblem { width:132px; }
-.ro-next a > div { padding:22px 16px 18px; } .ro-next small { font-size:14px; color:var(--muted); text-transform:capitalize; } .ro-next h3 { font:500 25px/32px var(--display); letter-spacing:-.02em; margin:6px 0 10px; } .ro-next p { line-height:25px; color:var(--muted); text-wrap:pretty; }
-@media (hover:hover) { .ro-next a:hover { translate:0 -6px; } .ro-next a:hover > svg { translate:3px -3px; } .ro-next a:hover .piece { animation:ro-rebuild .8s calc(var(--i) * .06s) var(--spring) backwards; } }
+.ro-next h2 { font-size:clamp(30px,3.6vw,56px); text-align:center; margin-bottom:40px; } .ro-next ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.ro-next a { display:flex; align-items:center; gap:18px; height:100%; padding:10px 24px 10px 10px; border-radius:24px; background:#fff; box-shadow:0 20px 40px -32px #2743e080; transition:translate .5s var(--spring); } .ro-next a > svg { flex:none; color:var(--deep); transition:translate .4s var(--spring); }
+.ro-badge { flex:none; display:grid; place-items:center; width:84px; height:76px; border-radius:16px; background:var(--p); } .ro-badge .ro-emblem { width:54px; } .ro-next a > div { flex:1; min-width:0; }
+.ro-next h3 { font:500 22px/28px var(--display); letter-spacing:-.02em; } .ro-next small { display:block; margin-top:2px; font-size:15px; line-height:21px; color:var(--muted); }
+@media (hover:hover) { .ro-next a:hover { translate:0 -3px; } .ro-next a:hover > svg { translate:3px -3px; } .ro-next a:hover .piece { animation:ro-rebuild .8s calc(var(--i) * .06s) var(--spring) backwards; } }
 @keyframes ro-rebuild { from { transform:translate(var(--x),var(--y)) scale(.85); } }
 
 /* the top: each role's own stage, 62em wide, in the role's colour */
-.ro-top { --c1:var(--p); --c2:var(--s); } .ro-top .ph-words h1 { text-wrap:balance; } .ro-top .ph-words > p { font-size:19px; line-height:29px; } .ro-top .ph-words .btn.light { background:linear-gradient(var(--c),var(--deep)); box-shadow:inset 0 1px 0 #ffffff59,0 14px 28px -14px var(--deep); } .ro-top .ph-facts dd { text-transform:capitalize; height:auto; min-height:28px; line-height:25px; }
+.ro-top { --c1:var(--p); --c2:var(--s); } .ro-top .ph-words h1 { text-wrap:balance; } .ro-top .ph-words > p { font-size:19px; line-height:29px; } .ro-top .ph-words .btn.light { background:linear-gradient(var(--c),var(--deep)); box-shadow:inset 0 1px 0 #ffffff59,0 14px 28px -14px var(--deep); } .ro-top .ph-facts dd { height:auto; min-height:28px; line-height:25px; }
 .ro-stage { position:absolute; inset:0; font-size:calc(100cqw / 62); perspective:170em; animation:ro-show .4s backwards; } .ro-stage:not(.live) * { animation-play-state:paused !important; }
 .ro-stage em { font:600 max(11px,1.5em)/1.2 'Inter Variable',system-ui,sans-serif; font-style:normal; white-space:nowrap; } .ro-stage i { display:block; }
 .ro-turnable { position:absolute; left:31em; top:27em; transform-style:preserve-3d; transform:rotateX(calc(var(--ty,0) * -10deg)) rotateY(calc(var(--tx,0) * 16deg)); transition:transform .5s ease-out; } .ro-turnable * { transform-style:preserve-3d; }
@@ -137,7 +138,7 @@
 .ro-qlap .ro-ok { right:-1.6em; top:-1.6em; } .ro-qtab .ro-ok { right:-1.8em; top:-1.8em; } .ro-qtel .ro-ok { left:-2em; top:-2em; } .ro-qlap,.ro-qtab,.ro-qtel { --w:.6s; } .ro-qtab { --w:2s; } .ro-qtel { --w:3.4s; } .ro-qstage .ro-ok { animation:ro-qok 11s .8s infinite backwards; } .ro-qtab .ro-ok { animation-name:ro-qok-tab !important; } .ro-qtel .ro-ok { animation-name:ro-qok-tel !important; }
 @keyframes ro-qok { 0%,15% { transform:scale(0); animation-timing-function:cubic-bezier(.3,1.600,.5,1); } 20%,95% { transform:none; } 99%,100% { transform:scale(0); } } @keyframes ro-qok-tab { 0%,28% { transform:scale(0); animation-timing-function:cubic-bezier(.3,1.600,.5,1); } 33%,95% { transform:none; } 99%,100% { transform:scale(0); } } @keyframes ro-qok-tel { 0%,64% { transform:scale(0); animation-timing-function:cubic-bezier(.3,1.600,.5,1); } 69%,95% { transform:none; } 99%,100% { transform:scale(0); } }
 
-@media (max-width:1180px) { .ro-cols { grid-template-columns:minmax(0,1fr) 320px; gap:32px; } .ro-side { padding:4px 22px; } .ro-work li > div:last-child { padding:12px 14px 12px 22px; } .ro-badge { height:180px; } }
+@media (max-width:1180px) { .ro-cols { grid-template-columns:minmax(0,1fr) 320px; gap:32px; } .ro-side { padding:4px 22px; } .ro-work li > div:last-child { padding:12px 14px 12px 22px; } }
 @media (min-width:981px) and (max-height:660px) { .ro-side { position:static; } }
 @media (max-width:980px) {
   .ro-cols { grid-template-columns:minmax(0,1fr); gap:40px; }
@@ -145,12 +146,12 @@
   /* room on the right for the chat robot */
   .ro-bar { position:sticky; z-index:3; bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:12px; height:62px; margin:28px 82px -62px 0; padding:8px 8px 8px 18px; border-radius:20px; background:#fff; box-shadow:0 10px 34px #09143c33; } .ro-bar { transition:opacity .2s,visibility .2s; } .ro-bar.away { opacity:0; visibility:hidden; } .ro-bar span { min-width:0; } .ro-bar b,.ro-bar small { display:block; line-height:20px; } .ro-bar small { font-size:13px; color:var(--muted); }
   .ro-bar a { flex:none; display:grid; place-items:center; min-height:46px; padding:0 18px; border-radius:14px; background:var(--deep); color:#fff; font-weight:600; }
-  .ro-next ul { grid-template-columns:minmax(0,1fr); gap:14px; } .ro-next a { flex-direction:row; align-items:center; } .ro-badge { flex:none; width:180px; height:160px; } .ro-badge .ro-emblem { width:108px; } .ro-next a > div { padding:12px 48px 12px 24px; }
+  .ro-next a { gap:14px; padding-right:18px; } .ro-badge { width:70px; } .ro-next h3 { font-size:20px; line-height:26px; }
 }
 @media (max-width:620px) {
   .ro-page.block { padding:48px 0 64px; } .ro-bar { margin-right:66px; padding-left:14px; gap:8px; } .ro-bar small { display:none; } .ro-bar b { font-size:15px; line-height:19px; } .ro-text > section { margin-top:52px; } .ro-note { padding:16px; gap:12px; border-radius:18px; font-size:15px; } .ro-work li,.ro-fit { grid-template-columns:minmax(0,1fr); padding:10px; border-radius:24px; } .ro-work li > div:last-child { padding:20px 12px 14px; } .ro-work p { font-size:16px; line-height:25px; } .ro-work h3 { margin-bottom:8px; }
   .ro-meter { padding:20px 16px 12px; } .ro-meter .ro-emblem { max-width:140px; margin-bottom:10px; } .ro-lines { padding:12px 0 6px; } .ro-lines label { padding:11px 10px; } .ro-lines legend { padding-left:10px; } .ro-side { padding:4px 22px; border-radius:24px; }
-  .ro-next h2 { margin-bottom:28px; } .ro-next a { align-items:stretch; border-radius:24px; padding:10px; } .ro-badge { width:88px; height:auto; min-height:120px; border-radius:16px; } .ro-badge .ro-emblem { width:62px; } .ro-next a > div { padding:10px 26px 10px 16px; } .ro-next a > svg { top:18px; right:14px; width:18px; } .ro-next h3 { font-size:20px; line-height:26px; margin:4px 0 6px; } .ro-next p { font-size:15px; line-height:22px; } .ro-next small { display:block; font-size:13px; line-height:18px; }
+  .ro-next h2 { margin-bottom:28px; } .ro-next ul { grid-template-columns:minmax(0,1fr); gap:10px; } .ro-next h3 { font-size:18px; line-height:24px; } .ro-next small { font-size:14px; line-height:19px; } .ro-badge { width:62px; height:62px; } .ro-badge .ro-emblem { width:44px; }
 }
-@media (max-width:350px) { .ro-badge { width:64px; } .ro-badge .ro-emblem { width:48px; } .ro-bar { padding-left:10px; } .ro-bar b { font-size:13px; line-height:17px; } .ro-bar a { padding:0 9px; font-size:13px; } }
+@media (max-width:350px) { .ro-bar { padding-left:10px; } .ro-bar b { font-size:13px; line-height:17px; } .ro-bar a { padding:0 9px; font-size:13px; } }
 @media (prefers-reduced-motion:reduce) { .ro-page *,.ro-next *,.ro-stage,.ro-stage * { animation:none !important; transition:none !important; } }
