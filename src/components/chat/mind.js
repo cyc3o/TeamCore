@@ -87,6 +87,7 @@ export function createMind() {
 
   // [test, answer]; the first one that fits is used. They cover how people talk; facts are looked up after them.
   const small = [
+    [/^(?:please |ryvo )?(?:turn on |switch to |switch |go |enable |use |put on )?(?:the )?(dark|night|raat|light|day|din)(?: ?(?:mode|theme|wala))*(?: (?:on|please|karo|kardo|kar do|kar|chalu karo|on karo|lagao|laga do))*$/, (q) => { const night = /dark|night|raat/.test(flat(q)); return { mood: 'wow', look: night ? 'night' : 'day', say: [night ? t('Lights down. Look, the moon is out.', 'Lo, raat ho gayi. Chaand bhi nikal aaya.') : t('Good morning! Sun’s up.', 'Subah ho gayi! Sooraj nikal aaya.')] } }],
     [/^(hi+|hey+|hello+|hii+|yo|hola|namaste|namaskar|salaam|good (morning|afternoon|evening)|sup|नमस्ते)\b[\s\w]{0,14}$/, () => ({ mood: 'happy', say: [pick('hi', t([`Hey${call()}! Good to see you here.`, `Hi${call()}! Lovely to meet you.`, `Hello${call()}! I was hoping someone would say hi.`], [`Hey${call()}! Accha laga aap aaye.`, `Namaste${call()}! Kaise hain aap?`])), t('Are you building something, or just looking around?', 'Kuch banwana hai, ya bas dekh rahe hain?')], chips: [start(), t('What Do You Do?', 'Aap Kya Karte Ho?'), t('See Your Products', 'Products Dikhao')] })],
     [/\b(how are (you|u)|how r u|hows it going|kaise ho|kaise hain|kya haal|how do you do)\b/, () => ({ mood: 'happy', say: [pick('how', t(['Doing great, thank you for asking! Most people skip that part.', 'Very well! Talking to people is the best part of my day.'], ['Main badhiya hoon, poochne ke liye shukriya!', 'Ekdum mast! Aap sunaiye.'])), t('How is your day going?', 'Aapka din kaisa ja raha hai?')] })],
     [/\b(are you|r u|ru|aap|tum|kya aap)\b.{0,16}\b(human|real|person|bot|robot|ai|insaan|insan|admi|aadmi|chatgpt)\b/, () => ({ mood: 'happy', say: [t('I’m a robot, and proud of it. My name is Ryvo.', 'Main ek robot hoon, aur khush hoon. Mera naam Ryvo hai.'), t('I know this website well. For everything else there are real people at info@ryvont.com.', 'Is website ke baare mein sab jaanta hoon. Baaki sab ke liye info@ryvont.com par asli log hain.')], card: mail })],
@@ -108,8 +109,8 @@ export function createMind() {
       if (one?.on) return { mood: 'happy', say: [t(`${one.name} is ready for ${list(one.on)}.`, `${one.name} ${list(one.on, 'aur')} ke liye taiyaar hai.`), one.status === 'Released' ? t('Pick your system on the downloads page.', 'Downloads page par apna system chun lijiye.') : t(`A heads-up: its status is still “${one.status}”.`, `Ek baat: iska status abhi “${one.status}” hai.`)], card: ['Go To Downloads', '/downloads'], topic: one }
       return { mood: 'happy', say: [t(`You can download ${list(work.map((w) => w.title))}.`, `Aap ${list(work.map((w) => w.title), 'aur')} download kar sakte hain.`), t('Which one are you after?', 'Aapko kaunsa chahiye?')], card: ['Go To Downloads', '/downloads'], chips: work.slice(0, 3).map((w) => w.title) }
     }],
-    [/\b(product|products|your apps|your software|portfolio|case stud|what have you built|apna software)\b/, () => ({ mood: 'wow', say: [t('Ooh, my favourite topic. We build our own software too:', 'Ye mera favourite topic hai. Hum apna software bhi banate hain:'), work.map((w) => `${w.title}. ${w.line}`).join('\n')], card: ['See All Products', '/products'], chips: work.slice(0, 3).map((w) => w.title) })],
-    [/\b(what (do|does|can) (you|ryvont|u|the company)( guys)? (do|offer|build|make)|services?|what you do|kya karte|kya kaam|kya kya banate|kya banate|help me with)\b/, () => ({ mood: 'happy', say: [t('In one line: we turn ideas into software people enjoy using.', 'Ek line mein: hum ideas ko aise software mein badalte hain jo logon ko pasand aaye.'), t(`That means AI software, custom software, Web3, web apps, mobile apps, and developers who join your team.`, `Yaani AI software, custom software, Web3, web apps, mobile apps, aur aapki team ke liye developers.`)], card: ['See Services', '/services'], chips: [t('What Does It Cost?', 'Kitna Kharcha Aayega?'), start()] })],
+    [/\b(product|products|your apps|your software|portfolio|case stud|what have you built|apna software)\b/, () => ({ mood: 'wow', say: [t('Ooh, my favourite topic. We build our own software too:', 'Ye mera favourite topic hai. Hum apna software bhi banate hain:'), t('Swipe through, and ask me about any of them.', 'Dekhiye, aur kisi ke baare mein bhi poochiye.')], shelf: 'products', card: ['See All Products', '/products'] })],
+    [/\b(what (do|does|can) (you|ryvont|u|the company)( guys)? (do|offer|build|make)|services?|what you do|kya karte|kya kaam|kya kya banate|kya banate|help me with)\b/, () => ({ mood: 'happy', say: [t('In one line: we turn ideas into software people enjoy using.', 'Ek line mein: hum ideas ko aise software mein badalte hain jo logon ko pasand aaye.'), t(`That means AI software, custom software, Web3, web apps, mobile apps, and developers who join your team.`, `Yaani AI software, custom software, Web3, web apps, mobile apps, aur aapki team ke liye developers.`)], shelf: 'services', card: ['See Services', '/services'], chips: [t('What Does It Cost?', 'Kitna Kharcha Aayega?'), start()] })],
     [/\b(experience|how many (projects|developers|people|years)|team size|how big|kitne log|kitna experience|track record)\b/, () => ({ mood: 'wow', say: [t(`${list(stats.map(([n, l]) => `${n}+ ${l.toLowerCase()}`))}.`, `${list(stats.map(([n, l]) => `${n}+ ${l.toLowerCase()}`), 'aur')}.`), t('You work directly with senior people, no handoffs.', 'Aap seedha senior logon ke saath kaam karte hain.')] })],
     [/\b(own the (code|software)|source code|who owns|intellectual property|ip rights|code mera|code kiska)\b/, () => ({ mood: 'happy', say: [t('You do. The code, the repository and the documentation are yours.', 'Aapka. Code, repository aur documentation, sab aapka hota hai.')] })],
     [/\b(after launch|support|maintain|maintenance|launch ke baad|baad mein)\b/, () => ({ mood: 'happy', say: [t('Launch is not goodbye. We can stay on for fixes, monitoring and new features.', 'Launch ke baad bhi hum saath rehte hain: fixes, monitoring aur naye features ke liye.'), t('The level of cover is agreed in advance.', 'Kitna support chahiye, ye pehle hi tay ho jaata hai.')] })],
@@ -188,10 +189,11 @@ export function createMind() {
   }
 
   return {
-    hello: () => ({ mood: 'happy', say: ['Hey! I’m Ryvo, Ryvont’s robot.', 'Ask me anything about our work, or tell me what you’d like to build. Hinglish bhi chalegi.'], chips: ['What Do You Do?', 'See Your Products', 'What Does It Cost?', 'Start A Project'] }),
-    reply(text) {
+    hello: () => ({ mood: 'happy', say: ['Ask me anything about our work, or tell me what you’d like to build. Hinglish bhi chalegi.'] }),
+    // quiet: a button was pressed, so its English says nothing about the language the visitor writes in.
+    reply(text, quiet) {
       turn++
-      if (/[a-z\u0900-\u097f]{2}/i.test(text) && !(flow && text.includes('@'))) { if (hindi.test(text)) tongue = 'hi'; else if (english.test(text)) tongue = 'en' }
+      if (!quiet && /[a-z\u0900-\u097f]{2}/i.test(text) && !(flow && text.includes('@'))) { if (hindi.test(text)) tongue = 'hi'; else if (english.test(text)) tongue = 'en' }
       if (flow) return collect(text)
       if (wants.test(flat(text)) && !/\?\s*$/.test(text)) {
         const told = flat(text).split(' ').length > 6 && !/^(start|project)/.test(flat(text))
@@ -204,6 +206,12 @@ export function createMind() {
       return out
     },
     drop() { flow = null },
+    // One line about where a link leads.
+    about(href) {
+      if (href.startsWith('mailto:')) return href.slice(7)
+      const k = known.find((x) => x.link?.[1] === href), w = work.find((x) => href === `/products/${x.slug}`)
+      return w ? w.line : k?.kind === 'article' ? k.name : { service: 'One Of Our Services', tool: 'Technology We Use', group: 'Technologies', industry: 'Industry We Work In', role: 'Role Profile' }[k?.kind] || 'On This Website'
+    },
     sent() { const who = flow?.name.split(' ')[0]; flow = null; return { mood: 'love', say: [t(`Sent! Thank you for trusting us with it, ${who}.`, `Bhej diya! Bharosa karne ke liye shukriya, ${who}.`), t('You’ll hear back within one business day. I’m a little excited.', 'Ek business day mein jawab aa jayega. Main to excited hoon.')] } },
     failed: () => ({ mood: 'sorry', say: [t('Oh no, that didn’t go through. Your note is still here, so try once more, or email it.', 'Oh ho, ye nahi gaya. Note yahin hai, ek baar phir try kijiye, ya email kar dijiye.')], card: mail, brief: { ...flow } }),
   }
