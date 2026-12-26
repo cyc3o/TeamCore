@@ -1,13 +1,11 @@
-import { Download } from '../icons.js'
-import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
-import { PlatformMark, systems, useSystem } from '../components/Platforms.jsx'
-import downloads from '../downloads.json'
+import { useSystem } from '../components/Platforms.jsx'
 import { Footer } from '../sections/Bottom.jsx'
 import { work } from '../data.js'
 import { productPages } from '../pagedata.js'
 import { SplitHead } from './parts.jsx'
 import NotFound from './NotFound.jsx'
+import Hero from './product-detail/Hero.jsx'
 import About from './product-detail/About.jsx'
 import Capabilities from './product-detail/Capabilities.jsx'
 import Walkthrough from './product-detail/Walkthrough.jsx'
@@ -22,17 +20,7 @@ export default function ProductDetail({ slug }) {
   const d = productPages[slug]
   return (
     <>
-      <PageTop pic="product-detail" className="centred" trail={[['Products', '/products']]} crumb={p.title} title={p.title} lead={p.text}>
-        <div className="actions">
-          <a className="btn light" href="#downloads">View downloads <Download size={18} /></a>
-          <a className="btn text" href="#walkthrough">Watch walkthrough</a>
-        </div>
-        <dl className="prod-facts">
-          <div><dt>Version</dt><dd>{downloads[slug].version}</dd></div>
-          <div><dt>Status</dt><dd>{p.status}</dd></div>
-          <div><dt>Platforms</dt><dd>{systems.map(([id, name]) => <PlatformMark key={id} id={id} label={name} size={22} />)}</dd></div>
-        </dl>
-      </PageTop>
+      <Hero item={p} />
       <main key={slug} className={`pd-page pd-${slug}`}>
         <section className="paper block pd-open"><div className="wrap"><About slug={slug} page={d} /></div></section>
 

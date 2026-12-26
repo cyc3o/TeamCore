@@ -1,0 +1,10 @@
+/* The top of a product's page (Hero.jsx). The ground ends in --hero, because the curve below it is cut from that colour. */
+.ph { background:radial-gradient(60% 75% at 82% 34%,color-mix(in srgb,var(--c2),transparent 12%),transparent),radial-gradient(48% 70% at 52% 0,var(--c1),transparent),linear-gradient(#f7f9ff,var(--hero) 92%); } .ph::before,.ph::after { content:none; }
+.ph-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:48px; align-items:center; padding-block:44px 76px; }
+.ph-words { min-width:0; animation:page-in .7s var(--spring) both; } .ph-words h1 { margin:34px 0 14px; font-size:clamp(40px,5vw,74px); line-height:1.1; } .ph-words > p { font-size:21px; line-height:30px; text-wrap:balance; } .ph-words .actions { margin-top:32px; }
+.ph-facts { display:flex; gap:36px; margin-top:44px; } .ph-facts div { display:grid; gap:4px; } .ph-facts div + div { padding-left:36px; box-shadow:-1px 0 #09143c26; } .ph-facts dt { font-size:14px; color:var(--muted); } .ph-facts dd { display:flex; align-items:center; gap:10px; height:28px; font-size:19px; font-weight:600; letter-spacing:-.02em; }
+/* The stage: always 620 by 540. Inside it 1cqw is 6.2px at full size, so a drawing made in cqw fits every screen. */
+.ph-stage { position:relative; width:100%; aspect-ratio:620/540; container-type:size; }
+@media (max-width:1000px) { .ph-grid { grid-template-columns:minmax(0,1fr); gap:36px; padding-block:30px 64px; } .ph-stage { width:min(100%,620px); margin-inline:auto; } }
+@media (max-width:760px) { .ph-words h1 { margin-top:26px; } .ph-words > p { font-size:19px; line-height:28px; } .ph-facts { gap:0; justify-content:space-between; margin-top:34px; } .ph-facts div + div { padding-left:18px; } .ph-facts dd { font-size:17px; gap:8px; } }
+@media (prefers-reduced-motion:reduce) { .ph-words { animation:none; } }
