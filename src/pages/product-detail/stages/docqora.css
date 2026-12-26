@@ -1,48 +1,48 @@
 /* Docqora's stage. --u is one of the stage's 620 units. Base styles are the finished picture: a set page in front, the PDF on the pile. */
-.sd { --u:calc(100cqw / 620); --px:0; --py:0; --t:24s; --k:1; position:absolute; inset:0; perspective:calc(var(--u) * 1700); perspective-origin:50% 45%; }
-.sd-world { position:absolute; inset:0; transform-style:preserve-3d; transform:rotateX(calc(5deg - var(--py) * 4deg)) rotateY(calc(var(--px) * 7deg)); transition:transform .5s cubic-bezier(.2,.7,.3,1); }
-.sd-leaf,.sd-sheet { position:absolute; left:calc(var(--u) * 242); top:calc(var(--u) * 24); width:calc(var(--u) * 352); height:calc(var(--u) * 492); transform-style:preserve-3d; }
-.sd-sheet,.sd-side { border-radius:calc(var(--u) * 14); background:#fff; }
-.sd { --front:translate3d(0,0,calc(var(--u) * 40)) rotateY(-15deg) rotateZ(0deg); --rest:translate3d(calc(var(--u) * -226),calc(var(--u) * -4),calc(var(--u) * -130)) rotateY(-164deg) rotateZ(2deg); }
-.sd-leaf1 { transform:var(--front); } .sd-leaf2 { transform:var(--rest); }
-.sd-stock { transform:var(--front) translate3d(calc(var(--u) * var(--n) * 5),calc(var(--u) * var(--n) * 3),calc(var(--u) * var(--n) * -9)); box-shadow:0 0 0 calc(var(--u) * .8) #0b5d551f,0 calc(var(--u) * 26) calc(var(--u) * 44) calc(var(--u) * -20) #0b5d5566; }
-.sd-pile { transform:var(--rest) translateZ(calc(var(--u) * var(--n) * 9)) rotateZ(calc(var(--n) * -1.8deg)); background:#f3fbf8; box-shadow:0 0 0 calc(var(--u) * .8) #0b5d5524,0 calc(var(--u) * 26) calc(var(--u) * 44) calc(var(--u) * -20) #0b5d5566; }
+.dq { --u:calc(100cqw / 620); --px:0; --py:0; --t:24s; --k:1; position:absolute; inset:0; perspective:calc(var(--u) * 1700); perspective-origin:50% 45%; }
+.dq-world { position:absolute; inset:0; transform-style:preserve-3d; transform:rotateX(calc(5deg - var(--py) * 4deg)) rotateY(calc(var(--px) * 7deg)); transition:transform .5s cubic-bezier(.2,.7,.3,1); }
+.dq-leaf,.dq-sheet { position:absolute; left:calc(var(--u) * 242); top:calc(var(--u) * 24); width:calc(var(--u) * 352); height:calc(var(--u) * 492); transform-style:preserve-3d; }
+.dq-sheet,.dq-side { border-radius:calc(var(--u) * 14); background:#fff; }
+.dq { --front:translate3d(0,0,calc(var(--u) * 40)) rotateY(-15deg) rotateZ(0deg); --rest:translate3d(calc(var(--u) * -226),calc(var(--u) * -4),calc(var(--u) * -130)) rotateY(-164deg) rotateZ(2deg); }
+.dq-leaf1 { transform:var(--front); } .dq-leaf2 { transform:var(--rest); }
+.dq-stock { transform:var(--front) translate3d(calc(var(--u) * var(--n) * 5),calc(var(--u) * var(--n) * 3),calc(var(--u) * var(--n) * -9)); box-shadow:0 0 0 calc(var(--u) * .8) #0b5d551f,0 calc(var(--u) * 26) calc(var(--u) * 44) calc(var(--u) * -20) #0b5d5566; }
+.dq-pile { transform:var(--rest) translateZ(calc(var(--u) * var(--n) * 9)) rotateZ(calc(var(--n) * -1.8deg)); background:#f3fbf8; box-shadow:0 0 0 calc(var(--u) * .8) #0b5d5524,0 calc(var(--u) * 26) calc(var(--u) * 44) calc(var(--u) * -20) #0b5d5566; }
 
-.sd-side { position:absolute; inset:0; padding:calc(var(--u) * 34) calc(var(--u) * 32); backface-visibility:hidden; box-shadow:0 0 0 calc(var(--u) * .8) #0b5d551f,0 calc(var(--u) * 14) calc(var(--u) * 30) calc(var(--u) * -14) #0b5d5559; color:#12302c; font:calc(var(--u) * var(--k) * 20)/calc(var(--u) * 27) Cambria,'Times New Roman',Georgia,serif; }
-.sd-pdf { transform:rotateY(180deg); }
+.dq-side { position:absolute; inset:0; padding:calc(var(--u) * 34) calc(var(--u) * 32); backface-visibility:hidden; box-shadow:0 0 0 calc(var(--u) * .8) #0b5d551f,0 calc(var(--u) * 14) calc(var(--u) * 30) calc(var(--u) * -14) #0b5d5559; color:#12302c; font:calc(var(--u) * var(--k) * 20)/calc(var(--u) * 27) Cambria,'Times New Roman',Georgia,serif; }
+.dq-pdf { transform:rotateY(180deg); }
 /* the coloured corner of the app's mark; turned over, it is on the other side, as a real corner would be */
-.sd b { position:absolute; right:0; top:0; display:grid; place-items:center; width:calc(var(--u) * 82); height:calc(var(--u) * 50); border-radius:0 calc(var(--u) * 14) 0 calc(var(--u) * 20); background:#0f8f80; color:#fff; font:700 calc(var(--u) * 20)/1 'Inter Variable',system-ui,sans-serif; letter-spacing:-.01em; }
-.sd-pdf b { right:auto; left:0; border-radius:calc(var(--u) * 14) 0 calc(var(--u) * 20) 0; background:#f9ae1f; color:#4a2f00; }
+.dq b { position:absolute; right:0; top:0; display:grid; place-items:center; width:calc(var(--u) * 82); height:calc(var(--u) * 50); border-radius:0 calc(var(--u) * 14) 0 calc(var(--u) * 20); background:#0f8f80; color:#fff; font:700 calc(var(--u) * 20)/1 'Inter Variable',system-ui,sans-serif; letter-spacing:-.01em; }
+.dq-pdf b { right:auto; left:0; border-radius:calc(var(--u) * 14) 0 calc(var(--u) * 20) 0; background:#f9ae1f; color:#4a2f00; }
 
-.sd-side h2 { margin:calc(var(--u) * 28) 0 calc(var(--u) * 12); font:700 calc(var(--u) * 34)/calc(var(--u) * 42) Cambria,'Times New Roman',Georgia,serif; letter-spacing:-.015em; color:#0b5d55; }
-.sd-typed { position:relative; margin:0; } .sd-typed > span,.sd-typed > span > span { display:block; white-space:nowrap; } .sd-typed > span { overflow:hidden; }
-.sd h2,.sd-text .sd-typed:last-child { width:fit-content; } .sd-text .sd-typed:not(:last-child) { text-align-last:justify; }
-.sd-typed > i { position:absolute; inset:0; border-left:calc(var(--u) * 2.4) solid #0f8f80; opacity:0; }
-.sd-eq { display:flex; align-items:center; justify-content:center; gap:calc(var(--u) * 9); height:calc(var(--u) * 104); font-size:calc(var(--u) * 34); line-height:calc(var(--u) * 38); font-style:italic; }
-.sd-set { display:block; } .sd-eq sup { font-size:.62em; line-height:0; }
-.sd-frac { padding-top:calc(var(--u) * 5); margin-inline:calc(var(--u) * 6); display:grid; justify-items:center; } .sd-frac > i { width:calc(100% + var(--u) * 12); height:calc(var(--u) * 2.4); margin:calc(var(--u) * 1) 0; background:currentColor; }
-.sd-root { width:calc(var(--u) * 74); height:calc(var(--u) * 92); margin-right:calc(var(--u) * -58); fill:none; stroke:currentColor; stroke-width:2.6; stroke-linejoin:round; stroke-dasharray:1; }
-.sd-table > div { display:grid; grid-template-columns:1fr 1fr; border-bottom:calc(var(--u) * 1) solid #0b5d5533; line-height:calc(var(--u) * 32); font-variant-numeric:tabular-nums; } .sd-table span:last-child { text-align:right; }
-.sd-table > div:first-child { border-block:calc(var(--u) * 2) solid #0b5d55; font-weight:700; } .sd-table > div:last-child { border-bottom:calc(var(--u) * 2) solid #0b5d55; }
+.dq-side h2 { margin:calc(var(--u) * 28) 0 calc(var(--u) * 12); font:700 calc(var(--u) * 34)/calc(var(--u) * 42) Cambria,'Times New Roman',Georgia,serif; letter-spacing:-.015em; color:#0b5d55; }
+.dq-typed { position:relative; margin:0; } .dq-typed > span,.dq-typed > span > span { display:block; white-space:nowrap; } .dq-typed > span { overflow:hidden; }
+.dq h2,.dq-text .dq-typed:last-child { width:fit-content; } .dq-text .dq-typed:not(:last-child) { text-align-last:justify; }
+.dq-typed > i { position:absolute; inset:0; border-left:calc(var(--u) * 2.4) solid #0f8f80; opacity:0; }
+.dq-eq { display:flex; align-items:center; justify-content:center; gap:calc(var(--u) * 9); height:calc(var(--u) * 104); font-size:calc(var(--u) * 34); line-height:calc(var(--u) * 38); font-style:italic; }
+.dq-set { display:block; } .dq-eq sup { font-size:.62em; line-height:0; }
+.dq-frac { padding-top:calc(var(--u) * 5); margin-inline:calc(var(--u) * 6); display:grid; justify-items:center; } .dq-frac > i { width:calc(100% + var(--u) * 12); height:calc(var(--u) * 2.4); margin:calc(var(--u) * 1) 0; background:currentColor; }
+.dq-root { width:calc(var(--u) * 74); height:calc(var(--u) * 92); margin-right:calc(var(--u) * -58); fill:none; stroke:currentColor; stroke-width:2.6; stroke-linejoin:round; stroke-dasharray:1; }
+.dq-table > div { display:grid; grid-template-columns:1fr 1fr; border-bottom:calc(var(--u) * 1) solid #0b5d5533; line-height:calc(var(--u) * 32); font-variant-numeric:tabular-nums; } .dq-table span:last-child { text-align:right; }
+.dq-table > div:first-child { border-block:calc(var(--u) * 2) solid #0b5d55; font-weight:700; } .dq-table > div:last-child { border-bottom:calc(var(--u) * 2) solid #0b5d55; }
 
 /* ---------- Motion: both leaves run the same 24 seconds, half a turn apart, and start with a page just finished ---------- */
-.sd-leaf1 { --s:-7.2; } .sd-leaf2 { --s:-19.2; }
-.sd-leaf { animation:sd-in 1.1s var(--spring) both,sd-turn var(--t) calc(var(--s) * 1s) infinite both; } .sd-sheet { animation:sd-in 1.1s calc(var(--n) * 50ms) var(--spring) both; }
-.sd-leaf1,.sd-stock { --x:120; --r:46deg; } .sd-leaf2,.sd-pile { --x:-90; --r:-40deg; }
-@keyframes sd-in { from { translate:calc(var(--u) * var(--x)) 0 calc(var(--u) * -260); rotate:y var(--r); } }
-.sd-word :where(.sd-typed > span,.sd-typed > span > span,.sd-typed > i,.sd-set,.sd-root path,.sd-frac > i,.sd-table > div) { animation:sd-slide var(--t) calc((var(--at) + var(--s) + .5) * 1s) infinite both; }
-.sd-word .sd-typed > span { --from:-102%; } .sd-word .sd-typed > span > span { --from:102%; }
-.sd-word .sd-typed > i { animation-name:sd-caret; } .sd-word .sd-set { animation-name:sd-set; } .sd-word .sd-table > div { --y:.5; animation-name:sd-set; }
-.sd-word .sd-root path { --at:3.55; animation-name:sd-draw; } .sd-word .sd-frac > i { --at:3.8; animation-name:sd-rule; }
-.sd:not(.on) * { animation-play-state:paused; }
+.dq-leaf1 { --s:-7.2; } .dq-leaf2 { --s:-19.2; }
+.dq-leaf { animation:dq-in 1.1s var(--spring) both,dq-turn var(--t) calc(var(--s) * 1s) infinite both; } .dq-sheet { animation:dq-in 1.1s calc(var(--n) * 50ms) var(--spring) both; }
+.dq-leaf1,.dq-stock { --x:120; --r:46deg; } .dq-leaf2,.dq-pile { --x:-90; --r:-40deg; }
+@keyframes dq-in { from { translate:calc(var(--u) * var(--x)) 0 calc(var(--u) * -260); rotate:y var(--r); } }
+.dq-word :where(.dq-typed > span,.dq-typed > span > span,.dq-typed > i,.dq-set,.dq-root path,.dq-frac > i,.dq-table > div) { animation:dq-slide var(--t) calc((var(--at) + var(--s) + .5) * 1s) infinite both; }
+.dq-word .dq-typed > span { --from:-102%; } .dq-word .dq-typed > span > span { --from:102%; }
+.dq-word .dq-typed > i { animation-name:dq-caret; } .dq-word .dq-set { animation-name:dq-set; } .dq-word .dq-table > div { --y:.5; animation-name:dq-set; }
+.dq-word .dq-root path { --at:3.55; animation-name:dq-draw; } .dq-word .dq-frac > i { --at:3.8; animation-name:dq-rule; }
+.dq:not(.on) * { animation-play-state:paused; }
 
 /* The written side is wiped clean between 14 and 20 seconds, while it lies face down. */
-@keyframes sd-slide { 0% { transform:translateX(var(--from)); animation-timing-function:linear; } 2.5%,58% { transform:none; } 58.01%,100% { transform:translateX(var(--from)); } }
-@keyframes sd-caret { 0% { transform:none; opacity:1; animation-timing-function:linear; } 2.5% { transform:translateX(100%); opacity:1; } 2.51%,100% { transform:translateX(100%); opacity:0; } }
-@keyframes sd-set { 0% { opacity:0; transform:translateY(calc(var(--u) * var(--y) * 34)); animation-timing-function:cubic-bezier(.2,1.3,.4,1); } 2.4%,58% { opacity:1; transform:none; } 58.01%,100% { opacity:0; transform:translateY(calc(var(--u) * var(--y) * 34)); } }
-@keyframes sd-draw { 0% { stroke-dashoffset:1; } 2.4%,58% { stroke-dashoffset:0; } 58.01%,100% { stroke-dashoffset:1; } }
-@keyframes sd-rule { 0% { transform:scaleX(0); } 1.8%,58% { transform:none; } 58.01%,100% { transform:scaleX(0); } }
+@keyframes dq-slide { 0% { transform:translateX(var(--from)); animation-timing-function:linear; } 2.5%,58% { transform:none; } 58.01%,100% { transform:translateX(var(--from)); } }
+@keyframes dq-caret { 0% { transform:none; opacity:1; animation-timing-function:linear; } 2.5% { transform:translateX(100%); opacity:1; } 2.51%,100% { transform:translateX(100%); opacity:0; } }
+@keyframes dq-set { 0% { opacity:0; transform:translateY(calc(var(--u) * var(--y) * 34)); animation-timing-function:cubic-bezier(.2,1.3,.4,1); } 2.4%,58% { opacity:1; transform:none; } 58.01%,100% { opacity:0; transform:translateY(calc(var(--u) * var(--y) * 34)); } }
+@keyframes dq-draw { 0% { stroke-dashoffset:1; } 2.4%,58% { stroke-dashoffset:0; } 58.01%,100% { stroke-dashoffset:1; } }
+@keyframes dq-rule { 0% { transform:scaleX(0); } 1.8%,58% { transform:none; } 58.01%,100% { transform:scaleX(0); } }
 /* 40 to 47.5 per cent: up, over, and down onto the pile. By the end the other leaf lies on top, and this one is back in front, blank. */
-@keyframes sd-turn { 0%,40% { transform:var(--front); animation-timing-function:cubic-bezier(.5,0,.8,.6); } 43.5% { transform:translate3d(calc(var(--u) * -120),calc(var(--u) * -12),calc(var(--u) * 110)) rotateY(-84deg) rotateZ(-2deg); animation-timing-function:cubic-bezier(.2,.4,.2,1); }
+@keyframes dq-turn { 0%,40% { transform:var(--front); animation-timing-function:cubic-bezier(.5,0,.8,.6); } 43.5% { transform:translate3d(calc(var(--u) * -120),calc(var(--u) * -12),calc(var(--u) * 110)) rotateY(-84deg) rotateZ(-2deg); animation-timing-function:cubic-bezier(.2,.4,.2,1); }
   48%,52% { transform:translate3d(calc(var(--u) * -226),calc(var(--u) * -4),calc(var(--u) * -120)) rotateY(-164deg) rotateZ(2deg); } 70%,99.99% { transform:var(--rest); } 100% { transform:var(--front); } }
-@media (prefers-reduced-motion:reduce) { .sd * { animation:none !important; transition:none; } }
+@media (prefers-reduced-motion:reduce) { .dq * { animation:none !important; transition:none; } }

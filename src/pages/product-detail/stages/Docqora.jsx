@@ -21,27 +21,27 @@ const pages = [
 ]
 
 // Text appears as if typed: a window slides open while the words inside it stand still. The caret rides on its edge.
-const Typed = ({ as: Tag = 'p', t, children }) => <Tag className="sd-typed" style={{ '--at': t }}><span><span>{children}</span></span><i /></Tag>
-const Set = ({ t, y, children, className = '' }) => <span className={`sd-set ${className}`} style={{ '--at': t, '--y': y }}>{children}</span>
+const Typed = ({ as: Tag = 'p', t, children }) => <Tag className="dq-typed" style={{ '--at': t }}><span><span>{children}</span></span><i /></Tag>
+const Set = ({ t, y, children, className = '' }) => <span className={`dq-set ${className}`} style={{ '--at': t, '--y': y }}>{children}</span>
 
 const Page = ({ page }) => (
   <>
     <Typed as="h2" t={0}>{page.title}</Typed>
-    <div className="sd-text">{page.lines.map((line, i) => <Typed key={line} t={0.8 + i * 0.6}>{line}</Typed>)}</div>
-    <div className="sd-eq">
+    <div className="dq-text">{page.lines.map((line, i) => <Typed key={line} t={0.8 + i * 0.6}>{line}</Typed>)}</div>
+    <div className="dq-eq">
       {page.left.map((s, i) => <Set key={s} t={3.3 + i * 0.14} y={-1}>{s}</Set>)}
-      {page.root && <svg className="sd-root" viewBox="0 0 74 92"><path pathLength="1" d="M2 52l7-5 13 39L34 3h40" /></svg>}
-      <span className="sd-frac"><Set t={3.85} y={-1}>{page.top}</Set><i /><Set t={4} y={1}>{page.under}</Set></span>
+      {page.root && <svg className="dq-root" viewBox="0 0 74 92"><path pathLength="1" d="M2 52l7-5 13 39L34 3h40" /></svg>}
+      <span className="dq-frac"><Set t={3.85} y={-1}>{page.top}</Set><i /><Set t={4} y={1}>{page.under}</Set></span>
     </div>
-    <div className="sd-table">
+    <div className="dq-table">
       {page.table.map((row, i) => <div key={row[0]} style={{ '--at': 4.5 + i * 0.22 }}>{row.map((c) => <span key={c}>{c}</span>)}</div>)}
     </div>
   </>
 )
 const Leaf = ({ page, n }) => (
-  <div className={`sd-leaf sd-leaf${n}`}>
-    <div className="sd-side sd-word"><b>DOCX</b><Page page={page} /></div>
-    <div className="sd-side sd-pdf"><b>PDF</b><Page page={page} /></div>
+  <div className={`dq-leaf dq-leaf${n}`}>
+    <div className="dq-side dq-word"><b>DOCX</b><Page page={page} /></div>
+    <div className="dq-side dq-pdf"><b>PDF</b><Page page={page} /></div>
   </div>
 )
 
@@ -49,12 +49,12 @@ export default function Docqora() {
   const el = useRef(null), seen = useSeen(el, 0.2)
   useLean(el)
   // The lines are broken for one width of letter; where the device's serif runs wider, the text is set a little smaller.
-  useEffect(() => { el.current.style.setProperty('--k', Math.min(1, ...[...el.current.querySelectorAll('.sd-pdf .sd-text .sd-typed > span')].map((s) => s.clientWidth / s.scrollWidth))) }, [])
+  useEffect(() => { el.current.style.setProperty('--k', Math.min(1, ...[...el.current.querySelectorAll('.dq-pdf .dq-text .dq-typed > span')].map((s) => s.clientWidth / s.scrollWidth))) }, [])
   return (
-    <div ref={el} className={seen ? 'sd on' : 'sd'}>
-      <div className="sd-world">
-        {[3, 2, 1].map((n) => <i key={n} className="sd-sheet sd-pile" style={{ '--n': n }} />)}
-        {[3, 2, 1].map((n) => <i key={n} className="sd-sheet sd-stock" style={{ '--n': n }}>{n === 1 && <b>DOCX</b>}</i>)}
+    <div ref={el} className={seen ? 'dq on' : 'dq'}>
+      <div className="dq-world">
+        {[3, 2, 1].map((n) => <i key={n} className="dq-sheet dq-pile" style={{ '--n': n }} />)}
+        {[3, 2, 1].map((n) => <i key={n} className="dq-sheet dq-stock" style={{ '--n': n }}>{n === 1 && <b>DOCX</b>}</i>)}
         {pages.map((page, i) => <Leaf key={page.title} page={page} n={i + 1} />)}
       </div>
     </div>
