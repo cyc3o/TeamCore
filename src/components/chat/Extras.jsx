@@ -39,10 +39,8 @@ const Rows = ({ of, onAsk }) => <div className="ch-rows">{of.map(([ask, Icon, ti
 
 // Its picture and name are not here: they belong to the panel, and travel up into the header when the conversation starts.
 export function Welcome({ gone, onAsk }) {
-  const hour = new Date().getHours()
   return (
     <div className="ch-welcome" data-gone={gone || undefined} inert={gone}>
-      <p>{hour < 5 ? 'Still Up?' : hour < 12 ? 'Good Morning.' : hour < 17 ? 'Good Afternoon.' : 'Good Evening.'} Ask In English Or Hinglish.</p>
       <Rows of={topics.slice(0, 6)} onAsk={onAsk} />
     </div>
   )
