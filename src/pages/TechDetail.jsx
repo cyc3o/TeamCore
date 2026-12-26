@@ -40,12 +40,15 @@ function Top({ g, tool }) {
 // One technology: what we build with it, and where it stands in a product. The rest is said once, on its group's page.
 function Tool({ g, name }) {
   const { slug } = g, { suits, topics, path } = about(slug, name)
+  // Python stands in two groups, with a page in each. Those two pages say which side of it they are about.
+  const twice = techGroups.some((t) => t.slug !== slug && toolsOf(t.slug).some(([n]) => n === name))
+  const side = twice ? ` for ${slug === 'ai' ? 'AI' : g.name.split(' ')[0]}` : ''
   return (
     <>
       <section className="paper block td-build">
         <div className="wrap">
           <div className="split-head small">
-            <div><Eyebrow>WHAT WE BUILD</Eyebrow><h2>What We Build With&nbsp;{name}.</h2>
+            <div><Eyebrow>WHAT WE BUILD</Eyebrow><h2>What We Build With&nbsp;{name}{side}.</h2>
               <p className="td-suits">{suits}</p>
               <a className="read-on" href={`/technologies/${slug}`}>All of {g.name}</a>
             </div>
@@ -56,13 +59,13 @@ function Tool({ g, name }) {
       </section>
       <section className="dark block">
         <div className="wrap">
-          <SplitHead small eyebrow="IN A FINISHED PRODUCT" title={`Where ${name} ${name.endsWith('APIs') ? 'Fit' : 'Fits'} In.`}>
+          <SplitHead small eyebrow="IN A FINISHED PRODUCT" title={`Where ${name} ${name.endsWith('APIs') ? 'Fit' : 'Fits'} In${side}.`}>
             <p>One way to put a product together, from what people see to what keeps it running.</p>
           </SplitHead>
           <Path key={name} group={slug} name={name} path={path} />
         </div>
       </section>
-      <Cta title={`Thinking About ${name}?`} action="Discuss your project" second="Explore all technologies" secondHref="/technologies"
+      <Cta title={`Thinking About ${name}${side}?`} action="Discuss your project" second="Explore all technologies" secondHref="/technologies"
         text="Tell us what it has to do and what you already run. If another tool would serve you better, we will say so." />
     </>
   )
