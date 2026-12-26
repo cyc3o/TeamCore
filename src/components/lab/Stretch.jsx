@@ -27,7 +27,7 @@ export default function Stretch() {
   }
   useEffect(() => {
     let share = 0.8, room = 0
-    const size = new ResizeObserver(() => { if (at.current && room) share = at.current / room; room = most(); at.current = null; set(room * Math.min(1, share)) })
+    const size = new ResizeObserver(() => { if (!stage.current) return; if (at.current && room) share = at.current / room; room = most(); at.current = null; set(room * Math.min(1, share)) })
     size.observe(stage.current)
     return () => size.disconnect()
   }, [])
