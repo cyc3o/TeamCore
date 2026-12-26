@@ -1,1 +1,30 @@
-/* project-manager */
+/* project-manager: the plan as a board of blocks; 1em is a hundredth of 6.2 stage widths */
+.ro-prboard { position:absolute; left:-27em; top:-16em; width:54em; height:33.6em; transform:rotateX(50deg) rotateZ(-20deg); }
+.ro-prslab { position:absolute; inset:0; border-radius:2.4em; background:linear-gradient(135deg,#fff,#f4f9e6); box-shadow:inset 0 0 0 .14em #dcebb4; } .ro-prshade { position:absolute; inset:0; border-radius:2.4em; background:#6d8a2a; transform:translateZ(-1.4em); box-shadow:-2em 4em 5em #405c0866; }
+.ro-prlane { position:absolute; left:1em; right:1em; height:7.2em; border-radius:1.4em; background:#e6f1c9; transform:translateZ(.05em); }
+.ro-prline { position:absolute; left:45.7em; top:0; bottom:0; width:.6em; background:#405c08; transform:translateZ(.1em); }
+.ro-prblock { position:absolute; height:6em; --h:3em; --a:#7ba01f; --b:#5a7a12; --d:#405c08; } .ro-prtest { --a:#a9cb4c; --b:#83a72a; --d:#5f7d16; } .ro-prlast { --a:#40600a; --b:#2f4806; --d:#223503; }
+.ro-prtop { position:absolute; inset:0; display:grid; place-items:center; border-radius:.5em; background:var(--a); color:#fff; transform:translateZ(var(--h)); } .ro-prtest .ro-prtop { color:#1d2b02; } .ro-prtop em { font-size:max(11px,2.1em); }
+.ro-prfront { position:absolute; left:0; right:0; bottom:0; height:var(--h); transform-origin:50% 100%; transform:rotateX(-90deg); background:var(--b); } .ro-prside { position:absolute; right:100%; top:0; bottom:0; width:var(--h); transform-origin:100% 50%; transform:rotateY(90deg); background:var(--d); }
+.ro-prmore { position:absolute; right:0; top:.15em; bottom:.15em; width:7em; --h:2.85em; --a:#ffb020; --b:#d98a00; transform:translateX(6em); }
+.ro-prtest { transform:translateX(-5em); }
+.ro-prsign { position:absolute; left:41em; top:-3em; width:10em; height:4.4em; transform-origin:50% 100%; transform:translateZ(3em) rotateX(-90deg); display:grid; place-items:center; border-radius:1.2em; background:#0b8462; color:#fff; } .ro-prsign > div { position:absolute; inset:0; display:grid; place-items:center; border-radius:inherit; background:#c9333a; opacity:0; transform:translateZ(.1em); }
+.ro-prmore { animation:ro-prmore 12s .8s cubic-bezier(.4,0,.3,1) infinite backwards; } .ro-prtest { animation:ro-prtest 12s .8s cubic-bezier(.4,0,.3,1) infinite backwards; } .ro-prlast { animation:ro-prlast 12s .8s cubic-bezier(.4,0,.3,1) infinite backwards; } .ro-prsign > div { animation:ro-prrisk 12s .8s infinite backwards; }
+@keyframes ro-prmore { 0%,12%,97%,100% { transform:none; } 24%,91% { transform:translateX(6em); } }
+@keyframes ro-prtest { 0%,12%,100% { transform:none; } 24%,38% { transform:translateX(6em); } 43% { transform:translate3d(6em,0,6em); } 53% { transform:translate3d(-5em,0,6em); } 58%,91% { transform:translateX(-5em); } 97% { transform:none; } }
+@keyframes ro-prlast { 0%,12%,68%,100% { transform:none; } 24%,59% { transform:translateX(6em); } }
+@keyframes ro-prrisk { 0%,21%,68%,100% { opacity:0; } 24%,65% { opacity:1; } }
+.ro-page .ink-box { fill:#1d2b02; }
+
+/* its turn on the payment screen: three columns, four parts */
+.ro-prcol { position:absolute; top:3.4em; width:18.4em; } .ro-prcol:nth-child(1) { left:2.2em; } .ro-prcol:nth-child(2) { left:22.8em; } .ro-prcol:nth-child(3) { left:43.4em; } .ro-prcol b { display:block; height:2em; padding-left:.4em; font-size:max(11px,1.5em); line-height:1.4; } .ro-prcol i { position:absolute; top:3.4em; left:0; right:0; height:34em; border-radius:2.2em; background:#ffffff8c; } .ro-prdone i { background:#fff; box-shadow:0 0 0 .25em var(--c),0 2em 3em -1.6em var(--deep); }
+.ro-prcard { position:absolute; left:3.9em; } .ro-prcard .cr-mark { position:absolute; right:-.8em; top:-.8em; font-size:.9em; }
+.ro-prk0 { top:8.6em; } .ro-prk1 { top:14.8em; } .ro-prk2 { top:22.4em; } .ro-prk3 { top:34em; } .ro-prcard .cr-row { background:color-mix(in srgb,var(--p) 70%,#fff); box-shadow:0 .9em 1.4em -.9em color-mix(in srgb,var(--deep) 70%,#0000); } .ro-prcard .cr-send { background:linear-gradient(var(--c),var(--deep)); }
+.ro-prk0,.ro-prk1 { transform:translateX(41.2em); } .ro-prk2 { transform:translateX(20.6em); } .ro-prk2 .cr-mark,.ro-prk3 .cr-mark { transform:scale(0); }
+.ro-prcard { animation-duration:12s; animation-delay:.5s; animation-timing-function:cubic-bezier(.5,0,.2,1); animation-iteration-count:infinite; animation-fill-mode:backwards; } .ro-prk0 { animation-name:ro-prk0; } .ro-prk1 { animation-name:ro-prk1; } .ro-prk2 { animation-name:ro-prk2; } .ro-prk3 { animation-name:ro-prk3; }
+.ro-prcard .cr-mark { animation-duration:12s; animation-delay:.5s; animation-iteration-count:infinite; animation-fill-mode:backwards; } .ro-prk0 .cr-mark { animation-name:ro-prm0; } .ro-prk1 .cr-mark { animation-name:ro-prm1; } .ro-prk2 .cr-mark { animation-name:ro-prm2; } .ro-prk3 .cr-mark { animation-name:ro-prm3; }
+@keyframes ro-prk0 { 0%,3%,100% { transform:none; } 9%,17% { transform:translateX(20.6em); } 23%,94% { transform:translateX(41.2em); } }
+@keyframes ro-prk1 { 0%,17%,100% { transform:none; } 23%,33% { transform:translateX(20.6em); } 39%,94% { transform:translateX(41.2em); } }
+@keyframes ro-prk2 { 0%,33%,100% { transform:none; } 39%,49% { transform:translateX(20.6em); } 55%,94% { transform:translateX(41.2em); } }
+@keyframes ro-prk3 { 0%,49%,100% { transform:none; } 55%,65% { transform:translateX(20.6em); } 71%,94% { transform:translateX(41.2em); } }
+@keyframes ro-prm0 { 0%,23%,97%,100% { transform:scale(0); } 27%,93% { transform:none; } } @keyframes ro-prm1 { 0%,39%,97%,100% { transform:scale(0); } 43%,93% { transform:none; } } @keyframes ro-prm2 { 0%,55%,97%,100% { transform:scale(0); } 59%,93% { transform:none; } } @keyframes ro-prm3 { 0%,71%,97%,100% { transform:scale(0); } 75%,93% { transform:none; } }
