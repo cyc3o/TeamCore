@@ -10,13 +10,13 @@
 .vh-new { --c:#a85a00; --e:#ffd89c; transform:translate(calc(var(--u) * 393.2),calc(var(--u) * 429.8)); } .vh-new2 { transform:translate(calc(var(--u) * 505.8),calc(var(--u) * 301.3)); }
 .vh-lane0[style*="turn: 0"],.vh-lane0[style*="turn:0"] { transform:translate(calc(var(--u) * 185.7),calc(var(--u) * 333.5)); }
 .vh-lane0[style*="turn: 3"],.vh-lane0[style*="turn:3"] { transform:translate(calc(var(--u) * 381),calc(var(--u) * 235.8)); }
-
+.vh-lane0[style*="turn: 5"],.vh-lane0[style*="turn:5"] { opacity:0; }
 .vh-lane1[style*="turn: 1"],.vh-lane1[style*="turn:1"] { transform:translate(calc(var(--u) * 292.4),calc(var(--u) * 322.8)); }
 .vh-lane1[style*="turn: 4"],.vh-lane1[style*="turn:4"] { transform:translate(calc(var(--u) * 487.8),calc(var(--u) * 225.1)); }
 .vh-lane1[style*="turn: 6"],.vh-lane1[style*="turn:6"] { transform:translate(calc(var(--u) * 97),calc(var(--u) * 420.4)); }
 .vh-lane2[style*="turn: 0"],.vh-lane2[style*="turn:0"] { transform:translate(calc(var(--u) * 268.9),calc(var(--u) * 377.2)); }
 .vh-lane2[style*="turn: 2"],.vh-lane2[style*="turn:2"] { transform:translate(calc(var(--u) * 399.1),calc(var(--u) * 312)); }
-
+.vh-lane2[style*="turn: 5"],.vh-lane2[style*="turn:5"] { opacity:0; }
 .vh-post { position:absolute; left:calc(var(--u) * 389); top:calc(var(--u) * 262); width:calc(var(--u) * 9); height:calc(var(--u) * 150); border-radius:0 0 calc(var(--u) * 5) calc(var(--u) * 5); background:linear-gradient(90deg,#ffc04d,#c06a00); transform-origin:50% 100%; }
 
 .vh-air { position:absolute; left:0; top:0; width:calc(var(--u) * 444); height:calc(var(--u) * 266); transform-style:preserve-3d; transform:translate(calc(var(--tx) * calc(var(--u) * 6)),calc(var(--ty) * calc(var(--u) * 5))) rotateX(calc(3deg - var(--ty) * 4deg)) rotateY(calc(9deg + var(--tx) * 6deg)); }
