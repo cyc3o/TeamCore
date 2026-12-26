@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react'
 import { Armchair, Blueprint, BookOpenText, Desktop, FilmReel, FilmSlate, Flask, GameController, Globe, GraduationCap, MagnifyingGlass, Signature, TerminalWindow, Translate } from '@phosphor-icons/react'
-import { a } from '../../data.js'
 import { Eyebrow } from '../../components/ui.jsx'
 import { useSeen } from '../../components/useSeen.js'
+import { useArt } from './useArt.jsx'
 
 const icons = {
   docqora: [GraduationCap, Signature, Translate],
@@ -12,31 +12,37 @@ const icons = {
   texelvane: [GameController, Armchair, TerminalWindow],
 }
 
-// Each kind of work is dropped onto the app, the way a file is opened with it.
+// Three sheets in a pile, one for each kind of work. The chosen one comes to the front and its drawing plays.
+// They take turns by themselves until the visitor chooses.
 export default function Uses({ slug, title, uses }) {
   const box = useRef(null)
   const seen = useSeen(box, 0.3)
   const [now, setNow] = useState(0)
-  const [turn, setTurn] = useState(0)
-  const pick = (i) => { setNow(i); setTurn(turn + 1) }
+  const [plays, setPlays] = useState([0, 0, 0])
+  const [chosen, setChosen] = useState(false)
+  const show = (i) => { setNow(i); setPlays(plays.map((n, k) => (k === i ? n + 1 : n))) }
+  const pick = (i) => { setChosen(true); show(i) }
+  const count = uses.length
   return (
     <div ref={box} className={seen ? 'pd-uses on' : 'pd-uses'}>
-      <div className="pd-drop" aria-hidden="true">
-        <div className="pd-hand">
-          {icons[slug].map((Icon, i) => (
-            <span key={i} style={{ '--n': i - 1 }}>
-              <i key={i === now ? turn : 'rest'} className={i === now ? 'now' : ''} onAnimationEnd={(e) => e.animationName === 'pd-drop' && pick((now + 1) % uses.length)}><Icon size={52} weight="duotone" /></i>
-            </span>
-          ))}
-        </div>
-        <div className="pd-dock"><img key={`app${turn}`} src={a(`app-${slug}.webp`)} width="192" height="192" alt="" /></div>
+      <div className="pd-pile" aria-hidden="true">
+        {uses.map(([name], i) => (
+          <div key={name} className={i === now ? 'pd-sheet now' : 'pd-sheet'} style={{ '--d': (i - now + count) % count }} onClick={() => pick(i)}>
+            <svg key={plays[i]} className={plays[i] ? 'up' : undefined} viewBox="0 0 560 400">{useArt[slug][i]}</svg>
+          </div>
+        ))}
       </div>
-      <div>
+      <div className="pd-uses-text">
         <Eyebrow>WHERE IT HELPS</Eyebrow><h2>{title}</h2>
-        <ul>
+        <ul style={{ '--now': now }}>
           {uses.map(([name, text], i) => {
-            const Icon = icons[slug][i]
-            return <li key={name} className={i === now ? 'on' : ''}><Icon size={30} weight="duotone" /><div><h3><button aria-pressed={i === now} onClick={() => pick(i)}>{name}</button></h3><p>{text}</p></div></li>
+            const Icon = icons[slug][i], on = i === now
+            return (
+              <li key={name} className={on ? 'on' : ''}>
+                <Icon size={30} weight="duotone" /><div><h3><button aria-pressed={on} onClick={() => pick(i)}>{name}</button></h3><p>{text}</p></div>
+                {on && !chosen && <i className="pd-turn" aria-hidden="true" onAnimationEnd={() => show((now + 1) % count)} />}
+              </li>
+            )
           })}
         </ul>
       </div>

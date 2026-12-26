@@ -24,7 +24,7 @@ export default function ProductDetail({ slug }) {
       <main key={slug} className={`pd-page pd-${slug}`}>
         <section className="paper block pd-open"><div className="wrap"><About slug={slug} page={d} /></div></section>
 
-        <section className="paper block joined">
+        <section className="block pd-ground">
           <div className="wrap">
             <SplitHead eyebrow="CAPABILITIES" title={d.capsTitle} />
             <Capabilities slug={slug} caps={d.caps} />
@@ -43,7 +43,7 @@ export default function ProductDetail({ slug }) {
 
         <section className="paper block"><div className="wrap"><Uses slug={slug} title={d.usesTitle} uses={d.uses} /></div></section>
 
-        <section className="dark block" id="downloads">
+        <section className="block pd-ground pd-last" id="downloads">
           <div className="wrap">
             <SplitHead eyebrow="PLATFORM DOWNLOADS" title="Choose Your Platform.">
               <p>Pick Your System And The Download Starts Right Here.</p>

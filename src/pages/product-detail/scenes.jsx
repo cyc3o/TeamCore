@@ -284,9 +284,10 @@ const mixing = (
 // Wide frames go in, the codec works, small ones come out.
 const codecs = (
   <>
-    <clipPath id="pd-in"><rect x="0" y="60" width="200" height="160" /></clipPath><clipPath id="pd-out"><rect x="290" y="60" width="190" height="160" /></clipPath><clipPath id="pd-name"><rect x="172" y="114" width="136" height="52" /></clipPath>
+    <clipPath id="pd-in"><rect x="0" y="60" width="200" height="160" /></clipPath><clipPath id="pd-out"><rect x="290" y="60" width="152" height="160" /></clipPath><clipPath id="pd-name"><rect x="172" y="114" width="136" height="52" /></clipPath>
     <g clipPath="url(#pd-in)"><g className="pd-belt" style={{ '--x': '92px' }}>{[-60, 32, 124].map((x) => <g key={x}><rect x={x} y="92" width="82" height="96" rx="12" fill="#f1f1f3" /><path d={`M${x + 10} 170v-14l22-24 18 18 10-9 12 13v16z`} fill="#8d92a0" /><circle cx={x + 58} cy="116" r="8" fill={A} /></g>)}</g></g>
     <g clipPath="url(#pd-out)"><g className="pd-belt" style={{ '--x': '38px' }}>{[0, 1, 2, 3, 4, 5].map((i) => <g key={i}><rect x={258 + i * 38} y="118" width="30" height="44" rx="8" fill={A} /><rect x={266 + i * 38} y="132" width="14" height="4" rx="2" fill="#fff" /><rect x={266 + i * 38} y="142" width="9" height="4" rx="2" fill="#ffffffa6" /></g>)}</g></g>
+    <rect x="434" y="96" width="16" height="88" rx="8" fill="var(--pd-deep)" />
     <rect x="162" y="60" width="156" height="160" rx="30" fill="#fff" /><rect x="172" y="114" width="136" height="52" rx="16" fill="var(--pd-deep)" />
     <path d="M200 60v-16M227 60v-16M253 60v-16M280 60v-16M200 236v-16M227 236v-16M253 236v-16M280 236v-16" stroke="#a8756d" strokeWidth="7" strokeLinecap="round" />
     <g clipPath="url(#pd-name)"><Roll className="pd-roll4" words={['H.264', 'HEVC', 'ProRes', 'AAC']} x={240} y={149} step={60} size={26} fill="#fff" /></g>
