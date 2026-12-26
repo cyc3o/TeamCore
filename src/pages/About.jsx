@@ -60,7 +60,7 @@ export default function About() {
             <h2>Different Minds. One Standard.</h2>
             <p className="people-lead">Behind every great solution is a team of people who care about getting it right.</p>
             <p className="people-text">Our people bring together diverse perspectives, specialised expertise and a shared passion for building meaningful digital experiences. The best work happens when talented people collaborate, challenge ideas and grow together.</p>
-            <Button href="/careers" variant="light">Meet The Team</Button>
+            <Button href="/careers" variant="light">See Open Roles</Button>
           </div>
           <img src="/assets/pages/about-team.webp" alt="" loading="lazy" />
         </section>

@@ -118,7 +118,7 @@ export const serviceDetails = {
       eyebrow: 'WEB3 & BLOCKCHAIN',
       scene: 'sign',
       point: 'Safe contracts, and screens that explain themselves.',
-      title: 'Build the Next Generation of Digital Products.',
+      title: 'Agreements That Run on Their Own.',
       body: [
         'Web3 products live or die on two things: whether the contract is safe, and whether an ordinary person can use the thing without fear.',
         'We build for both. Contracts are written to be read, tested and reviewed. The interface around them explains what is about to happen before a signature is asked for.',

@@ -47,7 +47,7 @@ export default function Industries() {
         </section>
 
         <Cta title="Know Your Industry. Ready to Rethink What's Possible?" action="Discuss your industry" second="Explore our services" secondHref="/services"
-          text="Bring us the challenge, context and ambition. We'll help turn them into technology that works." />
+          text="Tell us how your industry really works, including the awkward parts. We'll start the software there." />
       </main>
       <Footer />
     </>

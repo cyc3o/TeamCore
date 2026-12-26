@@ -151,3 +151,16 @@
 @media (prefers-reduced-motion:reduce) {
   .sd-page *,.sd-page *::after { animation:none !important; transition:none !important; } .sd-page :is(.sd-mask > span,.sd-fig,.sd-gains li,.sd-tools i) { transform:none !important; opacity:1 !important; } .sd-screen .sd-out,.sd-hold { display:none; }
 }
+
+/* A hand of staff badges, on the page about hiring engineers (prefix jn-) */
+.jn { text-align:center; } .jn h2 { font-size:clamp(30px,3.6vw,52px); line-height:1.16; } .jn > p { margin-top:14px; font-size:19px; line-height:28px; color:var(--muted); }
+.jn-hand { position:relative; height:400px; margin:36px 0 28px; } .jn-hand li { position:absolute; left:50%; top:44px; width:136px; height:226px; margin-left:-68px; transform:translateY(60px); transform-origin:50% 100%; transition:transform .9s cubic-bezier(.2,1.1,.3,1); }
+.jn-dealt li { transform:translate(calc(var(--at) * min(9.2vw,132px)),calc(var(--far) * var(--far) * 5px)) rotate(calc(var(--at) * 3.4deg)); }
+.jn-hand a { position:relative; display:flex; flex-direction:column; align-items:center; height:100%; padding:38px 10px 16px; border-radius:22px; background:linear-gradient(165deg,#fff,var(--p) 85%); box-shadow:inset 0 0 0 1px #fff,0 2px 4px #09143c14,0 24px 40px -20px color-mix(in srgb,var(--c) 60%,transparent); transition:transform .5s var(--spring); }
+.jn-hand a > i { position:absolute; top:16px; width:44px; height:9px; border-radius:5px; background:color-mix(in srgb,var(--c) 24%,#fff); box-shadow:inset 0 1px 2px #09143c40; } .jn-hand svg { width:92px; height:92px; }
+.jn-hand b { margin-top:auto; font-size:15px; line-height:19px; font-weight:600; letter-spacing:-.02em; color:var(--ink); text-wrap:balance; } .jn-hand small { margin-top:6px; font-size:13px; line-height:18px; font-weight:600; color:var(--deep); }
+.jn-hand li:hover,.jn-hand li:focus-within { z-index:2; } .jn-hand a:focus-visible { outline:3px solid var(--c); outline-offset:3px; } @media (hover:hover) { .jn-hand a:hover { transform:translateY(-26px); } } .jn-hand a:focus-visible { transform:translateY(-26px); }
+@media (max-width:760px) {
+  .jn-hand { display:flex; gap:12px; height:auto; margin:28px -24px 24px; padding:10px 24px 34px; overflow-x:auto; scroll-snap-type:x proximity; scroll-padding-left:24px; scrollbar-width:none; } .jn-hand li { position:static; flex:none; margin:0; transform:none; scroll-snap-align:start; }
+}
+@media (prefers-reduced-motion:reduce) { .jn-hand :is(li,a) { transition:none; } }

@@ -1,7 +1,6 @@
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
 import { Footer } from '../sections/Bottom.jsx'
-import { Work } from '../sections/Top.jsx'
 import { SplitHead } from './parts.jsx'
 import TechnologiesFoundation from './technologies/TechnologiesFoundation.jsx'
 import TechnologiesStack from './technologies/TechnologiesStack.jsx'
@@ -49,7 +48,6 @@ export default function Technologies() {
           </div>
         </section>
 
-        <Work />
         <Cta title="Have a Technology Challenge to Solve?" action="Start a conversation" second="Contact our team" secondHref="/contact"
           text="Let's identify the right tools, architecture and expertise to bring your next idea to life." />
       </main>

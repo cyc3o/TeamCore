@@ -1,12 +1,11 @@
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
 import Foundations from '../components/Foundations.jsx'
-import { Services as ServiceGrid } from '../sections/Top.jsx'
-import { Process } from '../sections/Middle.jsx'
 import { Footer } from '../sections/Bottom.jsx'
 import { difference } from '../pagedata.js'
 import { SplitHead } from './parts.jsx'
 import GrowthSteps from './services/GrowthSteps.jsx'
+import ServiceShelf from './services/ServiceShelf.jsx'
 import BuildBoard from './services/BuildBoard.jsx'
 import './services/services.css'
 
@@ -24,7 +23,14 @@ export default function Services() {
           </div>
         </section>
 
-        <ServiceGrid eyebrow="OUR SERVICES" title={<>What We Bring to<br />the Table.</>}>End-to-end digital expertise, brought together around your goals.</ServiceGrid>
+        <section className="cream block" id="services">
+          <div className="wrap">
+            <SplitHead eyebrow="OUR SERVICES" title="What We Bring to the Table.">
+              <p>End-to-end digital expertise, brought together around your goals.</p>
+            </SplitHead>
+            <div className="bk-wrap"><ServiceShelf /></div>
+          </div>
+        </section>
 
         <section className="dark block sv-difference">
           <div className="wrap">
@@ -34,8 +40,6 @@ export default function Services() {
             <BuildBoard items={difference} />
           </div>
         </section>
-
-        <Process />
 
         <section className="paper block">
           <div className="wrap">

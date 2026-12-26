@@ -20,8 +20,8 @@ const figures = {
   },
   // The front card makes way for the next one; the lock closes over what is inside.
   sign: {
-    Next: <><R at={[42, 20, 46, 30, 8]} f={3} /><R at={[34, 15, 46, 34, 9]} f={1} /><R at={[42, 24, 22, 5, 2.5]} /><g className="sd-m sd-m-away"><R at={[26, 10, 46, 38, 10]} /><R at={[34, 20, 26, 5, 2.5]} f={3} /><R at={[34, 30, 16, 5, 2.5]} f={3} /></g></>,
-    'Products.': <><path className="sd-fl sd-m sd-m-shut" d="M45 34V22a11 11 0 0 1 22 0v12" /><R at={[37, 30, 38, 27, 8]} /><R at={[53, 38, 6, 11, 3]} f={1} /></>,
+    Agreements: <><R at={[42, 20, 46, 30, 8]} f={3} /><R at={[34, 15, 46, 34, 9]} f={1} /><R at={[42, 24, 22, 5, 2.5]} /><g className="sd-m sd-m-away"><R at={[26, 10, 46, 38, 10]} /><R at={[34, 20, 26, 5, 2.5]} f={3} /><R at={[34, 30, 16, 5, 2.5]} f={3} /></g></>,
+    'Own.': <><path className="sd-fl sd-m sd-m-shut" d="M45 34V22a11 11 0 0 1 22 0v12" /><R at={[37, 30, 38, 27, 8]} /><R at={[53, 38, 6, 11, 3]} f={1} /></>,
   },
   // The page is there at once; every day after, it still is.
   uptime: {

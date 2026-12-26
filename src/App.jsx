@@ -30,6 +30,7 @@ const pages = [
 
 export default function App() {
   const path = useRoute()
+  useEffect(() => { if (path === '/') document.title = 'Ryvont — We Build Software That Earns Its Place' }, [path])
   // A link to a section waits for its page to arrive, then goes to it.
   useEffect(() => {
     if (!location.hash) { scrollTo({ top: 0 }); return }

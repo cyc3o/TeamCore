@@ -26,6 +26,10 @@ for (const [key, title, text] of services) {
   const d = serviceDetails[slug(title)]
   learn('service', title, alias[key], text, d && `That covers ${list(d.capabilities.slice(0, 4).map(([n]) => n))}.`, [title, `/services/${slug(title)}`])
 }
+for (const title of ['Software Development Outsourcing', 'Platform Modernization']) {
+  const d = serviceDetails[slug(title)]
+  learn('service', title, title === 'Platform Modernization' ? 'legacy old system upgrade migration' : 'outsource whole project end to end', d.lead, `That covers ${list(d.capabilities.slice(0, 4).map(([n]) => n))}.`, [title, `/services/${slug(title)}`])
+}
 for (const w of work) {
   const p = productPages[w.slug], on = files[w.slug] && [...new Set(files[w.slug].files.map((f) => systems[f.os]))]
   learn('product', w.title, `${w.slug} ${w.title.replace('-', '')} ${w.line}`, `${w.title}: ${w.text}`, p && `${p.body} ${p.note || ''}`, [w.title, `/products/${w.slug}`], { on, status: w.status })
@@ -103,7 +107,7 @@ export function createMind() {
     [/\b(how long|how much time|timeline|deadline|duration|how fast|how soon|kitna time|kitne din|kitna samay|kab tak)\b/, () => ({ mood: 'calm', say: [t('A focused first release usually takes a few months.', 'Pehla focused release aam taur par kuch mahine leta hai.'), t('Milestones are agreed before work starts, so you can hold the team to them.', 'Kaam shuru hone se pehle milestones tay ho jaate hain, taaki aap hisaab rakh sakein.')], chips: [start(), t('What Does It Cost?', 'Kitna Kharcha Aayega?')] })],
     [/\b(email|e-mail|contact|call you|phone number|reach you|talk to (a |an )?(human|person|someone|people)|real person|number do|sampark|baat karni)\b/, () => ({ mood: 'happy', say: [t('The best way is info@ryvont.com. A senior engineer reads every message and replies within one business day.', 'Sabse accha tareeka hai info@ryvont.com. Har message ek senior engineer padhta hai aur ek business day mein jawab deta hai.'), t('Or tell me your idea and I’ll pass it on for you.', 'Ya mujhe apna idea bataiye, main aage pahuncha dunga.')], card: mail, chips: [start()] })],
     [/\b(where are you|location|based|office|address|which country|kahan ho|kahan hai|kidhar)\b/, () => ({ mood: 'calm', say: [t('Ryvont works with businesses in the USA and beyond.', 'Ryvont USA aur uske bahar ke businesses ke saath kaam karta hai.'), t('I don’t have a street address to give you, but the team can answer that by email.', 'Office ka poora pata mere paas nahi hai, par team email par bata degi.')], card: mail })],
-    [/\b(job|jobs|career|careers|vacancy|hiring|apply|internship|resume|cv|naukri|join your team|openings?)\b/, () => ({ mood: 'happy', say: [t(`Thinking of joining? The roles on our careers page are ${list(roles.map((r) => r.title))}.`, `Team join karni hai? Careers page par ye roles hain: ${list(roles.map((r) => r.title), 'aur')}.`)], card: ['See Careers', '/careers'] })],
+    [/\b(job|jobs|career|careers|vacancy|hiring|apply|internship|resume|cv|naukri|join your team|openings?)\b/, () => ({ mood: 'happy', say: [t(`We are hiring! The open roles are ${list(roles.map((r) => r.title))}. You can apply on each role’s page.`, `Haan, hum hire kar rahe hain! Ye roles khule hain: ${list(roles.map((r) => r.title), 'aur')}. Har role ke page par apply kar sakte hain.`)], card: ['See Careers', '/careers'] })],
     [/\b(download|downloads|install|installer|windows|mac|macos|linux|setup file)\b/, (q) => {
       const p = recall(q, ['product']), one = p?.sure > 0.35 ? p : topic?.kind === 'product' ? topic : null
       if (one?.on) return { mood: 'happy', say: [t(`${one.name} is ready for ${list(one.on)}.`, `${one.name} ${list(one.on, 'aur')} ke liye taiyaar hai.`), one.status === 'Released' ? t('Pick your system on the downloads page.', 'Downloads page par apna system chun lijiye.') : t(`A heads-up: its status is still “${one.status}”.`, `Ek baat: iska status abhi “${one.status}” hai.`)], card: ['Go To Downloads', '/downloads'], topic: one }
@@ -177,7 +181,7 @@ export function createMind() {
       topic = hit; missed = 0
       const lead = turn % 2 && !/^Yes/.test(hit.say) ? pick('open', openers[tongue]) : ''
       const say = hit.kind === 'service' ? [`${lead} ${t(`${hit.name} is one of the things we do.`, `${hit.name}? Haan, ye hum karte hain.`)}`.trim(), hit.say]
-        : hit.kind === 'role' ? [t(`${hit.name} is one of the roles on our careers page.`, `${hit.name} hamare careers page ka ek role hai.`), hit.say]
+        : hit.kind === 'role' ? [t(`${hit.name} is an open role. You can apply on its page.`, `${hit.name} ka role abhi khula hai. Uske page par apply kar sakte hain.`), hit.say]
         : hit.kind === 'product' ? [`${lead} ${hit.say}`.trim(), t(`Its status right now: ${hit.status}.`, `Abhi iska status hai: ${hit.status}.`)]
         : [`${lead} ${hit.say}`.trim()]
       return { mood: hit.kind === 'product' ? 'wow' : 'happy', say, card: hit.link, chips: hit.kind === 'product' ? [t(`Download ${hit.name}`, `Download ${hit.name}`), t('Tell Me More', 'Aur Batao')] : hit.more ? [t('Tell Me More', 'Aur Batao'), start()] : [start()] }
