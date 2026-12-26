@@ -2,9 +2,12 @@ import { useRef } from 'react'
 import { BookOpenText, Coins, Compass, Eyeglasses, Fingerprint, Gauge, GitBranch, HandTap, Key, Layout, Lightning, Medal, PlugsConnected, Pulse, PuzzlePiece, Ruler, SealCheck, ShieldCheck, SlidersHorizontal, Stack, TrendUp, UserCheck, UsersThree, WifiSlash } from '@phosphor-icons/react'
 import { Eyebrow } from '../../components/ui.jsx'
 import { useSeen } from '../../components/useSeen.js'
+import { icons as outsourcing } from './more/Outsourcing.jsx'
+import { icons as modernization } from './more/Modernization.jsx'
 
 // The names pagedata.js uses beside each advantage.
 const icons = {
+  ...outsourcing, ...modernization,
   piece: PuzzlePiece, rise: TrendUp, plug: PlugsConnected, sliders: SlidersHorizontal,
   sources: BookOpenText, person: UserCheck, ruler: Ruler, coins: Coins,
   shield: ShieldCheck, glasses: Eyeglasses, tap: HandTap, compass: Compass,

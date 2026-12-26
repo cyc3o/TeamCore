@@ -5,8 +5,7 @@ import TechStage from './TechStage.jsx'
 import { slug } from '../data.js'
 import { tech, toolHref } from '../techs.js'
 
-// Outsourcing is sold under the dedicated-team page.
-const serviceHref = (title) => `/services/${title === 'Software Development Outsourcing' ? 'hire-software-developers' : slug(title)}`
+const serviceHref = (title) => `/services/${slug(title)}`
 
 const services = [
   [Sparkles, 'AI-Powered Software Solutions', 'Machine learning, automation and LLM-powered products.'],

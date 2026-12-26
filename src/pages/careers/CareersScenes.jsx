@@ -1,14 +1,10 @@
+import { Amount, Bars, Fee, Go, Mark, To } from './actKit.jsx'
+import { more } from '../role/more/index.js'
 // One payment screen in four pairs of hands. Every drawing is 64 by 44 em and rests on a finished picture.
 import { Check, X } from '../../icons.js'
 
-const Bars = ({ w }) => <span className="cr-bars">{w.map((n, i) => <i key={i} style={{ width: `${n}em` }} />)}</span>
-const To = () => <div className="cr-row cr-to"><i className="cr-who" /><Bars w={[7, 4.6]} /></div>
-const Amount = () => <div className="cr-row cr-amount"><i className="cr-coin" /><Bars w={[8]} /></div>
-const Fee = () => <div className="cr-row cr-fee"><em>Fee</em><Bars w={[4]} /></div>
-const Go = ({ children }) => <div className="cr-row cr-send"><em>{children}</em></div>
-const Mark = ({ bad }) => <span className={bad ? 'cr-mark cr-bad' : 'cr-mark'}>{bad ? <X weight="bold" /> : <Check weight="bold" />}</span>
-
 const scenes = {
+  ...more('act'),
   // The camera walks the flow from the first screen to the last, then steps back.
   'product-designer': (
     <div className="cr-walk">

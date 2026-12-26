@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Article, Briefcase, Building2, ChevronRight, Cpu, Download, FileText, House, Info, LayoutGrid, LifeBuoy, Mail, Telescope, Users } from '../icons.js'
 import './crumb.css'
 
@@ -5,6 +6,8 @@ const icons = { 'About Us': Info, Products: LayoutGrid, Services: Briefcase, Tec
 
 // Where the visitor is: a glass key home, the section's own app icon, then the page. trail holds [label, address] pairs.
 export default function Crumb({ trail, here }) {
+  // The browser's tab says which page this is.
+  useEffect(() => { document.title = `${[here, ...trail.slice(1).map(([label]) => label).reverse()].join(' · ')} — Ryvont` }, [here])
   const steps = [...trail, [here]], Icon = icons[steps[0][0]]
   return (
     <nav className="crumb" aria-label="Breadcrumb">

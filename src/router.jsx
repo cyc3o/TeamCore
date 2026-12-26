@@ -5,7 +5,8 @@ const subs = new Set()
 const tell = () => subs.forEach((f) => f(location.pathname))
 
 export function go(to) {
-  if (to === location.pathname + location.hash) return
+  // The page you are already on: a click still answers, by going back to its top.
+  if (to === location.pathname + location.hash) { if (!location.hash) scrollTo({ top: 0, behavior: 'smooth' }); return }
   history.pushState(null, '', to)
   tell()
 }

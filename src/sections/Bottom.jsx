@@ -7,7 +7,7 @@ import { a, footer, slug } from '../data.js'
 const footerHref = (label) => ({
   'About Us': '/about', Services: '/services', Technologies: '/technologies', Industries: '/industries',
   'Case Studies': '/products', Insights: '/blog', FAQ: '/faq', Career: '/careers', Downloads: '/downloads',
-}[label] || `/services/${slug(label.replace('Digital Product Engineering', 'Custom Software Development').replace('AI Product Development', 'AI-Powered Software Solutions').replace('Platform Modernization', 'Custom Software Development').replace('Dedicated Product Teams', 'Hire Software Developers'))}`)
+}[label] || `/services/${slug(label.replace('Digital Product Engineering', 'Custom Software Development').replace('AI Product Development', 'AI-Powered Software Solutions').replace('Dedicated Product Teams', 'Hire Software Developers'))}`)
 import { Button, Eyebrow, Logo } from '../components/ui.jsx'
 import FaqChat from '../components/FaqChat.jsx'
 import QuoteArc from '../components/QuoteArc.jsx'

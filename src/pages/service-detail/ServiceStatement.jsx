@@ -1,12 +1,13 @@
 import { useRef } from 'react'
 import { Eyebrow } from '../../components/ui.jsx'
 import { useSeen } from '../../components/useSeen.js'
-
-// Fills: 1 the service's colour, 2 white, 3 the shade between.
-const R = ({ at: [x, y, width, height, rx = 4], f = 2, m, d }) => <rect {...{ x, y, width, height, rx }} className={`sd-f${f} ${m ? `sd-m sd-m-${m}` : ''}`} style={d === undefined ? undefined : { '--d': `${d}s` }} />
+import { R } from './figureKit.jsx'
+import { figures as outsourcing } from './more/Outsourcing.jsx'
+import { figures as modernization } from './more/Modernization.jsx'
 
 // Small pictures that stand between the words of the opening line. Each is named after the word it follows, and acts that word out on a 112 x 64 stage.
 const figures = {
+  ...outsourcing, ...modernization,
   // One tile among equals has a mark of its own; the software made for it carries the same mark.
   fit: {
     'Unique.': <>{[8, 78].map((x) => <R key={x} at={[x, 19, 26, 26, 8]} />)}<R at={[43, 19, 26, 26, 8]} f={1} m="turn" /></>,

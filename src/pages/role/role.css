@@ -2,6 +2,11 @@
 [data-role] { --c:#2f66f6; --s:#b4c8ff; --p:#e6edff; --deep:#1d47c4; }
 [data-role=blockchain-engineer] { --c:#6d4aff; --s:#c8bbff; --p:#ede8ff; --deep:#4a2bd0; }
 [data-role=product-designer] { --c:#d63764; --s:#ffbccb; --p:#ffe9ee; --deep:#b32450; }
+[data-role=backend-engineer] { --c:#0c7c8c; --s:#a0dce4; --p:#dcf4f7; --deep:#075e6b; }
+[data-role=mobile-engineer] { --c:#cf4f16; --s:#ffc4a5; --p:#ffece1; --deep:#a83c0c; }
+[data-role=ai-engineer] { --c:#a82bb8; --s:#ecb9f3; --p:#fae8fd; --deep:#861c94; }
+[data-role=devops-engineer] { --c:#3e4f8f; --s:#bcc7ee; --p:#e8ecfa; --deep:#2b3970; }
+[data-role=project-manager] { --c:#55780f; --s:#cfe39b; --p:#f0f7dd; --deep:#405c08; }
 [data-role=quality-engineer] { --c:#0b8462; --s:#a3dfca; --p:#dff5ec; --deep:#086b4e; }
 
 .ro-page.block { overflow:visible; padding:96px 0 120px; }

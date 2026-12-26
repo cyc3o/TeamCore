@@ -1,3 +1,5 @@
+import { more } from './more/index.js'
+
 // The tool of each role, cut into five pieces: one for every line of "bring" and "nice to have".
 const w = 24.2, h = 14
 const cube = (x, y) => (
@@ -8,6 +10,7 @@ const cube = (x, y) => (
 const box = (x, y, width, height, cls, rx = 8) => <rect className={cls} {...{ x, y, width, height, rx }} />
 
 const pieces = {
+  ...more('emblem'),
   // blocks, stacked
   'blockchain-engineer': [cube(80 - w, 104), cube(80 + w, 104), cube(80, 118), cube(80, 62), cube(80, 34)].map((c, i) => [c, [[-14, 8], [14, 8], [0, 14], [0, -12], [0, -16]][i]]),
   // a page, part by part

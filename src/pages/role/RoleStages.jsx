@@ -1,5 +1,6 @@
 import { Check } from '../../icons.js'
 import { useStage } from '../careers/useStage.js'
+import { more } from './more/index.js'
 
 const Ok = () => <span className="ro-ok"><Check weight="bold" /></span>
 const at = (k) => ({ '--pop': `ro-fpop${k}` })
@@ -98,7 +99,7 @@ const Quality = () => (
   </>
 )
 
-const stages = { 'blockchain-engineer': [Blockchain, 'ro-c'], 'frontend-engineer': [Frontend, 'ro-f'], 'product-designer': [Designer, 'ro-d'], 'quality-engineer': [Quality, 'ro-q'] }
+const stages = { ...more('stage'), 'blockchain-engineer': [Blockchain, 'ro-c'], 'frontend-engineer': [Frontend, 'ro-f'], 'product-designer': [Designer, 'ro-d'], 'quality-engineer': [Quality, 'ro-q'] }
 
 // Each role's own craft, as one object that can be turned a little with the mouse.
 export default function RoleStage({ slug }) {
