@@ -242,7 +242,7 @@ export default function Texelvane() {
     let base = 0
     const loop = (now) => {
       frame = 0
-      if (!live.current || gone) { last = 0; return }
+      if (!live.current || gone || !canvas.current) { last = 0; return }
       frame = requestAnimationFrame(loop)
       // at most sixty pictures a second; a slow computer shows half as many, in the same quality
       if (last && now - last < (cost > 9 ? 28 : 14)) return
@@ -263,10 +263,11 @@ export default function Texelvane() {
       draw(); el.classList.add('ready'); wake.current()
     }]
     let timer
-    const next = () => { if (gone) return; const j = jobs.shift(); if (!j) return; j(); timer = setTimeout(next, 0) }
+    // The canvas goes a moment before the clean-up runs, so its absence counts as gone too.
+    const next = () => { if (gone || !canvas.current) return; const j = jobs.shift(); if (!j) return; j(); timer = setTimeout(next, 0) }
     timer = setTimeout(next, 60)
     let wait
-    const fit = new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(() => { if (view && !jobs.length) { size(); draw() } }, 150) })
+    const fit = new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(() => { if (view && canvas.current && !jobs.length) { size(); draw() } }, 150) })
     fit.observe(el)
     return () => { gone = true; clearTimeout(timer); clearTimeout(wait); cancelAnimationFrame(frame); fit.disconnect() }
   }, [])
