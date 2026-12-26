@@ -9,10 +9,10 @@ const parts = [
   'and make time to review what worked after launch.',
 ]
 
-const Badge = ({ x, k, d, changed }) => <g className={`ca-badge ${changed ? 'ca-changed' : ''}`} style={{ '--k': k }}><circle cx={x} cy="106" r="19" /><path d={d} transform={`translate(${x} 106)`} /></g>
+const Badge = ({ x, k, d, changed }) => <g className={`cr-badge ${changed ? 'cr-changed' : ''}`} style={{ '--k': k }}><circle cx={x} cy="106" r="19" /><path d={d} transform={`translate(${x} 106)`} /></g>
 
 const Cursor = ({ who, tip, label, width, arrow }) => (
-  <g className={`ca-cursor ca-${who.toLowerCase()}`}>
+  <g className={`cr-cursor cr-${who.toLowerCase()}`}>
     <path d={arrow} transform={`translate(${tip})`} />
     <rect x={label} y={+tip.split(' ')[1] + 24} width={width} height="34" rx="12" />
     <text x={label + width / 2} y={+tip.split(' ')[1] + 47} textAnchor="middle">{who}</text>
@@ -32,29 +32,29 @@ export default function CareersTogether() {
   }, [part, seen, auto, held])
   return (
     <section className="lilac block">
-      <div className="wrap ca-together">
+      <div className="wrap cr-together">
         <div>
           <Eyebrow>WORKING AT RYVONT</Eyebrow><h2>How We Work<br />Together.</h2>
-          <div className="ca-say" role="group" aria-label="How we work"
+          <div className="cr-say" role="group" aria-label="How we work"
             onPointerEnter={(e) => e.pointerType === 'mouse' && setHeld(true)} onPointerLeave={() => setHeld(false)}>
             {parts.map((text, i) => <button key={text} aria-pressed={i === part} onClick={() => { setAuto(false); setPart(i) }}>{text}</button>)}
           </div>
         </div>
-        <div className={`ca-scene ca-p${part} ${seen ? 'ca-seen' : ''}`} ref={box}>
+        <div className={`cr-scene cr-p${part} ${seen ? 'cr-seen' : ''}`} ref={box}>
           <svg viewBox="10 52 540 354" aria-hidden="true">
-            <g className="ca-flow">
-              <path className="ca-link ca-l" d="M178 205h28" /><path className="ca-link ca-r" d="M354 205h28" />
-              <g className="ca-side ca-l"><rect className="ca-frame" x="38" y="103" width="132" height="204" rx="20" />
-                {[0, 1, 2].map((k) => <g key={k}><rect className="ca-soft" x="50" y={117 + k * 42} width="30" height="30" rx="9" /><rect className="ca-soft" x="90" y={128 + k * 42} width={[62, 48, 56][k]} height="8" rx="4" /></g>)}
-                <rect className="ca-main" x="50" y="267" width="108" height="28" rx="10" /></g>
-              <g className="ca-side ca-r"><rect className="ca-frame" x="390" y="103" width="132" height="204" rx="20" />
-                <circle className="ca-soft" cx="456" cy="176" r="34" /><path className="ca-done" pathLength="1" d="M441 177l10.5 10.5 19-22" />
-                <rect className="ca-soft" x="418" y="226" width="76" height="8" rx="4" /><rect className="ca-main" x="402" y="267" width="108" height="28" rx="10" /></g>
-              <g className="ca-mid"><rect className="ca-frame" x="214" y="103" width="132" height="204" rx="20" />
-                <rect className="ca-main ca-photo" x="226" y="115" width="108" height="72" rx="11" />
-                <g className="ca-words"><rect className="ca-soft" x="226" y="199" width="92" height="8" rx="4" /><rect className="ca-soft" x="226" y="213" width="66" height="8" rx="4" /></g>
-                <g className="ca-shift"><rect className="ca-deep ca-button" x="226" y="267" width="108" height="28" rx="10" /></g></g>
-              <g className="ca-finger"><circle r="19" /><circle r="10" /></g>
+            <g className="cr-flow">
+              <path className="cr-link cr-l" d="M178 205h28" /><path className="cr-link cr-r" d="M354 205h28" />
+              <g className="cr-side cr-l"><rect className="cr-frame" x="38" y="103" width="132" height="204" rx="20" />
+                {[0, 1, 2].map((k) => <g key={k}><rect className="cr-soft" x="50" y={117 + k * 42} width="30" height="30" rx="9" /><rect className="cr-soft" x="90" y={128 + k * 42} width={[62, 48, 56][k]} height="8" rx="4" /></g>)}
+                <rect className="cr-main" x="50" y="267" width="108" height="28" rx="10" /></g>
+              <g className="cr-side cr-r"><rect className="cr-frame" x="390" y="103" width="132" height="204" rx="20" />
+                <circle className="cr-soft" cx="456" cy="176" r="34" /><path className="cr-done" pathLength="1" d="M441 177l10.5 10.5 19-22" />
+                <rect className="cr-soft" x="418" y="226" width="76" height="8" rx="4" /><rect className="cr-main" x="402" y="267" width="108" height="28" rx="10" /></g>
+              <g className="cr-mid"><rect className="cr-frame" x="214" y="103" width="132" height="204" rx="20" />
+                <rect className="cr-main cr-photo" x="226" y="115" width="108" height="72" rx="11" />
+                <g className="cr-words"><rect className="cr-soft" x="226" y="199" width="92" height="8" rx="4" /><rect className="cr-soft" x="226" y="213" width="66" height="8" rx="4" /></g>
+                <g className="cr-shift"><rect className="cr-deep cr-button" x="226" y="267" width="108" height="28" rx="10" /></g></g>
+              <g className="cr-finger"><circle r="19" /><circle r="10" /></g>
             </g>
             <Badge x={166} k={0} d="M-7 1l5 5 9-11" /><Badge changed x={342} k={1} d="M-7 7l1.5-6 8.5-8.5 4.5 4.5-8.5 8.500z" /><Badge x={518} k={2} d="M-7 1l5 5 9-11" />
             <Cursor who="Design" tip="188 190" label={84} width={92} arrow="M0 0l-6 23-7-9-11-2z" />

@@ -1,15 +1,15 @@
-import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
 import { Footer } from '../sections/Bottom.jsx'
+import CareersHero from './careers/CareersHero.jsx'
 import CareersRoles from './careers/CareersRoles.jsx'
 import CareersTogether from './careers/CareersTogether.jsx'
+import './role/role.css'
 import './careers/careers.css'
 
 export default function Careers() {
   return (
     <>
-      <PageTop pic="careers" crumb="Careers" title={<>Build Software<br />That Matters.</>}
-        lead="Join a software studio where strategy, design and engineering work together to solve meaningful problems." />
+      <CareersHero />
       <main>
         <CareersRoles />
         <CareersTogether />
