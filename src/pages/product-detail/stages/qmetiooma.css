@@ -1,0 +1,56 @@
+/* Q-metiooma's stage: a browser window with the panes of a Tor circuit standing behind it. --n counts the panes back from the window. */
+.sq { --gap:18cqw; --loop:10s; --ease:cubic-bezier(.6,0,.2,1); position:absolute; inset:0; perspective:190cqw; perspective-origin:50% 40%; }
+.sq *,.sq *::before,.sq *::after { animation-play-state:paused; } .sq.on *,.sq.on *::before,.sq.on *::after { animation-play-state:running; }
+.sq-scene,.sq-scene > div,.sq-send,.sq-box,.sq-pane,.sq-window,.sq-shield,.sq-far { transform-style:preserve-3d; }
+.sq-scene { position:absolute; left:7cqw; top:29cqw; width:55cqw; height:50cqw; transform:rotateX(calc(-14deg + var(--ty,0)*-4deg)) rotateY(calc(-37deg + var(--tx,0)*6deg)); }
+.sq-in { position:absolute; inset:0; transform:translateZ(calc(var(--n)*var(--gap)*-1)); animation:sq-in 1.05s var(--spring) calc(var(--n)*.05s) backwards; }
+@keyframes sq-in { from { transform:translateZ(0); } }
+.sq-floor { position:absolute; left:-6cqw; top:5cqw; width:68cqw; height:90cqw; transform:translateY(2cqw) translateZ(-35cqw) rotateX(90deg); background:radial-gradient(closest-side,#3f58106b,#48630a2e 58%,#48630a00); }
+
+/* The window */
+.sq-window { position:absolute; inset:0; border-radius:2.6cqw; background:#fff; box-shadow:inset 0 0 0 .16cqw #dbe5c0; }
+.sq-window::before,.sq-window::after,.sq-far::before { content:''; position:absolute; inset:0; border-radius:inherit; background:#a9c069; transform:translateZ(-.7cqw); } .sq-window::after { background:#8faa49; transform:translateZ(-1.4cqw); }
+.sq-tabs { position:absolute; inset:0 0 auto; height:9cqw; padding:1.5cqw 1.6cqw 0; border-radius:2.6cqw 2.6cqw 0 0; background:#e6f1c4; box-shadow:inset 0 .16cqw #f6fbe4; }
+.sq-tabs span { display:inline-flex; align-items:center; gap:1.3cqw; height:7.5cqw; padding:0 2.6cqw 0 1.8cqw; border-radius:1.8cqw 1.8cqw 0 0; background:#fff; color:#26330a; font-size:3.5cqw; font-weight:600; letter-spacing:-.02em; white-space:nowrap; } .sq-tabs svg { width:4.2cqw; height:4.2cqw; }
+.sq-bar { position:absolute; left:2cqw; right:2cqw; top:10.4cqw; height:5.2cqw; display:flex; align-items:center; gap:1.2cqw; padding:0 1.8cqw; border-radius:1.8cqw; background:#f0f6dc; overflow:hidden; } .sq-bar svg { width:2.9cqw; height:2.9cqw; color:#6f9a08; } .sq-bar i { width:21cqw; height:1.1cqw; border-radius:1cqw; background:#a5b87a; }
+.sq-bar::after { content:''; position:absolute; inset:auto 0 0; height:.6cqw; background:#8fbe1c; transform-origin:0 50%; opacity:0; animation:sq-load var(--loop) linear infinite; }
+@keyframes sq-load { 0%,4% { transform:scaleX(0); opacity:1; } 16%,20% { transform:scaleX(.24); } 28%,31% { transform:scaleX(.44); } 39%,42% { transform:scaleX(.62); } 52% { transform:scaleX(.78); } 65% { transform:scaleX(1); opacity:1; } 68%,100% { transform:scaleX(1); opacity:0; } }
+.sq-view { position:absolute; inset:17.4cqw 2cqw 2cqw; border-radius:1.4cqw; background:#f8fbee; overflow:hidden; }
+
+/* The page. In the window its parts leave upwards when a new one is asked for, and land when it is back. */
+.sq-page { position:absolute; inset:0; display:flex; flex-direction:column; gap:1.5cqw; } .sq-page svg { width:100%; height:19cqw; border-radius:1.4cqw; } .sq-page i { width:88%; height:1.2cqw; border-radius:1cqw; background:#cfdcae; } .sq-page .sq-title { width:62%; height:2.2cqw; background:#48630a; } .sq-page .sq-short { width:70%; }
+.sq-view .sq-part { animation:sq-part var(--loop) var(--ease) infinite; } .sq-view .sq-part:nth-child(2) { --y:9cqw; } .sq-view .sq-part:nth-child(3) { --y:14cqw; } .sq-view .sq-part:nth-child(4) { --y:19cqw; }
+@keyframes sq-part { 0%,60% { transform:none; opacity:1; } 64% { transform:translateY(-6cqw); opacity:0; } 64.1%,66% { transform:translateY(var(--y,5cqw)); opacity:0; } 74%,100% { transform:none; opacity:1; } }
+.sq-far { position:absolute; inset:2cqw -5cqw 4cqw 9cqw; border-radius:2.2cqw; background:#fff; animation:sq-far var(--loop) var(--ease) infinite; } .sq-far::before { background:#b9cd80; } .sq-far .sq-page { inset:2cqw; gap:2.2cqw; } .sq-far .sq-page svg { height:20cqw; }
+@keyframes sq-far { 0%,46%,60%,100% { transform:none; } 51% { transform:translateZ(3cqw); } }
+
+/* The glass */
+.sq-pane { position:absolute; inset:0 -6cqw 0 6cqw; border-radius:2.6cqw; background:linear-gradient(125deg,#ffffff80,#f4fcd62e 34%,#d5f07a1f 62%,#ffffff59); box-shadow:inset 0 0 0 .28cqw #ffffffe6; }
+.sq-pane::before { content:''; position:absolute; inset:0; border-radius:inherit; transform:translateZ(-1.1cqw); box-shadow:inset 0 0 0 .45cqw #6f9a08a6; }
+.sq-gap,.sq-kept { position:absolute; left:47.5cqw; top:29cqw; width:0; height:0; } .sq-gap::before,.sq-kept::before { content:''; position:absolute; inset:calc(var(--s)/-2); border-radius:.9cqw; } .sq-gap::before { background:#ffffffb3; box-shadow:0 0 0 .5cqw var(--c),0 0 0 1.1cqw #ffffffb3; }
+.sq-gap1,.sq-kept2 { --s:9.8cqw; --c:#6f9a08; } .sq-gap2,.sq-kept3 { --s:7.6cqw; --c:#a5d512; } .sq-gap3 { --s:5.6cqw; --c:#fff; } .sq-kept1 { --s:11.8cqw; --c:#48630a; }
+.sq-kept { transform:translateZ(1cqw); } .sq-kept::before { border:1cqw solid var(--c); opacity:0; animation:var(--loop) linear infinite; } .sq-kept1::before { animation-name:sq-kept1; } .sq-kept2::before { animation-name:sq-kept2; } .sq-kept3::before { animation-name:sq-kept3; }
+@keyframes sq-kept1 { 0%,16% { transform:none; opacity:0; } 16.1%,20% { transform:none; opacity:1; } 27%,100% { transform:translateY(13cqw) rotate(24deg); opacity:0; } }
+@keyframes sq-kept2 { 0%,28% { transform:none; opacity:0; } 28.1%,31% { transform:none; opacity:1; } 38%,100% { transform:translateY(13cqw) rotate(-24deg); opacity:0; } }
+@keyframes sq-kept3 { 0%,39% { transform:none; opacity:0; } 39.1%,42% { transform:none; opacity:1; } 49%,100% { transform:translateY(13cqw) rotate(24deg); opacity:0; } }
+.sq-line { position:absolute; left:53.5cqw; top:28.7cqw; width:calc(var(--gap) - 1.6cqw); height:.6cqw; background:#48630a; transform-origin:0 50%; transform:translateZ(calc(var(--n)*var(--gap)*-1 - 1.3cqw)) rotateY(90deg); animation:sq-line .5s ease-out calc(.6s + var(--n)*.08s) backwards; } @keyframes sq-line { from { opacity:0; } }
+
+/* The request: boxes inside boxes, each drawn by its front, its right side and its top */
+.sq-path { position:absolute; left:53.5cqw; top:29cqw; width:0; height:0; } .sq-send { position:absolute; animation:sq-send var(--loop) var(--ease) infinite; }
+@keyframes sq-send { 0%,5% { transform:translateZ(-6cqw); } 16%,20% { transform:translateZ(calc(var(--gap)*-1 + 5.4cqw)); } 28%,31% { transform:translateZ(calc(var(--gap)*-2 + 4.4cqw)); } 39%,42% { transform:translateZ(calc(var(--gap)*-3 + 3cqw)); } 49%,52% { transform:translateZ(calc(var(--gap)*-4 + 3cqw)); } 65%,100% { transform:translateZ(-6cqw); } }
+.sq-box { position:absolute; } .sq-box i { position:absolute; left:calc(var(--s)/-2); top:calc(var(--s)/-2); width:var(--s); height:var(--s); border-radius:.5cqw; background:var(--f); transform:translateZ(calc(var(--s)/2)); box-shadow:inset 0 0 0 .22cqw #ffffff59; } .sq-box i:nth-child(2) { background:var(--r); transform:rotateY(90deg) translateZ(calc(var(--s)/2)); } .sq-box i:nth-child(3) { background:var(--t); transform:rotateX(90deg) translateZ(calc(var(--s)/2)); }
+.sq-box1 { --s:11cqw; --f:#557410; --r:#3a5007; --t:#7c9f2c; } .sq-box2 { --s:8.8cqw; --f:#84b012; --r:#648a08; --t:#a6cf3c; } .sq-box3 { --s:6.6cqw; --f:#bfeb35; --r:#98c516; --t:#dcf87e; } .sq-box4 { --s:4.6cqw; --f:#4971ff; --r:#2f55e8; --t:#8aa4ff; }
+.sq-box1 i { animation:sq-off1 var(--loop) linear infinite; } .sq-box2 i { animation:sq-off2 var(--loop) linear infinite; } .sq-box3 i { animation:sq-off3 var(--loop) linear infinite; } .sq-box4 i { animation:sq-off4 var(--loop) linear infinite; }
+@keyframes sq-off1 { 0%,16% { opacity:1; } 16.1%,99% { opacity:0; } } @keyframes sq-off2 { 0%,28% { opacity:1; } 28.1%,99% { opacity:0; } } @keyframes sq-off3 { 0%,39% { opacity:1; } 39.1%,99% { opacity:0; } } @keyframes sq-off4 { 0%,65% { opacity:1; } 65.1%,99% { opacity:0; } }
+
+/* The front glass, and what knocks on it */
+.sq-shield { position:absolute; inset:-9cqw 0 1cqw; border-radius:2.6cqw; background:linear-gradient(118deg,#ffffff4d,#ffffff00 30%,#ffffff00 58%,#ffffff40 58.2%,#ffffff1a 72%,#ffffff00 72.2%); box-shadow:inset 0 0 0 .3cqw #fffffff2; transform-origin:50% 100%; animation:sq-hit var(--loop) ease-out infinite; }
+.sq-shield::before { content:''; position:absolute; inset:0; border-radius:inherit; transform:translateZ(-.9cqw); box-shadow:inset 0 0 0 .5cqw #8fbe1cbf; }
+@keyframes sq-hit { 0%,23.9%,28%,53.9%,58%,83.9%,88%,100% { transform:none; } 25%,55%,85% { transform:rotateX(2.4deg); } }
+.sq-spot { position:absolute; width:10cqw; height:10cqw; transform:translateZ(calc(var(--gap)*.8 + 1.4cqw)); } .sq-spot1 { left:9cqw; top:26cqw; } .sq-spot2 { left:23cqw; top:33cqw; } .sq-spot3 { left:7cqw; top:16cqw; }
+.sq-knock { position:absolute; inset:0; display:grid; place-items:center; border-radius:2.2cqw; background:linear-gradient(150deg,#ff8276,#f0483c); color:#fff; box-shadow:inset 0 0 0 .2cqw #ffffff66,.5cqw .9cqw 1.6cqw #7a1a1238; opacity:0; animation:sq-knock var(--loop) infinite; } .sq-knock svg { width:6.2cqw; height:6.2cqw; }
+.sq-spot1 .sq-knock { animation-delay:-7.6s; } .sq-spot2 .sq-knock { animation-delay:-4.6s; } .sq-spot3 .sq-knock { animation-delay:-1.6s; }
+@keyframes sq-knock { 0% { transform:translate3d(-4cqw,-3cqw,17cqw) rotate(-10deg); opacity:0; animation-timing-function:cubic-bezier(.5,0,.9,.6); } 4% { opacity:1; } 9%,9.500% { transform:none; opacity:1; animation-timing-function:cubic-bezier(.2,.6,.6,1); } 14% { transform:translate3d(-2cqw,-3cqw,7cqw) rotate(-20deg); opacity:1; animation-timing-function:cubic-bezier(.5,0,.9,.6); } 22%,100% { transform:translate3d(-3cqw,18cqw,10cqw) rotate(-64deg); opacity:0; } }
+
+/* Standing still: the page is there, the request is halfway, one tracker has just been turned away. */
+@media (prefers-reduced-motion:reduce) { .sq *,.sq *::before,.sq *::after { animation:none !important; } .sq-send { transform:translateZ(calc(var(--gap)*-1.5)); } .sq-box1 { display:none; } .sq-spot1 .sq-knock { opacity:1; transform:translate3d(-2cqw,-2cqw,7cqw) rotate(-16deg); } }
