@@ -28,6 +28,8 @@ app.use('/downloads', express.static(here('../downloads'), {
 app.get('/downloads/:product/:file', (req, res) => res.status(404).type('text').send('This file is not available.'))
 
 app.use(express.static(here('../dist')))
+// A file from an older version is a 404 too, so an open tab can tell and load the new one.
+app.use('/assets', (req, res) => res.status(404).type('text').send('Not found'))
 // Every other address is a page of the site: hand back the app and let the router decide.
 app.get(/^\/(?!api\/).*/, (req, res) => res.sendFile(here('../dist/index.html')))
 app.listen(process.env.PORT || 3001, () => console.log(`API on http://localhost:${process.env.PORT || 3001}`))

@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, X } from '../icons.js'
 import ProductCard from '../components/ProductCard.jsx'
+import slider from '../components/slider.js'
 import LineNav from '../components/LineNav.jsx'
 import ServiceLab from '../components/lab/ServiceLab.jsx'
 import ProductThought from '../components/ProductThought.jsx'
@@ -8,7 +9,7 @@ import WhyArt from '../components/WhyArt.jsx'
 import WhyGlyph from '../components/WhyGlyph.jsx'
 import { a, work, why } from '../data.js'
 import { Button, Eyebrow, Head } from '../components/ui.jsx'
-import { useSeen } from '../components/useSeen.js'
+import { still, useSeen } from '../components/useSeen.js'
 
 const logoRows = [
   ['agency', 'company', 'enterprise', 'startup', 'venture'],
@@ -47,17 +48,16 @@ export const Services = ({ eyebrow = 'WHAT WE DO', title = <>From First Thought<
 )
 
 export function Work() {
-  // pos counts on without end so the slider loops; the card at pos is always in the middle
-  const [pos, setPos] = useState(0)
-  const productAt = (k) => ((k % work.length) + work.length) % work.length
-  const active = productAt(pos)
-  const drag = useRef(null)
-  const wheeled = useRef(0)
-  const rail = useRef(null)
-  const dialog = useRef(null)
-  const progress = useRef(null)
-  const [seen, setSeen] = useState(false)
-  const [demo, setDemo] = useState(null)
+  // pos counts on without end, so the row loops. Every product stands in it twice: ten cards that are never made or thrown away.
+  const [pos, setPos] = useState(0), [moving, setMoving] = useState(false), [seen, setSeen] = useState(false), [demo, setDemo] = useState(null)
+  const active = ((pos % work.length) + work.length) % work.length, all = work.length * 2
+  const rail = useRef(null), dialog = useRef(null), progress = useRef(null), row = useRef(null)
+  const from = (n, p) => ((((n - p + all / 2) % all) + all) % all) - all / 2
+  useLayoutEffect(() => {
+    row.current = slider(rail.current, { quiet: still(), onMove: () => setMoving(true), onRest: () => setMoving(false), onPick: setPos })
+    return () => row.current.stop()
+  }, [])
+  useEffect(() => { row.current.to(pos) }, [pos])
   useEffect(() => {
     const watch = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting), { threshold: 0.4 })
     watch.observe(rail.current)
@@ -65,17 +65,9 @@ export function Work() {
   }, [])
   useEffect(() => { if (demo) dialog.current.showModal() }, [demo])
   const go = (step) => setPos((k) => k + step)
-  const onUp = (e) => {
-    if (!drag.current) return
-    const moved = e.clientX - drag.current.x
-    drag.current = { moved }
-    if (Math.abs(moved) > 50) go(moved < 0 ? 1 : -1)
-  }
-  const onWheel = (e) => {
-    if (Math.abs(e.deltaX) < 20 || Math.abs(e.deltaX) < Math.abs(e.deltaY) || e.timeStamp - wheeled.current < 500) return
-    wheeled.current = e.timeStamp
-    go(e.deltaX > 0 ? 1 : -1)
-  }
+  const open = useCallback((n) => { if (!rail.current.dragged) setPos((p) => p + from(n, p)) }, [])
+  const play = useCallback((item) => { if (!rail.current.dragged) setDemo(item) }, [])
+  const tell = useCallback((p) => progress.current?.(p), [])
   return (
     <section className="dark glow block">
       <div className="wrap">
@@ -84,18 +76,11 @@ export function Work() {
           <ProductThought pos={pos} text={work[active].thought} />
         </div>
       </div>
-      <div className="rail work" ref={rail} role="group" aria-label="Products" tabIndex={0} onWheel={onWheel}
-        onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }}
-        onPointerDown={(e) => { drag.current = { x: e.clientX, moved: 0 } }}
-        onPointerUp={onUp} onPointerLeave={onUp} onPointerCancel={() => { drag.current = null }}>
+      <div className="rail work" ref={rail} role="group" aria-label="Products" tabIndex={0}
+        onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }}>
         <div className="track">
-          {[-3, -2, -1, 0, 1, 2, 3].map((d) => {
-            const item = work[productAt(pos + d)]
-            return (
-              <ProductCard key={pos + d} item={item} offset={d} on={d === 0} seen={seen && !demo}
-                dragged={() => Math.abs(drag.current?.moved || 0) >= 8} onProgress={(p) => progress.current?.(p)} onOpen={() => setPos(pos + d)} onDemo={() => setDemo(item)} />
-            )
-          })}
+          <i className="gauge" /><i className="shade" />
+          {[...work, ...work].map((item, n) => { const d = from(n, pos); return <ProductCard key={n} n={n} item={item} on={d === 0} away={Math.abs(d) > 2} moving={moving} seen={seen && !demo} onOpen={open} onDemo={play} onProgress={tell} /> })}
         </div>
       </div>
       <LineNav pos={pos} active={active} count={work.length} progress={progress} go={go} />

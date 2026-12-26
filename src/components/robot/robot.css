@@ -1,7 +1,7 @@
 /* the Ryvont robot (Robot.jsx) */
 .rb { display:block; overflow:visible; } .rb * { transform-box:view-box; }
 .rb-gaze { transform:translate(var(--gx,0),var(--gy,0)); transition:transform .35s cubic-bezier(.3,.8,.3,1); }
-.rb-eyes { transform-origin:80px 56px; animation:rb-blink 4.6s infinite; } @keyframes rb-blink { 0%,94%,100% { transform:none; } 97% { transform:scaleY(.08); } }
+.rb-eyes { transform-origin:80px 56px; }
 .rb-smile,.rb-hearts,.rb-brows,.rb-blush,.rb-mouth > * { opacity:0; transition:opacity .2s; } .rb-eyes { transition:opacity .2s; } .rb-m1 { opacity:1; }
 .is-happy .rb-eyes,.is-love .rb-eyes,.is-happy .rb-m1,.is-love .rb-m1,.is-sorry .rb-m1,.is-wow .rb-m1,.is-think .rb-m1 { opacity:0; }
 .is-happy .rb-smile,.is-happy .rb-m2,.is-happy .rb-blush,.is-love .rb-hearts,.is-love .rb-m2,.is-sorry .rb-brows,.is-sorry .rb-m3,.is-wow .rb-m4,.is-think .rb-m4 { opacity:1; }

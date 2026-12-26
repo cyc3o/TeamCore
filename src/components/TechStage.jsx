@@ -11,18 +11,32 @@ const inCard = (w, h) => [w / 2, h / 2, w * 0.37]
 export default function TechStage({ name, small }) {
   const box = useRef(null), stage = useRef(null), want = useRef(name)
   want.current = name
+  // Browsers take the graphics away now and then (a sleeping laptop, a busy card, a long-open tab). The flat logo stands in, and the
+  // object comes back by itself: soon at first, then less often, and again when the visitor returns to the tab.
   useEffect(() => {
-    let live = true
+    let live = true, wait = 0, tries = 0, busy = false
     const host = box.current
-    import('./techStage.js').then(({ default: make }) => live && make(host, { quiet: still(), spot: small ? inCard : beside })).then((made) => {
-      if (!made) return
-      if (!live) { made.stop(); return }
-      stage.current = made
-      if (want.current) made.show(want.current)
-    }).catch(() => { /* no WebGL: the flat logo stays */ })
-    return () => { live = false; stage.current?.stop(); stage.current = null }
+    const again = () => { clearTimeout(wait); if (live && tries < 6) wait = setTimeout(start, Math.min(15000, 500 * 2 ** tries++)) }
+    const lost = () => { if (busy && !stage.current) return; stage.current?.stop(); stage.current = null; again() }
+    async function start() {
+      if (!live || busy || stage.current) return
+      busy = true
+      try {
+        const { default: make } = await import('./techStage.js')
+        const made = live && await make(host, { quiet: still(), spot: small ? inCard : beside, lost })
+        if (!made) return
+        if (!live) { made.stop(); return }
+        stage.current = made
+        if (want.current) await made.show(want.current)
+        if (made.dead) throw new Error('graphics lost')
+      } catch { busy = false; lost() } finally { busy = false }
+    }
+    const back = () => { if (!document.hidden && !stage.current) { tries = 0; start() } }
+    start()
+    document.addEventListener('visibilitychange', back)
+    return () => { live = false; clearTimeout(wait); document.removeEventListener('visibilitychange', back); stage.current?.stop(); stage.current = null }
   }, [small])
-  useEffect(() => { if (name) stage.current?.show(name) }, [name])
+  useEffect(() => { if (name) stage.current?.show(name)?.catch(() => {}) }, [name])
   return (
     <div className={small ? 'tech-stage small' : 'tech-stage'} style={name ? { '--glow': glows[name] } : undefined} aria-hidden="true">
       {!small && <i className="tech-glow" />}

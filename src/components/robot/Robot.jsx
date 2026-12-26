@@ -1,10 +1,18 @@
-import { useId } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import { a } from '../../data.js'
 import './robot.css'
 
 // The head alone is also the assistant's logo. Moods: calm, happy, think, sorry, wow, love.
 export function Head({ mood = 'calm' }) {
-  const id = useId()
+  const id = useId(), eyes = useRef(null)
+  // It blinks when it feels like it. Nothing runs in between.
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let t
+    const blink = () => { t = setTimeout(() => { if (!document.hidden && eyes.current.checkVisibility?.({ visibilityProperty: true }) !== false) eyes.current.animate([{ transform: 'none' }, { transform: 'scaleY(.08)' }, { transform: 'none' }], { duration: 260, easing: 'ease-in-out' }); blink() }, 2600 + Math.random() * 3800) }
+    blink()
+    return () => clearTimeout(t)
+  }, [])
   return (
     <g className={`rb-head is-${mood}`}>
       <defs>
@@ -17,7 +25,7 @@ export function Head({ mood = 'calm' }) {
       <rect x="41" y="33" width="78" height="53" rx="25" fill={`url(#${id}v)`} />
       <path d="M53 43q8-6 22-6" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".28" />
       <g className="rb-gaze">
-        <g className="rb-eyes" fill="#8fe3ff"><rect x="57" y="48" width="11" height="17" rx="5.500" /><rect x="92" y="48" width="11" height="17" rx="5.500" /></g>
+        <g className="rb-eyes" ref={eyes} fill="#8fe3ff"><rect x="57" y="48" width="11" height="17" rx="5.500" /><rect x="92" y="48" width="11" height="17" rx="5.500" /></g>
         <g className="rb-smile" fill="none" stroke="#8fe3ff" strokeWidth="5" strokeLinecap="round"><path d="M55 60q7.500-11 15 0" /><path d="M90 60q7.500-11 15 0" /></g>
         <g className="rb-hearts" fill="#ff7fa5"><path d="M62.500 67c-9-6-9-14-4-15 2.400-.4 4 1.500 4 3 0-1.500 1.600-3.400 4-3 5 1 5 9-4 15z" /><path d="M97.500 67c-9-6-9-14-4-15 2.400-.4 4 1.500 4 3 0-1.500 1.600-3.400 4-3 5 1 5 9-4 15z" /></g>
         <g className="rb-brows" fill="none" stroke="#8fe3ff" strokeWidth="3" strokeLinecap="round"><path d="M55 47l11-5" /><path d="M105 47l-11-5" /></g>

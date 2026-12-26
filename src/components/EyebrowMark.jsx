@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 // Every section label carries its own small drawing of what that section is about.
 const marks = {
   // two sides leaning towards each other
@@ -27,7 +28,16 @@ const marks = {
 
 const fallback = ['orbit', <><circle className="core" cx="9" cy="9" r="3" /><circle className="orbit" cx="9" cy="9" r="7" /></>]
 
+// Each mark moves only while it is on screen: a browser works out every moving piece of a drawing on every frame, seen or not.
+let view
+const watch = (el) => {
+  view ||= new IntersectionObserver((entries) => { for (const e of entries) e.target.classList.toggle('go', e.isIntersecting) })
+  view.observe(el)
+  return () => view.unobserve(el)
+}
+
 export default function EyebrowMark({ label }) {
-  const [kind, art] = marks[label] ?? fallback
-  return <svg className={`eb-mark m-${kind}`} viewBox="0 0 18 18" aria-hidden="true">{art}</svg>
+  const [kind, art] = marks[label] ?? fallback, mark = useRef(null)
+  useEffect(() => watch(mark.current), [])
+  return <svg ref={mark} className={`eb-mark m-${kind}`} viewBox="0 0 18 18" aria-hidden="true">{art}</svg>
 }

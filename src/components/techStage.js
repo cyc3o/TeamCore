@@ -117,13 +117,13 @@ const drop = (o) => o.traverse((m) => { m.geometry?.dispose(); m.material?.dispo
 const breath = () => new Promise((r) => setTimeout(r, 16))
 
 // host: the element to fill. spot(w, h) says where the object goes: [centre x, centre y, radius], in pixels.
-export default async function techStage(host, { quiet, spot }) {
+export default async function techStage(host, { quiet, spot, lost }) {
   const renderer = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' })
   const canvas = renderer.domElement, scene = new Scene(), camera = new PerspectiveCamera(20, 1, 1, 40), look = new Group()
   camera.position.z = 11
   scene.add(look)
   await breath()
-  let now = null, next = null, raf = 0, last = 0, seen = true, gone = false, turn = 0
+  let now = null, next = null, raf = 0, last = 0, seen = true, gone = false, stopped = false, turn = 0
   const mouse = { x: 0, y: 0 }
   const fit = () => {
     const w = host.clientWidth, h = host.clientHeight
@@ -159,9 +159,10 @@ export default async function techStage(host, { quiet, spot }) {
   const view = new IntersectionObserver((e) => { seen = e.at(-1).isIntersecting; play() })
   const move = (e) => { mouse.x = (e.clientX / innerWidth) * 2 - 1; mouse.y = 1 - (e.clientY / innerHeight) * 2 }
   if (!quiet && matchMedia('(hover:hover)').matches) addEventListener('pointermove', move, { passive: true })
-  canvas.addEventListener('webglcontextlost', () => { gone = true; cancelAnimationFrame(raf); canvas.remove(); host.classList.remove('ready') })
+  canvas.addEventListener('webglcontextlost', () => { gone = true; cancelAnimationFrame(raf); canvas.remove(); host.classList.remove('ready'); if (!stopped) lost?.() })
   fit(); resize.observe(host); view.observe(host)
   return {
+    get dead() { return gone },
     async show(name) {
       const mine = ++turn
       if ((next || now)?.name === name && now?.leaving === undefined) return
@@ -179,6 +180,6 @@ export default async function techStage(host, { quiet, spot }) {
       if (!canvas.isConnected) { host.append(canvas); host.classList.add('ready') }
       if (!raf) play()
     },
-    stop() { gone = true; cancelAnimationFrame(raf); resize.disconnect(); view.disconnect(); removeEventListener('pointermove', move); for (const x of [now, next]) if (x) drop(x.g); renderer.dispose(); renderer.forceContextLoss(); canvas.remove(); host.classList.remove('ready') },
+    stop() { gone = stopped = true; cancelAnimationFrame(raf); resize.disconnect(); view.disconnect(); removeEventListener('pointermove', move); for (const x of [now, next]) if (x) drop(x.g); renderer.dispose(); renderer.forceContextLoss(); canvas.remove(); host.classList.remove('ready') },
   }
 }
