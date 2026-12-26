@@ -5,4 +5,4 @@
 .sv-web-application-development { --c1:#e0f8f1; --c2:#a9e8d8; --sv:#0c7f70; }
 .sv-hire-software-developers { --c1:#fff1dc; --c2:#ffd9a3; --sv:#a85a00; }
 .sv-mobile-app-development { --c1:#ffe8f1; --c2:#ffc4da; --sv:#c22c6b; }
-.sv-top .ph-words h1 { font-size:clamp(36px,4.1vw,62px); text-wrap:balance; } .sv-top .ph-words > p { font-size:19px; line-height:29px; }
+.sv-top .ph-words h1 { margin-bottom:22px; font-size:clamp(36px,4.1vw,62px); text-wrap:balance; } .sv-top .ph-words > p { font-size:19px; line-height:29px; }
