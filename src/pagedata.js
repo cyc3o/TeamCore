@@ -57,6 +57,11 @@ export const serviceDetails = {
         'We work closely with you to understand how the work really happens, then build software that fits it. From streamlining internal operations to building complex digital platforms, we focus on software that delivers practical value today and supports what comes next.',
       ],
     },
+    // Headings for the two lists below, what we would build it with ({} marks a technology), and the closing: title, text, button.
+    capsHead: ['WHAT WE BUILD', 'From First Version to Full Platform.'],
+    gainsHead: ['WHY CUSTOM', 'What You Get When It Is Made to Fit.'],
+    tools: 'We would build the screens in {React} and {TypeScript}, put {Node.js} or {.NET} behind them, keep the records in {PostgreSQL} and ship it all in {Docker} containers.',
+    close: ['Show Us How the Work Really Happens.', "Tell us where generic tools get in your way. We'll explore what software shaped around your process could look like.", 'Discuss your software'],
     capabilities: [
       ['Enterprise Software Development', 'Build tailored enterprise systems that simplify complex operations, connect business processes and support organisational growth.', 'systems'],
       ['SaaS Product Development', 'Develop subscription software designed around your product vision, users and business model.', 'plans'],
@@ -86,6 +91,10 @@ export const serviceDetails = {
         'We work backwards from that: the workflow, the data you already hold, the people who act on the answer. Then we build the smallest system that moves it, and keep a person in the loop wherever the cost of being wrong is high.',
       ],
     },
+    capsHead: ['WHERE AI HELPS', 'Put Intelligence Next to the Work.'],
+    gainsHead: ['WHY IT HOLDS UP', 'Trust It Because You Can Check It.'],
+    tools: 'We would reach a hosted model through {OpenAI APIs}, or run an open one with {PyTorch}. {Python} carries the pipelines, and {PostgreSQL} holds the data underneath.',
+    close: ['Which Decision Takes Too Long Today?', "Tell us about it, and about the data you already hold. We'll look for the smallest system that moves it.", 'Discuss your workflow'],
     capabilities: [
       ['Workflow Automation', 'Take the repeated, rule-shaped work off people and leave them the judgement calls.', 'automate'],
       ['Document and Data Extraction', 'Turn contracts, invoices and records into structured data your systems can use.', 'extract'],
@@ -115,6 +124,10 @@ export const serviceDetails = {
         'We build for both. Contracts are written to be read, tested and reviewed. The interface around them explains what is about to happen before a signature is asked for.',
       ],
     },
+    capsHead: ['WHAT WE BUILD', 'From the Contract to the Signature.'],
+    gainsHead: ['WHY IT IS SAFER', 'Safe to Sign. Simple to Use.'],
+    tools: 'We would write the contracts in {Solidity} for {Ethereum}, or for {Polygon} where low fees matter. {Web3.js} speaks to the wallet, {Chainlink} brings outside data in and {IPFS} stores the files.',
+    close: ['What Should Your Contract Do?', "Tell us what people will sign and what it should do for them. We'll explore the contract, the network and the screens around it.", 'Discuss your Web3 product'],
     capabilities: [
       ['Smart Contract Engineering', 'Contracts written for review, with tests that cover the paths that cost money.', 'contract'],
       ['Decentralised Applications', 'Interfaces that make on-chain actions legible to people who are not developers.', 'onchain'],
@@ -144,6 +157,10 @@ export const serviceDetails = {
         'That means server rendering where it helps, careful state, real error and empty states, and a deployment path that lets you ship on a Tuesday without holding your breath.',
       ],
     },
+    capsHead: ['WHAT GOES INTO IT', 'Everything Behind a Page That Holds.'],
+    gainsHead: ['WHY IT LASTS', 'Fast Today. Easy to Change Tomorrow.'],
+    tools: 'We would build the screens in {React} with {TypeScript}, render them on the server with {Next.js}, cache with {Redis} and let {CI/CD} carry every release.',
+    close: ['What Should Open in the First Second?', "Tell us who will use it and what they need to get done. We'll explore how to make it quick and how to keep it up.", 'Discuss your web app'],
     capabilities: [
       ['Product Web Apps', 'Dashboards, portals and tools that people use all day.', 'dashboard'],
       ['Design Systems', 'A shared component library so screens stay consistent as the product grows.', 'kit'],
@@ -173,6 +190,10 @@ export const serviceDetails = {
         'Our engineers join your rituals, your repository and your review process. They are senior enough to disagree with you, and to explain why.',
       ],
     },
+    capsHead: ['WAYS TO WORK WITH US', 'Take One Engineer or a Whole Team.'],
+    gainsHead: ['WHAT CHANGES', 'They Work the Way Your Team Works.'],
+    tools: 'Your repository decides. We work in {React} and {Angular} at the front, in {Node.js}, {Java} and {Python} behind it, and with {AWS} and {Kubernetes} underneath.',
+    close: ['Tell Us About the Gap in Your Team.', "What are you building, and where do you need more depth? We'll explore whether one engineer, a team or a short engagement fits best.", 'Discuss your team'],
     capabilities: [
       ['Dedicated Product Teams', 'A standing team with its own lead, working to your roadmap.', 'team'],
       ['Team Extension', 'Individual engineers inside your existing team and process.', 'extend'],
@@ -202,6 +223,10 @@ export const serviceDetails = {
         'We design for that: fast launches, work that survives a lost connection, and gestures that match the platform rather than fighting it.',
       ],
     },
+    capsHead: ['WHAT WE BUILD', 'From First Screen to the App Stores.'],
+    gainsHead: ['HOW IT FEELS', 'An App That Behaves Like One.'],
+    tools: 'We would write iOS in {Swift} and Android in {Kotlin}. When one codebase is the better trade, it is {React Native} or {Flutter}, with {Firebase} as the hosted backend.',
+    close: ['What Should Your App Do in One Hand?', "Tell us about the moment your customers reach for their phone. We'll explore the right way to build for it.", 'Discuss your app'],
     capabilities: [
       ['Native iOS and Android', 'Swift and Kotlin where the platform depth matters.', 'native'],
       ['Cross-Platform', 'React Native and Flutter when one codebase is the better trade.', 'onecode'],

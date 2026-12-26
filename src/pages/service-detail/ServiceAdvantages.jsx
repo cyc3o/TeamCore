@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { BookOpenText, Coins, Compass, Eyeglasses, Fingerprint, Gauge, GitBranch, HandTap, Key, Layout, Lightning, Medal, PlugsConnected, Pulse, PuzzlePiece, Ruler, SealCheck, ShieldCheck, SlidersHorizontal, Stack, TrendUp, UserCheck, UsersThree, WifiSlash } from '@phosphor-icons/react'
+import { Eyebrow } from '../../components/ui.jsx'
 import { useSeen } from '../../components/useSeen.js'
 
 // The names pagedata.js uses beside each advantage.
@@ -15,23 +16,25 @@ const icons = {
 // A hyphenated word such as On-Chain stays on one line.
 const whole = (title) => title.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span key={i} className="sd-word">{part}</span> : part))
 
-// Four pieces that click into one. Once joined, a light runs through them from the first to the last.
-export default function ServiceAdvantages({ items }) {
+// Four pieces that click into one, around the corner their heading stands in. The shape of the joints belongs to the service (--side, --down).
+export default function ServiceAdvantages({ head: [label, title], items }) {
   const box = useRef(null)
   const joined = useSeen(box, 0.3, true)
-  const seen = useSeen(box, 0.2)
   return (
-    <ul className={`sd-pieces ${joined ? 'sd-joined' : ''} ${seen ? 'sd-lit' : ''}`} ref={box}>
-      {items.map(([title, text, icon], i) => {
-        const Icon = icons[icon] ?? PuzzlePiece
-        return (
-          <li key={title} style={{ '--i': i }}>
-            <i className="sd-piece-icon"><Icon size={34} aria-hidden="true" /></i>
-            <h3>{whole(title)}</h3>
-            <p>{text}</p>
-          </li>
-        )
-      })}
-    </ul>
+    <div className={`sd-gains ${joined ? 'sd-joined' : ''}`} ref={box}>
+      <div className="sd-gains-head"><Eyebrow>{label}</Eyebrow><h2>{title}</h2></div>
+      <ul>
+        {items.map(([name, text, icon], i) => {
+          const Icon = icons[icon] ?? PuzzlePiece
+          return (
+            <li key={name} style={{ '--i': i }}>
+              <i className="sd-gain-icon"><Icon size={i ? 32 : 148} weight={i ? 'regular' : 'thin'} aria-hidden="true" /></i>
+              <h3>{whole(name)}</h3>
+              <p>{text}</p>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
   )
 }

@@ -1,14 +1,21 @@
-import { Bell, Camera, Cloud, Code, Cpu, FingerprintSimple, MapPin, Sparkle } from '@phosphor-icons/react'
+import { useId } from 'react'
+import { Bell, Camera, Code, Cpu, FingerprintSimple, MapPin, Sparkle } from '@phosphor-icons/react'
 
 // The kit every drawing is made of. A shape is [x, y, width, height, radius] in one of the theme's colours (see .sd-scene).
-export const Box = ({ at: [x, y, width, height, rx = 4], c = 'a' }) => <rect {...{ x, y, width, height, rx }} className={`sd-${c}`} />
-export const Tick = ({ x, y, d = 0, r = 9, c = 'a' }) => (
+// The larger sheets and blocks throw a soft shade on what lies behind them.
+const Box = ({ at: [x, y, width, height, rx = 4], c = 'a' }) => (
+  <>
+    {(c === 'w' || c === 'a') && width > 40 && height > 24 && [3, 7].map((far) => <rect key={far} x={x + far / 2} y={y + far} width={width - far} height={height} rx={rx} className="sd-shade" />)}
+    <rect {...{ x, y, width, height, rx }} className={`sd-${c}`} />
+  </>
+)
+const Tick = ({ x, y, d = 0, r = 9, c = 'a' }) => (
   <Go k="pop" d={d}><circle cx={x} cy={y} r={r} className={`sd-${c}`} /><path className="sd-tick" pathLength="1" style={{ '--d': `${d + 0.15}s` }} d={`M${x - r * 0.42} ${y}l${r * 0.3} ${r * 0.33} ${r * 0.52}-${r * 0.62}`} /></Go>
 )
-export const Person = ({ x, y, c = 'b', s = 1 }) => <g transform={`translate(${x} ${y}) scale(${s})`} className={`sd-${c}`}><circle cy="-9" r="8" /><path d="M-14 15a14 13 0 0 1 28 0z" strokeLinejoin="round" /></g>
+const Person = ({ x, y, c = 'b', s = 1 }) => <g transform={`translate(${x} ${y}) scale(${s})`} className={`sd-${c}`}><circle cy="-9" r="8" /><path d="M-14 15a14 13 0 0 1 28 0z" strokeLinejoin="round" /></g>
 // One movement: k names it, d is when it starts, x and y are where it comes from (or, for 'pass', how far it travels).
-export const Go = ({ k, d = 0, x = 0, y = 0, children }) => <g className={`sd-go sd-${k}`} style={{ '--d': `${d}s`, '--x': `${x}px`, '--y': `${y}px` }}>{children}</g>
-export const Rows = ({ x, y, w, gap = 14, h = 6, d = 0, c = 'b' }) => w.map((width, i) => <Go key={i} k="growx" d={d + i * 0.14}><Box at={[x, y + i * gap, width, h, h / 2]} c={c} /></Go>)
+const Go = ({ k, d = 0, x = 0, y = 0, children }) => <g className={`sd-go sd-${k}`} style={{ '--d': `${d}s`, '--x': `${x}px`, '--y': `${y}px` }}>{children}</g>
+const Rows = ({ x, y, w, gap = 14, h = 6, d = 0, c = 'b' }) => w.map((width, i) => <Go key={i} k="growx" d={d + i * 0.14}><Box at={[x, y + i * gap, width, h, h / 2]} c={c} /></Go>)
 const Icon = ({ of: Of, x, y, size = 24, c = 'a' }) => <Of x={x} y={y} width={size} height={size} className={`sd-${c}`} />
 const Phone = ({ x, y, w = 60, h = 124, children }) => <><Box at={[x, y, w, h, 13]} c="b" /><Box at={[x + 4, y + 4, w - 8, h - 8, 9.5]} c="w" />{children}</>
 
@@ -103,16 +110,17 @@ const scenes = {
     <path className="sd-dash" d="M160 50v76" /><path className="sd-line sd-draw" pathLength="1" style={{ '--d': '.4s' }} d="M52 112l36-26 36 14 36-32 36 16 36-20 36 8" />
     {[[52, 112], [88, 86], [124, 100], [160, 68], [196, 84], [232, 64], [268, 72]].map(([x, y], i) => <Go key={x} k="pop" d={0.4 + i * 0.14}><circle cx={x} cy={y} r="7" className="sd-a" /></Go>)}
   </>,
-  // Every path of the contract is tested, line by line.
+  // From one start the test runs down every path, and each one comes out right.
   contract: <>
-    <Box at={[64, 18, 192, 140, 16]} c="w" />
-    {[[0, 48, 62], [14, 70, 26], [14, 34, 58], [0, 78, 0]].map(([dent, one, two], i) => <g key={i}><Rows x={108 + dent} y={39 + i * 30} w={[one]} d={i * 0.15} h={8} c="a" />{two > 0 && <Rows x={116 + dent + one} y={39 + i * 30} w={[two]} d={0.1 + i * 0.15} h={8} />}<Tick x={86} y={43 + i * 30} d={0.6 + i * 0.3} /></g>)}
+    {[40, 88, 136].map((y, i) => <g key={y}><path className="sd-way" d={`M84 88h26q14 0 14 ${i === 1 ? '0h' : i ? '14v20q0 14 14 14h' : '-14v-20q0-14 14-14h'}${i === 1 ? 82 : 68}`} /><path className="sd-line sd-draw" pathLength="1" style={{ '--d': `${0.3 + i * 0.5}s` }} d={`M84 88h26q14 0 14 ${i === 1 ? '0h' : i ? '14v20q0 14 14 14h' : '-14v-20q0-14 14-14h'}${i === 1 ? 82 : 68}`} />
+      <Box at={[204, y - 18, 76, 36, 12]} c="w" /><Box at={[216, y - 3, 26, 6, 3]} c="b" /><Tick x={262} y={y} d={0.9 + i * 0.5} r={10} /></g>)}
+    <Go k="pop"><Box at={[40, 62, 52, 52, 16]} /></Go><Rows x={52} y={78} w={[28, 18]} gap={13} d={0.2} c="k" />
   </>,
-  // The screen says what will happen, then the press adds a block.
+  // The app says plainly how far the action has come, step after step.
   onchain: <>
-    <Box at={[88, 12, 144, 98, 14]} c="w" /><Rows x={102} y={26} w={[70, 116, 96]} />
-    <Go k="press" d={0.9}><Box at={[102, 74, 116, 24, 12]} /><Box at={[140, 83, 40, 6, 3]} c="k" /></Go>
-    {[52, 110, 168, 226].map((x, i) => <g key={x}>{i > 0 && <Go k="growx" d={i > 2 ? 1.2 : 0}><Box at={[x - 18, 141, 18, 6, 3]} c="b" /></Go>}<Go k={i > 2 ? 'slide' : 'fade'} d={i > 2 ? 1.35 : 0} y={-30}><Box at={[x, 124, 42, 40, 11]} c={i > 2 ? 'a' : 'b'} /></Go></g>)}
+    <Box at={[44, 18, 232, 140, 18]} c="w" /><Rows x={64} y={38} w={[92, 58]} gap={16} h={7} /><Box at={[212, 34, 44, 26, 9]} c="c" />
+    <Box at={[78, 91, 164, 6, 3]} c="c" /><Go k="growx" d={0.4}><Box at={[78, 91, 82, 6, 3]} /></Go><Go k="growx" d={1.3}><Box at={[160, 91, 82, 6, 3]} /></Go>
+    {[78, 160, 242].map((x, i) => <g key={x}><circle cx={x} cy="94" r="15" className="sd-c" /><Tick x={x} y={94} d={0.2 + i * 0.85} r={15} /><Go k="fade" d={0.35 + i * 0.85}><Box at={[x - 18, 124, 36, 7, 3.5]} c={i === 2 ? 'a' : 'b'} /></Go></g>)}
   </>,
   // The card goes into the wallet and the wallet confirms.
   wallet: <>
@@ -208,11 +216,13 @@ const scenes = {
     {[40, 220].map((x) => <g key={x}><Go k="pop" d={0.8}><Box at={[x + 11, 42, 38, 36, 10]} /></Go><Rows x={x + 11} y={90} w={[38, 28, 34]} gap={13} d={1} /></g>)}
     <Go k="pop"><Box at={[122, 50, 76, 76, 22]} /><Icon of={Code} x={140} y={68} size={40} c="k" /></Go>
   </>,
-  // Work waits on the phone, then goes up when the signal is back.
+  // Edits made apart, one on each device, end up in both lists.
   offline: <>
-    <Phone x={50} y={16} w={84} h={144} />{[34, 66, 98].map((y, i) => <g key={y}><Box at={[62, y, 60, 24, 8]} c="c" /><Go k="pop" d={0.8 + i * 0.25}><Box at={[62, y, 60, 24, 8]} /></Go><Box at={[71, y + 9, 28, 6, 3]} c="k" /></g>)}
-    {[0, 1, 2].map((i) => <Go key={i} k="pass" d={0.7 + i * 0.25} x={64}><Box at={[136, 40 + i * 32, 22, 12, 6]} /></Go>)}
-    <Icon of={(p) => <Cloud weight="fill" {...p} />} x={176} y={32} size={108} c="b" /><Tick x={236} y={92} d={1.7} r={14} />
+    <Phone x={52} y={16} w={80} h={144} /><Box at={[164, 34, 118, 92, 13]} c="b" /><Box at={[168, 38, 110, 84, 9.5]} c="w" /><Box at={[154, 128, 138, 8, 4]} c="b" />
+    {[32, 60, 88, 116].map((y) => <Box key={y} at={[62, y, 60, 20, 7]} c="c" />)}{[46, 64, 82, 100].map((y) => <Box key={y} at={[178, y, 90, 13, 5]} c="c" />)}
+    <Go k="growx" d={0.3}><Box at={[62, 60, 60, 20, 7]} /></Go><Go k="growx" d={0.7}><Box at={[178, 82, 90, 13, 5]} c="b" /></Go>
+    <Go k="growx" d={1.5}><Box at={[178, 64, 90, 13, 5]} /></Go><Go k="growx" d={1.7}><Box at={[62, 88, 60, 20, 7]} c="b" /></Go>
+    <Tick x={130} y={20} d={2.2} r={12} /><Tick x={278} y={36} d={2.3} r={12} />
   </>,
   // What the phone can sense, around the phone.
   sensors: <>
@@ -232,5 +242,14 @@ const scenes = {
 }
 
 export default function ServiceScene({ of }) {
-  return <svg viewBox="0 0 320 176" className="sd-scene" aria-hidden="true">{scenes[of] ?? scenes.dashboard}</svg>
+  const id = useId() // each drawing keeps its own light, since neighbours show other services' colours
+  return (
+    <svg viewBox="0 0 320 176" className="sd-scene" style={{ '--lit-a': `url(#${id}a)`, '--lit-w': `url(#${id}w)` }} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}a`} x2=".5" y2="1"><stop style={{ stopColor: 'var(--hi)' }} /><stop offset="1" style={{ stopColor: 'var(--sv)' }} /></linearGradient>
+        <linearGradient id={`${id}w`} x2=".3" y2="1"><stop stopColor="#fff" /><stop offset="1" style={{ stopColor: 'color-mix(in srgb,var(--c1) 55%,#fff)' }} /></linearGradient>
+      </defs>
+      {scenes[of] ?? scenes.dashboard}
+    </svg>
+  )
 }

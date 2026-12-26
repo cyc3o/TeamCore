@@ -1,0 +1,8 @@
+/* The top of a service's page, and the colours the rest of that page is made from: two pale grounds and one deep accent that carries white text. */
+.sv-custom-software-development { --c1:#e4eaff; --c2:#b9ccff; --sv:#2f55e8; }
+.sv-ai-powered-software-solutions { --c1:#efe6ff; --c2:#d3c2ff; --sv:#6a3fe0; }
+.sv-blockchain-web3-development { --c1:#e2f6ff; --c2:#aee0fb; --sv:#0f78b8; }
+.sv-web-application-development { --c1:#e0f8f1; --c2:#a9e8d8; --sv:#0c7f70; }
+.sv-hire-software-developers { --c1:#fff1dc; --c2:#ffd9a3; --sv:#a85a00; }
+.sv-mobile-app-development { --c1:#ffe8f1; --c2:#ffc4da; --sv:#c22c6b; }
+.sv-top .ph-words h1 { font-size:clamp(36px,4.1vw,62px); text-wrap:balance; } .sv-top .ph-words > p { font-size:19px; line-height:29px; }
