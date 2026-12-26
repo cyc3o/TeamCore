@@ -8,3 +8,5 @@
 @media (max-width:1000px) { .ph-grid { grid-template-columns:minmax(0,1fr); gap:36px; padding-block:30px 64px; } .ph-stage { width:min(100%,620px); margin-inline:auto; } }
 @media (max-width:760px) { .ph-words h1 { margin-top:26px; } .ph-words > p { font-size:19px; line-height:28px; } .ph-facts { gap:0; justify-content:space-between; margin-top:34px; } .ph-facts div + div { padding-left:18px; } .ph-facts dd { font-size:17px; gap:8px; } }
 @media (prefers-reduced-motion:reduce) { .ph-words { animation:none; } }
+/* Its --c2 is a run of colours, which cannot be mixed, so this one is written out. */
+.ph.pd-texelvane { background:radial-gradient(60% 75% at 84% 30%,#ffd9aee6,transparent),radial-gradient(52% 70% at 56% 6%,#efe0ff,transparent),linear-gradient(#f7f9ff,var(--hero) 92%); }

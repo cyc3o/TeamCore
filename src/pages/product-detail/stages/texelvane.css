@@ -1,0 +1,11 @@
+/* The Texelvane stage. 1cqw is 6.2 of the drawing's units. */
+.st { --px:0; --py:0; position:absolute; inset:0; }
+.st > * { position:absolute; transition:transform .7s var(--spring),opacity .3s; }
+.st-table { left:10.65cqw; top:67.6cqw; width:54.84cqw; overflow:visible; filter:drop-shadow(0 4cqw 4cqw #6a45c44d); transform:translate(calc(var(--px) * -.8cqw),calc(var(--py) * -.5cqw)); }
+.st-vase { left:11.45cqw; top:6.13cqw; width:53.23cqw; height:70.97cqw; opacity:0; transform:translateY(-5cqw); } .ready .st-vase { opacity:1; transform:none; }
+.st-wells { left:65.6cqw; top:71.4cqw; display:flex; gap:1cqw; padding:1.3cqw; border-radius:7cqw; background:#fff; box-shadow:0 3.6cqw 6cqw -2.4cqw #6a45c480; transform:translate(calc(var(--px) * 1.8cqw),calc(var(--py) * 1.4cqw)); }
+.st-wells canvas { width:9.16cqw; height:9.16cqw; scale:.72; transition:scale .6s var(--spring); } .st-wells .on { scale:1; }
+.st-lean { inset:0; opacity:0; transform:translate(12cqw,-6cqw); } .ready .st-lean { opacity:1; transform:translate(calc(var(--px) * .8cqw),calc(var(--py) * .6cqw)); }
+/* its bristles end at the point it is moved to */
+.st-brush { position:absolute; left:-6.6cqw; top:-55.2cqw; width:13.2cqw; transform-origin:50% 99%; overflow:visible; will-change:transform; }
+@media (prefers-reduced-motion:reduce) { .st *,.st > * { transition:none; } }
