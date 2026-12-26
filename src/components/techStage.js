@@ -1,4 +1,5 @@
-import { BackSide, BufferAttribute, BufferGeometry, CatmullRomCurve3, Color, ConeGeometry, CylinderGeometry, DynamicDrawUsage, ExtrudeGeometry, FrontSide, Group, LatheGeometry, LinearSRGBColorSpace, Mesh, PerspectiveCamera, Scene, Shape, ShapePath, SphereGeometry, TorusGeometry, TubeGeometry, Vector2, Vector3, WebGLRenderer } from 'three'
+import { BackSide, BufferAttribute, BufferGeometry, CatmullRomCurve3, Color, ConeGeometry, CylinderGeometry, DynamicDrawUsage, ExtrudeGeometry, FrontSide, Group, LatheGeometry, LinearSRGBColorSpace, Mesh, PerspectiveCamera, Scene, Shape, ShapePath, SphereGeometry, TorusGeometry, TubeGeometry, Vector2, Vector3 } from 'three'
+import graphics, { sharp } from './graphics.js'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js'
 import { mergeGeometries, toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
@@ -117,8 +118,8 @@ const drop = (o) => o.traverse((m) => { m.geometry?.dispose(); m.material?.dispo
 const breath = () => new Promise((r) => setTimeout(r, 16))
 
 // host: the element to fill. spot(w, h) says where the object goes: [centre x, centre y, radius], in pixels.
-export default async function techStage(host, { quiet, spot, lost }) {
-  const renderer = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' })
+export default async function techStage(host, { quiet, spot, lost, soft }) {
+  const renderer = await graphics(soft)
   const canvas = renderer.domElement, scene = new Scene(), camera = new PerspectiveCamera(20, 1, 1, 40), look = new Group()
   camera.position.z = 11
   scene.add(look)
@@ -128,10 +129,13 @@ export default async function techStage(host, { quiet, spot, lost }) {
   const fit = () => {
     const w = host.clientWidth, h = host.clientHeight
     if (!w || !h) return
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2, 2880 / w)); renderer.setSize(w, h, false)
     const [x, y, r] = spot(w, h)
+    // Without a graphics card only the part around the object is drawn.
+    const l = renderer.soft ? Math.max(0, Math.round(x - r * 2.15)) : 0, t = renderer.soft ? Math.max(0, Math.round(y - r * 2.15)) : 0, cw = (renderer.soft ? Math.min(w, Math.round(x + r * 2.15)) : w) - l, ch = (renderer.soft ? Math.min(h, Math.round(y + r * 2.15)) : h) - t
+    if (renderer.soft) canvas.style.cssText = `left:${l}px;top:${t}px;width:${cw}px;height:${ch}px`
+    renderer.setPixelRatio(sharp(w)); renderer.setSize(cw, ch, false)
     camera.aspect = w / h; camera.fov = (Math.atan(((1.7 / r) * h) / 2 / 11) * 360) / Math.PI
-    camera.setViewOffset(w, h, w / 2 - x, h / 2 - y, w, h)
+    camera.setViewOffset(w, h, w / 2 - x + l, h / 2 - y + t, cw, ch)
   }
   const build = (name) => {
     const g = new Group(); g.visible = false; look.add(g)
@@ -171,7 +175,9 @@ export default async function techStage(host, { quiet, spot, lost }) {
       const made = build(name)
       // Its shaders are prepared before it steps on, so the change never stutters.
       made.g.visible = true
-      await renderer.compileAsync(made.g, camera, scene)
+      // A driver that never gets them ready is treated like one that is not there.
+      const late = await Promise.race([renderer.compileAsync(made.g, camera, scene), new Promise((r) => setTimeout(r, 5000, 'late'))])
+      if (late === 'late' && !gone && mine === turn) throw new Error('The graphics card does not answer')
       if (gone || mine !== turn) { look.remove(made.g); drop(made.g); return }
       made.g.visible = false
       if (next) { look.remove(next.g); drop(next.g) }

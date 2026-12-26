@@ -64,11 +64,13 @@ export default function HashChain() {
       if (!e.some((x) => x.isIntersecting)) return
       near.disconnect()
       const host = stage.current, blocks = [...box.current.querySelectorAll('.chain-block')]
-      import('./chainScene.js').then(({ default: make }) => live && make(host, blocks, { quiet: still() })).then((made) => {
+      // If the graphics card is taken away, the chain comes straight back drawn by the processor (graphics.js).
+      const start = (soft) => import('./chainScene.js').then(({ default: make }) => live && make(host, blocks, { quiet: still(), soft, lost: () => { scene.current?.stop(); scene.current = null; if (live) start(true) } })).then((made) => {
         if (!made) return
         if (live) scene.current = made
         else made.stop()
-      }).catch(() => { /* no WebGL: the icons stay */ })
+      }).catch(() => { /* the icons stay */ })
+      start()
     }, { rootMargin: '900px' })
     near.observe(box.current)
     return () => { live = false; near.disconnect(); scene.current?.stop(); scene.current = null }

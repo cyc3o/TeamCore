@@ -29,9 +29,12 @@ export default function HeroScene({ pic, nearer }) {
     if (!fragment || still()) return
     // A fresh canvas each time: once its context is released, a canvas cannot be used again.
     const canvas = document.createElement('canvas')
-    const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' })
+    // Without a graphics card the same picture drifts slowly instead.
+    const drift = () => { const i = document.createElement('i'); i.className = 'hero-drift'; el.append(i); return () => i.remove() }
+    const gl = canvas.getContext('webgl', { failIfMajorPerformanceCaveat: true, alpha: false, antialias: false, depth: false, powerPreference: 'low-power' })
     const run = gl && program(gl, fragment)
-    if (!run) return
+    if (!run) return drift()
+    let calm
     el.append(canvas)
     let raf = 0, t = 0, last = 0, seen = true, ready = false, gone = false
     const image = new Image()
@@ -79,8 +82,10 @@ export default function HeroScene({ pic, nearer }) {
       view.observe(el)
     }
     image.src = heroPicture(pic)
-    canvas.addEventListener('webglcontextlost', () => { gone = true; cancelAnimationFrame(raf); canvas.remove() })
+    canvas.addEventListener('webglcontextlost', () => { gone = true; if (!calm) { cancelAnimationFrame(raf); canvas.remove(); calm = drift() } })
     return () => {
+      calm ||= () => {}
+      calm()
       gone = true
       cancelAnimationFrame(raf)
       resize.disconnect()

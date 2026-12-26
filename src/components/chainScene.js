@@ -1,4 +1,5 @@
-import { BackSide, Color, ExtrudeGeometry, FrontSide, Group, Mesh, Path, PerspectiveCamera, Quaternion, Scene, Shape, Vector3, WebGLRenderer } from 'three'
+import { BackSide, Color, ExtrudeGeometry, FrontSide, Group, Mesh, Path, PerspectiveCamera, Quaternion, Scene, Shape, Vector3 } from 'three'
+import graphics, { sharp } from './graphics.js'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { glassPaint, mat, oval, solidPaint } from './studio.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
@@ -29,8 +30,8 @@ const spring = (s, to, dt, k = 90, c = 11) => { s.v += ((to - s.x) * k - s.v * c
 // Built in small steps with a breath between them, so the page keeps scrolling smoothly meanwhile.
 const breath = () => new Promise((r) => setTimeout(r, 24))
 
-export default async function chainScene(host, slots, { quiet }) {
-  const renderer = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' })
+export default async function chainScene(host, slots, { quiet, lost, soft }) {
+  const renderer = await graphics(soft)
   const canvas = renderer.domElement
   const scene = new Scene(), camera = new PerspectiveCamera(22, 1, 10, 9000)
   await breath()
@@ -38,7 +39,7 @@ export default async function chainScene(host, slots, { quiet }) {
   for (const make of glyphs) { await breath(); inside.push(make()) }
   await breath()
   const white = new Color('#ffffff'), steel = new Color('#c9d4ff')
-  let blocks = [], joins = [], size = 100, across = true, t = 0, last = 0, raf = 0, seen = false, gone = false
+  let blocks = [], joins = [], size = 100, across = true, t = 0, last = 0, raf = 0, seen = false, gone = false, stopped = false
   let broken = -1, brokeAt = 0, hover = -1, pulse = -1.5
   const mouse = { x: 0, y: 0 }
 
@@ -60,7 +61,7 @@ export default async function chainScene(host, slots, { quiet }) {
   const fit = () => {
     const w = host.clientWidth, h = host.clientHeight, box = host.getBoundingClientRect()
     if (!w || !h) return
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2, 3840 / w))
+    renderer.setPixelRatio(sharp(w))
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     // Far enough back that blocks at the ends of a wide window keep their shape.
@@ -162,7 +163,7 @@ export default async function chainScene(host, slots, { quiet }) {
   const view = new IntersectionObserver((e) => { seen = e.at(-1).isIntersecting; play() })
   const move = (e) => { mouse.x = (e.clientX / innerWidth) * 2 - 1; const r = host.getBoundingClientRect(); mouse.y = Math.max(-1, Math.min(1, 1 - ((e.clientY - r.top) / r.height) * 2)) }
   if (!quiet && matchMedia('(hover:hover)').matches) addEventListener('pointermove', move, { passive: true })
-  canvas.addEventListener('webglcontextlost', () => { gone = true; cancelAnimationFrame(raf); canvas.remove(); host.classList.remove('ready') })
+  canvas.addEventListener('webglcontextlost', () => { gone = true; cancelAnimationFrame(raf); canvas.remove(); host.classList.remove('ready'); if (!stopped) lost?.() })
   // Shaders are prepared before the first frame, so scrolling in never waits for them.
   renderer.compileAsync(scene, camera).then(() => {
     if (gone) return
@@ -174,7 +175,7 @@ export default async function chainScene(host, slots, { quiet }) {
     cut(n) { broken = n; brokeAt = quiet ? t - 9 : t; if (quiet && !gone) settle() },
     point(n) { hover = n },
     stop() {
-      gone = true
+      gone = stopped = true
       cancelAnimationFrame(raf); resize.disconnect(); view.disconnect(); removeEventListener('pointermove', move)
       clear(); [shell, ring, ...inside].forEach((g) => g.dispose()); renderer.dispose(); renderer.forceContextLoss(); canvas.remove()
     },

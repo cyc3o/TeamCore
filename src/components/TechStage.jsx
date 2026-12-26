@@ -11,19 +11,19 @@ const inCard = (w, h) => [w / 2, h / 2, w * 0.37]
 export default function TechStage({ name, small }) {
   const box = useRef(null), stage = useRef(null), want = useRef(name)
   want.current = name
-  // Browsers take the graphics away now and then (a sleeping laptop, a busy card, a long-open tab). The flat logo stands in, and the
-  // object comes back by itself: soon at first, then less often, and again when the visitor returns to the tab.
+  // Browsers take the graphics card away now and then (a sleeping laptop, little memory, a long-open tab). The object then comes straight
+  // back, drawn by the processor instead (graphics.js); the flat logo only stands in until it is ready.
   useEffect(() => {
-    let live = true, wait = 0, tries = 0, busy = false
+    let live = true, wait = 0, tries = 0, busy = false, soft = false
     const host = box.current
-    const again = () => { clearTimeout(wait); if (live && tries < 6) wait = setTimeout(start, Math.min(15000, 500 * 2 ** tries++)) }
-    const lost = () => { if (busy && !stage.current) return; stage.current?.stop(); stage.current = null; again() }
+    const again = () => { clearTimeout(wait); if (live && tries < 6) wait = setTimeout(start, Math.min(15000, 100 * 3 ** tries++)) }
+    const lost = () => { if (busy && !stage.current) return; stage.current?.stop(); stage.current = null; soft = true; again() }
     async function start() {
       if (!live || busy || stage.current) return
       busy = true
       try {
         const { default: make } = await import('./techStage.js')
-        const made = live && await make(host, { quiet: still(), spot: small ? inCard : beside, lost })
+        const made = live && await make(host, { quiet: still(), spot: small ? inCard : beside, lost, soft })
         if (!made) return
         if (!live) { made.stop(); return }
         stage.current = made
