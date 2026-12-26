@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, Check, FileText } from '../../icons.js'
+import { arrived } from '../Pulse.jsx'
 import { still } from '../useSeen.js'
 import Folder from './Folder.jsx'
 import { LIMITS, MAX_FILE, checkFields, checkFile } from './rules.js'
@@ -75,7 +76,7 @@ export default function ApplyForm({ role, ticked, mail }) {
     const answer = await sending.current.done
     sending.current = null
     if (answer.ok) {
-      setSent(1); setState('sent')
+      setSent(1); setState('sent'); arrived('apply')
       timer.current = setTimeout(() => setState('thanks'), still() ? 0 : 2100)
       return
     }
@@ -134,7 +135,7 @@ export default function ApplyForm({ role, ticked, mail }) {
               <span className="ap-label" id="ap-resume-label">Résumé</span>
               <div className={`ap-drop${file ? ' full' : ''}${errors.resume ? ' wrong' : ''}`} onClick={(e) => { if (!e.target.closest('button')) picker.current.click() }}>
                 <FileText size={28} aria-hidden="true" />
-                <p id="ap-resume-file">{file ? <><b>{file.name}</b><span>{weight(file.size)}</span></> : <><b>{over ? 'Let Go to Add It' : 'Add Your PDF'}</b><span>Up to 5 MB<i>, dropped here or chosen</i></span></>}</p>
+                <p id="ap-resume-file">{file ? <><b>{file.name}</b><span>{weight(file.size)}</span></> : <><b>{over ? 'Let Go to Add It' : 'Add Your PDF'}</b><span>Up to 4 MB<i>, dropped here or chosen</i></span></>}</p>
                 <button type="button" id="ap-resume" aria-labelledby="ap-resume-label ap-resume" aria-describedby="ap-resume-file ap-resume-more" onClick={() => picker.current.click()}>{file ? 'Replace' : 'Choose a File'}</button>
                 {file && <button type="button" onClick={remove}>Remove<span className="sr"> Résumé</span></button>}
                 <input ref={picker} type="file" accept="application/pdf,.pdf" hidden onChange={(e) => { const list = [...e.target.files]; e.target.value = ''; take(list) }} />

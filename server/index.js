@@ -1,29 +1,40 @@
 import express from 'express'
-import { appendFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import applyRoute from './apply.js'
+import openStore from './store.js'
 
 const app = express()
 const here = (p) => fileURLToPath(new URL(p, import.meta.url))
-// What visitors send is kept here. DATA_DIR points it somewhere else, for tests or a disk of its own.
-const data = path.resolve(process.env.DATA_DIR || here('.'))
+// What visitors send is kept in this folder, or goes to Telegram (see store.js). DATA_DIR points the folder somewhere else,
+// for tests or a disk of its own.
+const store = openStore(path.resolve(process.env.DATA_DIR || here('.')))
 // Behind a proxy every visitor would look like one address; TRUST_PROXY=1 says that one proxy may name the real one.
-if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY) || process.env.TRUST_PROXY)
-app.use('/api/apply', applyRoute(data))
+if (process.env.VERCEL) app.set('trust proxy', 1)
+else if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY) || process.env.TRUST_PROXY)
+app.use('/api/apply', applyRoute(store))
 app.use(express.json({ limit: '20kb' }))
 
-// Enquiries are appended to inbox.jsonl in the data folder. Swap for email or a database before going live.
 app.post('/api/contact', async (req, res) => {
   const pick = (k) => String(req.body?.[k] ?? '').trim().slice(0, 4000)
   const entry = { name: pick('name'), email: pick('email'), company: pick('company'), phone: pick('phone'), interest: pick('interest'), details: pick('details') }
   if (!entry.name || !/^\S+@\S+\.\S+$/.test(entry.email) || !entry.details)
     return res.status(400).json({ error: 'Name, a valid email and project details are required.' })
   try {
-    await appendFile(path.join(data, 'inbox.jsonl'), JSON.stringify({ ...entry, at: new Date().toISOString() }) + '\n')
+    await store.saveMessage({ ...entry, at: new Date().toISOString() })
     res.json({ ok: true })
-  } catch {
+  } catch (e) {
+    console.error('Could not save a message:', e.code || e.name)
     res.status(500).json({ error: 'Could not save your message.' })
+  }
+})
+
+// When the latest messages came in, for the home page: only what kind and when.
+app.get('/api/pulse', async (req, res) => {
+  res.set('Cache-Control', 'public, max-age=0, s-maxage=30')
+  try { res.json({ recent: await store.recent() }) } catch (e) {
+    console.error('Could not read the latest arrivals:', e.code || e.name)
+    res.set('Cache-Control', 'no-store').status(503).json({ recent: [] })
   }
 })
 
@@ -43,4 +54,5 @@ app.use('/assets', (req, res) => {
 })
 // Every other address is a page of the site: hand back the app and let the router decide.
 app.get(/^\/(?!api\/).*/, (req, res) => res.sendFile(here('../dist/index.html')))
-app.listen(process.env.PORT || 3001, () => console.log(`API on http://localhost:${process.env.PORT || 3001}`))
+if (!process.env.VERCEL) app.listen(process.env.PORT || 3001, () => console.log(`API on http://localhost:${process.env.PORT || 3001}`))
+export default app

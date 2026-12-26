@@ -1,8 +1,9 @@
-import { a } from '../data.js'
 import { Button } from '../components/ui.jsx'
 import Nav from '../components/Nav.jsx'
 import Globe from '../components/Globe.jsx'
 import Mark3D from '../components/Mark3D.jsx'
+import Pulse from '../components/Pulse.jsx'
+import Rating from '../components/Rating.jsx'
 
 export default function Hero() {
   return (
@@ -17,10 +18,7 @@ export default function Hero() {
             <Button>Get Started</Button>
             <Button href="#why" variant="text">Who we are</Button>
           </div>
-          <div className="rating">
-            <div className="faces">{[1, 2, 3].map((n) => <img key={n} src={a(`avatar-${n}.webp`)} alt="" />)}</div>
-            <p><b>4.9 / 5</b><span>from 30+ partners</span></p>
-          </div>
+          <div className="trust"><Rating /><Pulse /></div>
         </div>
         <Mark3D />
       </div>

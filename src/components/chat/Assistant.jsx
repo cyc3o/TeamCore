@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { arrived } from '../Pulse.jsx'
 import { ArrowDown, ArrowUp, DotsThree, Plus, X } from '../../icons.js'
 import Avatar from './Avatar.jsx'
 import { Hold, LightSwitch, LinkCard, menuIcons, More, Shelf, Sign, Ticks, Tray, Wall, Welcome } from './Extras.jsx'
@@ -86,7 +87,7 @@ export default function Assistant() {
     try {
       const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...b, interest: 'Chat' }) })
       if (!res.ok) throw 0
-      mark('Sent'); speak(m.sent())
+      mark('Sent'); arrived('chat'); speak(m.sent())
     } catch { mark('Not Sent'); speak(m.failed()) }
   }
   const ask = (t, spot) => { say(t, true, spot); if (matchMedia('(hover: hover)').matches) field.current.focus({ preventScroll: true }) }

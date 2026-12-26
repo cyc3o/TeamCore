@@ -1,12 +1,10 @@
 import express from 'express'
 import { randomUUID } from 'node:crypto'
-import { appendFile, mkdir, rm, stat, truncate, writeFile } from 'node:fs/promises'
-import path from 'node:path'
 import { roles } from '../src/pagedata.js'
 import { MAX_FILE, checkFields, checkFile } from '../src/components/apply/rules.js'
 
 // POST /api/apply takes one body: four bytes with the length of the JSON, the JSON, then the résumé's own bytes.
-// Applications go to applications.jsonl and résumés to resumes/<random id>.pdf in the data folder. Nothing here is ever served.
+// Where it is kept is up to store.js. Nothing here is ever served.
 const HEAD = 24 * 1024, HOUR = 3600_000, TRIES = 10
 
 // Ten tries an hour for each address. An IPv6 visitor owns a whole /64, so that counts as one address.
@@ -39,19 +37,7 @@ function open(body) {
   } catch { return null }
 }
 
-// Adds one line to the list, one at a time. If the disk fills up halfway, the piece that was written is cut off again,
-// so it cannot run into the next application.
-let queue = Promise.resolve()
-function addLine(file, line) {
-  const turn = queue.then(async () => {
-    const before = await stat(file).then((s) => s.size, () => 0)
-    try { await appendFile(file, line, { mode: 0o600 }) } catch (e) { await truncate(file, before).catch(() => {}); throw e }
-  })
-  queue = turn.catch(() => {})
-  return turn
-}
-
-export default function applyRoute(folder) {
+export default function applyRoute(store) {
   const route = express.Router()
   route.post('/', limit, express.raw({ type: 'application/octet-stream', limit: MAX_FILE + HEAD, inflate: false }), async (req, res) => {
     const sent = open(req.body)
@@ -64,16 +50,11 @@ export default function applyRoute(folder) {
     if (Object.keys(errors).length) return res.status(400).json({ error: 'Some answers need another look.', errors })
     const ticked = Array.isArray(sent.fields.ticked) ? sent.fields.ticked : []
 
-    const id = randomUUID(), resume = path.join(folder, 'resumes', `${id}.pdf`)
     try {
-      await mkdir(path.dirname(resume), { recursive: true, mode: 0o700 })
-      await writeFile(resume, sent.file, { flag: 'wx', mode: 0o600 })
-      const entry = { id, role: role.slug, ...values, ticked: [...role.bring, ...role.nice].filter((t) => ticked.includes(t)), resume: `resumes/${id}.pdf`, at: new Date().toISOString() }
-      await addLine(path.join(folder, 'applications.jsonl'), JSON.stringify(entry) + '\n')
+      await store.saveApplication({ id: randomUUID(), role: role.slug, ...values, ticked: [...role.bring, ...role.nice].filter((t) => ticked.includes(t)), at: new Date().toISOString() }, sent.file)
       res.json({ ok: true })
     } catch (e) {
-      // No résumé stays behind without its application. The log says what broke, never who applied.
-      await rm(resume, { force: true }).catch(() => {})
+      // The log says what broke, never who applied.
       console.error('Could not save an application:', e.code || e.name)
       res.status(500).json({ error: 'We could not save your application. Please try again, or apply by email.' })
     }

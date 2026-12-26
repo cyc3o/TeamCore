@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { arrived } from './Pulse.jsx'
 
 const failed = 'Could not send. Please try again.'
 
@@ -20,6 +21,7 @@ export function useEnquiry(least = 0) {
       await shown
       if (!res.ok) return setStatus({ text: data.error || failed, kind: 'err' })
       form.reset()
+      arrived('contact')
       setStatus({ text: 'Thanks — we’ve got it. We’ll reply within one business day.', kind: 'ok' })
     } catch {
       await shown
