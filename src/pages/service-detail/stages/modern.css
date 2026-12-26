@@ -1,0 +1,52 @@
+/* The stage of Platform Modernization: a lit house on four blocks, built from real planes. --u is one unit of the drawing. The base styles are the finished picture. */
+.vn { --u:calc(100cqw / 620 * 1.02); --px:0; --py:0; position:absolute; inset:0; perspective:calc(var(--u) * 1700); perspective-origin:50% 40%; }
+.vn-defs { position:absolute; width:0; height:0; }
+.vn-tilt,.vn-come,.vn-turn,.vn-quarter,.vn-corner,.vn-block { position:absolute; left:0; top:0; width:0; height:0; transform-style:preserve-3d; }
+.vn-tilt { left:50%; top:70%; transform:rotateX(calc(-21deg + var(--py) * 5deg)) rotateY(calc(var(--px) * 9deg)); }
+.vn-turn { transform:rotateY(45deg); }
+.vn-side,.vn-flat,.vn-under,.vn-awning,.vn-ground { position:absolute; backface-visibility:hidden; } .vn-side { overflow:hidden; }
+.vn-side > svg,.vn-flat > svg { position:absolute; inset:0; width:100%; height:100%; display:block; } .vn-side text { font-size:26px; font-weight:680; letter-spacing:-.035em; } .vn-side .vn-long { font-size:24.8px; }
+/* The sun stands to the right: a side that has turned to the left lies in shade. */
+.vn-side::after { content:''; position:absolute; inset:0; background:#4a1168; opacity:0; } .vn-rooms::after,.vn-wall::after { content:none; } .vn-shade { fill:#4a1168; opacity:0; } /* the wall's shade leaves the lit windows alone */
+
+.vn-ground { width:calc(var(--u) * 760); height:calc(var(--u) * 760); left:calc(var(--u) * -380); top:calc(var(--u) * -380); transform:translateY(1px) rotateX(90deg); background:radial-gradient(closest-side,#6d1b8573,#8a2aa33d 48%,#a03cba14 74%,transparent); }
+.vn-corner { transform:translate3d(calc(var(--u) * -73),0,calc(var(--u) * 73)); }
+.vn-under { width:calc(var(--u) * 210); height:calc(var(--u) * 210); left:calc(var(--u) * -105); top:calc(var(--u) * -105); transform:rotateX(90deg); background:radial-gradient(closest-side,#5a147099 55%,transparent); }
+.vn-rough { background:#a99db8; } .vn-flat.vn-rough { background:linear-gradient(90deg,transparent 48.5%,#8d80a0 48.500% 51.500%,transparent 51.500%),linear-gradient(transparent 48.5%,#8d80a0 48.500% 51.500%,transparent 51.500%),#d2cadb; }
+.vn-sheer { background:linear-gradient(160deg,#cf48e8,#8f1ea3); } .vn-flat.vn-sheer { background:linear-gradient(135deg,#f3a6ff,#dc6cf2); box-shadow:inset 0 0 0 calc(var(--u) * 2) #ffffff8c; }
+.vn-lamp { position:absolute; left:calc(var(--u) * 92); top:calc(var(--u) * 20); width:calc(var(--u) * 42); height:calc(var(--u) * 8); border-radius:calc(var(--u) * 4); background:#ffe08a; transform-origin:0 50%; }
+.vn-slab { background:linear-gradient(#fff,#e9d3f4); } .vn-step { background:radial-gradient(closest-side,#ffc861 84%,#ffe7b4 91%,#fffaf0 97%); }
+.vn-awning { background:repeating-linear-gradient(90deg,#0f8f80 0 calc(var(--u) * 14.75),#fff calc(var(--u) * 14.75) calc(var(--u) * 29.5)); transform-origin:50% 0; border-radius:0 0 calc(var(--u) * 5) calc(var(--u) * 5); }
+.vn-cap { background:linear-gradient(#b43cc9,#8f1ea3); } .vn-lid { background:linear-gradient(135deg,#e683f8,#c140d6); }
+.vn-person { position:absolute; left:0; width:calc(var(--u) * 16); height:calc(var(--u) * 30); fill:#7b2a8c; transform:translateX(calc(var(--u) * 96)); } .vn-person svg { display:block; width:100%; height:100%; } .vn-walk2 { fill:#0b6f64; transform:translateX(calc(var(--u) * 150)); } .vn-walk3 { fill:#a8431c; transform:translateX(calc(var(--u) * 116)); height:calc(var(--u) * 36); width:calc(var(--u) * 19); }
+.vn-hand { position:absolute; left:calc(var(--u) * 37.6); bottom:calc(var(--u) * 28); width:calc(var(--u) * 2.8); border-radius:calc(var(--u) * 1.4); background:#5b1068; transform-origin:50% 100%; } .vn-minute { height:calc(var(--u) * 16); transform:rotate(60deg); } .vn-hour { height:calc(var(--u) * 11); transform:rotate(-50deg); }
+
+/* The still picture: the left corner is new, the front one is on its way in, the old one stands beside it. */
+.vn-old { transform:translateZ(calc(var(--u) * 186)); } .vn-fresh { transform:translateX(calc(var(--u) * -58)); }
+.vn-quarter:nth-child(4) .vn-old,.vn-quarter:nth-child(2) .vn-fresh,.vn-quarter:nth-child(3) .vn-fresh { display:none; } .vn-quarter:nth-child(2) .vn-old,.vn-quarter:nth-child(3) .vn-old,.vn-quarter:nth-child(4) .vn-fresh { transform:none; }
+.vn-quarter:nth-child(4) .vn-side::after,.vn-quarter:nth-child(4) .vn-shade,.vn-quarter:nth-child(1) .vn-block .vn-side:nth-child(3)::after { opacity:.24; } .vn-quarter:nth-child(4) .vn-block .vn-side:nth-child(n + 3)::after { opacity:0; }
+
+/* ---------- Motion: a round of 24 seconds, a quarter for each corner. --k is the corner, --f the way a side looks. ---------- */
+@media (prefers-reduced-motion:no-preference) {
+  .vn-quarter .vn-block.vn-block { display:block; }
+  .vn-turn,.vn-block,.vn-block > *,.vn-lamp,.vn-side::after,.vn-shade { animation-duration:24s; animation-iteration-count:infinite; animation-fill-mode:both; animation-delay:-24.2s; animation-timing-function:linear; }
+  .vn-turn { animation-name:vn-turn; }
+  .vn-block,.vn-block > *,.vn-lamp { animation-delay:calc(var(--k) * 6s - 24.2s); } .vn-side::after,.vn-shade { animation-name:vn-sun; animation-delay:calc(var(--f) * 6s - 48.2s); }
+  .vn-old { animation-name:vn-out; } .vn-old > * { animation-name:vn-out-fade; } .vn-fresh { animation-name:vn-in; } .vn-fresh > * { animation-name:vn-in-fade; } .vn-lamp { animation-name:vn-lamp; }
+  .vn-person { animation:vn-walk1 13s -2s ease-in-out infinite both; } .vn-walk2 { animation-name:vn-walk2; animation-duration:16s; } .vn-walk3 { animation-name:vn-walk3; animation-duration:11s; }
+  .vn-hand { animation:vn-tick 12s linear infinite; } .vn-hour { animation-duration:144s; animation-delay:-60s; }
+  .vn-come { animation:vn-come 1.2s cubic-bezier(.2,.9,.25,1) both; }
+  .vn:not(.on) *,.vn:not(.on) *::after { animation-play-state:paused !important; }
+}
+@keyframes vn-come { from { transform:translateY(calc(var(--u) * 46)) scale3d(.82,.82,.82) rotateY(70deg); } }
+@keyframes vn-turn { 0% { transform:rotateY(135deg); animation-timing-function:cubic-bezier(.6,0,.2,1); } 6%,25% { transform:rotateY(45deg); animation-timing-function:cubic-bezier(.6,0,.2,1); } 31%,50% { transform:rotateY(-45deg); animation-timing-function:cubic-bezier(.6,0,.2,1); } 56%,75% { transform:rotateY(-135deg); animation-timing-function:cubic-bezier(.6,0,.2,1); } 81%,100% { transform:rotateY(-225deg); } }
+@keyframes vn-sun { 0%,25% { opacity:0; animation-timing-function:cubic-bezier(.6,0,.2,1); } 31%,56% { opacity:.24; } 57%,100% { opacity:0; } }
+@keyframes vn-out { 0%,7% { transform:none; animation-timing-function:cubic-bezier(.55,0,.2,1); } 12.5%,70% { transform:translateZ(calc(var(--u) * 186)); } 70.1%,100% { transform:none; } }
+@keyframes vn-out-fade { 0%,13% { opacity:1; } 15.5%,70.1% { opacity:0; } 70.2%,100% { opacity:1; } }
+@keyframes vn-in { 0%,11.5% { transform:translateX(calc(var(--u) * -186)); animation-timing-function:cubic-bezier(.55,0,.15,1); } 17.5%,70.2% { transform:none; } 70.3%,100% { transform:translateX(calc(var(--u) * -186)); } }
+@keyframes vn-in-fade { 0%,8.5% { opacity:0; } 11%,70.2% { opacity:1; } 70.3%,100% { opacity:0; } }
+@keyframes vn-lamp { 0%,17.5% { transform:scaleX(0); animation-timing-function:cubic-bezier(.2,.8,.2,1); } 20%,72% { transform:none; } 72.1%,100% { transform:scaleX(0); } }
+@keyframes vn-walk1 { 0%,12% { transform:translateX(calc(var(--u) * 20)); } 40%,58% { transform:translateX(calc(var(--u) * 128)); } 80%,88% { transform:translateX(calc(var(--u) * 196)); } 100% { transform:translateX(calc(var(--u) * 20)); } }
+@keyframes vn-walk2 { 0%,18% { transform:translateX(calc(var(--u) * 200)); } 45%,60% { transform:translateX(calc(var(--u) * 84)); } 78%,86% { transform:translateX(calc(var(--u) * 30)); } 100% { transform:translateX(calc(var(--u) * 200)); } }
+@keyframes vn-walk3 { 0%,25% { transform:translateX(calc(var(--u) * 100)); } 50%,75% { transform:translateX(calc(var(--u) * 176)); } 100% { transform:translateX(calc(var(--u) * 100)); } }
+@keyframes vn-tick { to { rotate:360deg; } }
