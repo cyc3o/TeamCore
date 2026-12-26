@@ -1,0 +1,31 @@
+/* Web3's stage. --u is one of the stage's 620 units. Base styles are the finished picture; the loop starts from it and returns to it. */
+.vw { --u:calc(100cqw / 620); --px:0; --py:0; --t:12s; position:absolute; inset:0; perspective:calc(var(--u) * 1600); perspective-origin:50% 40%; }
+.vw-world { position:absolute; inset:0; transform-style:preserve-3d; transform:rotateX(calc(7deg - var(--py) * 4deg)) rotateY(calc(-20deg + var(--px) * 6deg)); transition:transform .5s cubic-bezier(.2,.7,.3,1); }
+.vw-sheet,.vw-card { position:absolute; background:#fff; } .vw-world svg { display:block; width:100%; height:100%; font:600 21px 'Inter Variable',system-ui,sans-serif; letter-spacing:-.4px; fill:#09143c; }
+.vw-sheet { left:calc(var(--u) * 12); top:calc(var(--u) * 14); width:calc(var(--u) * 340); height:calc(var(--u) * 352); border-radius:calc(var(--u) * 10); background:linear-gradient(120deg,#fff 55%,#eaf6fd); }
+.vw-world .vw-code { font:550 20px 'Cascadia Code','SF Mono',Menlo,Consolas,monospace; letter-spacing:-.4px; white-space:pre; } .vw-world .vw-head { font-size:24px; font-weight:720; }
+.vw-card { left:calc(var(--u) * 326); top:calc(var(--u) * 40); width:calc(var(--u) * 268); height:calc(var(--u) * 316); border-radius:calc(var(--u) * 28); transform:translateZ(calc(var(--u) * 80)); }
+.vw-seal { position:absolute; left:calc(var(--u) * 536); top:calc(var(--u) * 296); width:calc(var(--u) * 84); height:calc(var(--u) * 84); transform:translateZ(calc(var(--u) * 92)); }
+.vw-line { fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1 2; } .vw-seal .vw-line { stroke-dasharray:none; }
+.vw-mark { transform-box:fill-box; transform-origin:0 50%; }
+.vw-chain { position:absolute; inset:0; transform:translate3d(calc(var(--px) * var(--u) * 5),calc(var(--py) * var(--u) * 3),0); transition:transform .5s cubic-bezier(.2,.7,.3,1); }
+.vw-block { position:absolute; width:calc(var(--u) * 200); height:calc(var(--u) * 180); overflow:visible; } .vw-new { opacity:0; } .vw-defs { position:absolute; width:0; height:0; }
+
+/* ---------- Motion. 0 to 8%: signed and locked. Then a new contract is read, signed, and becomes the next block ---------- */
+.vw-sheet { animation:vw-in .9s cubic-bezier(.2,.8,.2,1) both; --from:translate3d(calc(var(--u) * -50),calc(var(--u) * 20),calc(var(--u) * -160)); } .vw-card { animation:vw-in .9s .12s cubic-bezier(.2,.9,.2,1) both,vw-press var(--t) 1.2s infinite; --from:translate3d(calc(var(--u) * 40),0,calc(var(--u) * 260)); }
+@keyframes vw-in { from { opacity:0; transform:var(--from); } }
+.vw-chain { animation:vw-slide .9s .2s cubic-bezier(.2,.8,.2,1) both; } @keyframes vw-slide { from { opacity:0; translate:calc(var(--u) * -120) calc(var(--u) * -20); } }
+.vw-old { animation:vw-shift var(--t) 1.2s infinite; } .vw-first { animation-name:vw-leave; } .vw-new { animation:vw-lock var(--t) 1.2s infinite; }
+.vw-r0 { --d:0s; } .vw-r1 { --d:.75s; } .vw-r2 { --d:1.500s; }
+.vw-mark { animation:vw-read var(--t) calc(1.2s + var(--d)) infinite; } .vw-tick { animation:vw-tick var(--t) calc(1.2s + var(--d)) infinite; } .vw-pen { animation:vw-pen var(--t) 1.2s infinite; } .vw-seal { animation:vw-seal var(--t) 1.2s infinite both; }
+/* one pitch of the chain is 137.4 across and 22.4 down */
+@keyframes vw-shift { 0%,9% { transform:none; animation-timing-function:cubic-bezier(.6,0,.2,1); } 18%,72.500% { transform:translate(calc(var(--u) * -137.44),calc(var(--u) * -22.390)); animation-timing-function:ease-out; } 73.700% { transform:translate(calc(var(--u) * -141),calc(var(--u) * -23)); animation-timing-function:ease-in-out; } 77%,100% { transform:translate(calc(var(--u) * -137.44),calc(var(--u) * -22.390)); } }
+@keyframes vw-leave { 0%,9% { opacity:1; transform:none; animation-timing-function:cubic-bezier(.6,0,.2,1); } 15% { opacity:0; } 18%,100% { opacity:0; transform:translate(calc(var(--u) * -137.44),calc(var(--u) * -22.390)); } }
+@keyframes vw-lock { 0%,57% { opacity:0; transform:translate(calc(var(--u) * -20),calc(var(--u) * -190)) scale(.4); animation-timing-function:cubic-bezier(.3,0,.1,1); } 61% { opacity:1; } 66%,68.500% { opacity:1; transform:translate(calc(var(--u) * 40),calc(var(--u) * 6.500)); animation-timing-function:cubic-bezier(.7,0,.9,.6); } 72.500%,100% { opacity:1; transform:none; } }
+@keyframes vw-read { 0%,10% { transform:none; opacity:1; } 14%,20% { transform:none; opacity:0; } 20.100% { transform:scaleX(.03); opacity:1; animation-timing-function:cubic-bezier(.3,0,.1,1); } 25%,100% { transform:none; opacity:1; } }
+@keyframes vw-tick { 0%,10% { stroke-dashoffset:0; opacity:1; } 14%,22% { stroke-dashoffset:1; opacity:0; } 22.100% { stroke-dashoffset:1; opacity:1; } 26%,100% { stroke-dashoffset:0; opacity:1; } }
+@keyframes vw-pen { 0%,9% { stroke-dashoffset:0; opacity:1; } 13% { stroke-dashoffset:0; opacity:0; } 13.100%,42% { stroke-dashoffset:1; opacity:0; } 42.100% { stroke-dashoffset:1; opacity:1; animation-timing-function:cubic-bezier(.4,.1,.5,1); } 54%,100% { stroke-dashoffset:0; opacity:1; } }
+@keyframes vw-seal { 0%,9% { opacity:1; transform:translateZ(calc(var(--u) * 92)); } 13%,53.500% { opacity:0; transform:translateZ(calc(var(--u) * 260)) rotate(-40deg); animation-timing-function:cubic-bezier(.6,0,.9,.6); } 57.500%,100% { opacity:1; transform:translateZ(calc(var(--u) * 92)); } }
+@keyframes vw-press { 0%,57% { transform:translateZ(calc(var(--u) * 80)); animation-timing-function:ease-out; } 58.500% { transform:translateZ(calc(var(--u) * 58)); animation-timing-function:cubic-bezier(.3,0,.2,1.400); } 63%,100% { transform:translateZ(calc(var(--u) * 80)); } }
+.vw:not(.on) * { animation-play-state:paused; }
+@media (prefers-reduced-motion:reduce) { .vw * { animation:none !important; transition:none; } }
