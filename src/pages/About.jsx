@@ -1,12 +1,11 @@
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
-import { Footer, Web3 } from '../sections/Bottom.jsx'
+import { Footer } from '../sections/Bottom.jsx'
 import { Button, Eyebrow } from '../components/ui.jsx'
 import { about } from '../pagedata.js'
 import { SplitHead } from './parts.jsx'
 import Arch from './about/Arch.jsx'
 import Milestones from './about/Milestones.jsx'
-import Partners from './about/Partners.jsx'
 import Purpose from './about/Purpose.jsx'
 import './about/about.css'
 
@@ -55,12 +54,10 @@ export default function About() {
           </div>
         </section>
 
-        <Web3 />
-
         <section className="people-band">
           <div className="people-copy">
             <Eyebrow>THE PEOPLE BEHIND RYVONT</Eyebrow>
-            <h2>Visionary Minds. Significant Influence.</h2>
+            <h2>Different Minds. One Standard.</h2>
             <p className="people-lead">Behind every great solution is a team of people who care about getting it right.</p>
             <p className="people-text">Our people bring together diverse perspectives, specialised expertise and a shared passion for building meaningful digital experiences. The best work happens when talented people collaborate, challenge ideas and grow together.</p>
             <Button href="/careers" variant="light">Meet The Team</Button>
@@ -68,13 +65,8 @@ export default function About() {
           <img src="/assets/pages/about-team.webp" alt="" loading="lazy" />
         </section>
 
-        <section className="ab-partners">
-          <div className="wrap">
-            <h2>Your Trusted Software Development Partner</h2>
-            <Partners />
-          </div>
-        </section>
-        <Cta />
+        <Cta title="Like the Way We Think? Let's Talk." action="Tell us about yourselves" second="See what we do" secondHref="/services"
+          text="Tell us what you are trying to change and who it is for. We will answer honestly, even when the answer is not software." />
       </main>
       <Footer />
     </>

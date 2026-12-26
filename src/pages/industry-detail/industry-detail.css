@@ -34,6 +34,7 @@
 @keyframes id-done-0 { 0%,3% { scale:1; } 8%,16% { scale:0; } 21%,100% { scale:1; } } @keyframes id-done-1 { 0%,2% { scale:1; } 6%,27% { scale:0; } 32%,100% { scale:1; } } @keyframes id-done-2 { 0% { scale:1; } 4%,38% { scale:0; } 43%,100% { scale:1; } }
 
 /* What we build: six working pictures. */
+.id-uses a { font-weight:600; color:var(--deep); text-decoration:underline; text-decoration-color:var(--soft); text-decoration-thickness:2px; text-underline-offset:4px; transition:text-decoration-color .3s; } .id-uses a:hover { text-decoration-color:currentColor; }
 .id-bento { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
 .id-tile { display:flex; flex-direction:column; min-width:0; padding:24px; border-radius:28px; overflow:hidden; background:#fff; box-shadow:0 24px 50px -28px #2743e04d; }
 .id-wide { grid-column:span 2; }

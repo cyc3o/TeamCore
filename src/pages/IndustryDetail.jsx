@@ -30,8 +30,9 @@ export default function IndustryDetail({ slug }) {
 
         <section className="paper block joined">
           <div className="wrap">
-            <SplitHead small eyebrow="WHAT WE BUILD" title={d.buildTitle}>
-              <p>{d.name} products designed to connect experiences, information and operations.</p>
+            <SplitHead small eyebrow={d.buildMark} title={d.buildTitle}>
+              <p>{d.buildText}</p>
+              <p className="id-uses">Draws on our work in {d.uses.map(([to, name], i) => <span key={to}>{['', ', ', ' and '][i]}<a href={`/services/${to}`}>{name}</a></span>)}.</p>
             </SplitHead>
             <Solutions items={d.build} art={world.solutions} />
           </div>
@@ -39,7 +40,7 @@ export default function IndustryDetail({ slug }) {
 
         <section className="dark block">
           <div className="wrap">
-            <SplitHead eyebrow="DESIGNED FOR IMPACT" title={d.outcomeTitle} />
+            <SplitHead eyebrow={d.outcomeMark} title={d.outcomeTitle} />
             <Impact items={d.outcomes} art={world.impacts} />
           </div>
         </section>
@@ -51,7 +52,7 @@ export default function IndustryDetail({ slug }) {
         </section>
 
         <Cta title={d.ctaTitle} action="Start a project" second="Explore all industries" secondHref="/industries"
-          text={`Tell us about your ${d.name.toLowerCase()} challenge, product vision or the opportunity you\u00a0see.`} />
+          text={d.ctaText} />
       </main>
       <Footer />
     </>

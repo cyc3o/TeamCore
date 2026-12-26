@@ -5,7 +5,9 @@ import { Work } from '../sections/Top.jsx'
 import { SplitHead } from './parts.jsx'
 import TechnologiesFoundation from './technologies/TechnologiesFoundation.jsx'
 import TechnologiesStack from './technologies/TechnologiesStack.jsx'
+import Mind from './tech-detail/Mind.jsx'
 import TechnologiesFit from './technologies/TechnologiesFit.jsx'
+import './tech-detail/tech-detail.css'
 import './technologies/technologies.css'
 
 export default function Technologies() {
@@ -22,7 +24,7 @@ export default function Technologies() {
 
         <section className="dark block">
           <div className="wrap">
-            <SplitHead eyebrow="OUR EXPERTISE" title="A Technology Stack for Every Challenge.">
+            <SplitHead eyebrow="SEVEN LAYERS" title="A Technology Stack for Every Challenge.">
               <p>Purposeful tools and platforms, selected to fit your product and business goals.</p>
             </SplitHead>
             <TechnologiesStack />
@@ -31,10 +33,19 @@ export default function Technologies() {
 
         <section className="paper block">
           <div className="wrap">
-            <SplitHead small eyebrow="OUR APPROACH" title="Technology Choices That Serve Your Goals.">
+            <SplitHead small eyebrow="HOW WE CHOOSE" title="Technology Choices That Serve Your Goals.">
               <p>We don't choose technologies simply because they're popular. We consider your product requirements, business objectives, scalability needs and long-term vision before selecting the right tools.</p>
             </SplitHead>
             <TechnologiesFit />
+          </div>
+        </section>
+
+        <section className="cream block td-frontend">
+          <div className="wrap">
+            <SplitHead small eyebrow="THE PEOPLE USING THEM" title="More Than Developers. Product-Minded Engineers.">
+              <p>We look beyond the technology itself. Our team considers your product goals, user experience and technical requirements, so the work fits as part of a complete digital solution.</p>
+            </SplitHead>
+            <Mind />
           </div>
         </section>
 

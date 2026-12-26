@@ -1,8 +1,9 @@
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
+import Foundations from '../components/Foundations.jsx'
 import { Services as ServiceGrid } from '../sections/Top.jsx'
-import { Industries, Journal, Process } from '../sections/Middle.jsx'
-import { Footer, Web3 } from '../sections/Bottom.jsx'
+import { Process } from '../sections/Middle.jsx'
+import { Footer } from '../sections/Bottom.jsx'
 import { difference } from '../pagedata.js'
 import { SplitHead } from './parts.jsx'
 import GrowthSteps from './services/GrowthSteps.jsx'
@@ -23,6 +24,8 @@ export default function Services() {
           </div>
         </section>
 
+        <ServiceGrid eyebrow="OUR SERVICES" title={<>What We Bring to<br />the Table.</>}>End-to-end digital expertise, brought together around your goals.</ServiceGrid>
+
         <section className="dark block sv-difference">
           <div className="wrap">
             <SplitHead eyebrow="THE RYVONT DIFFERENCE" title="More Than Development. A Better Way to Build.">
@@ -32,11 +35,17 @@ export default function Services() {
           </div>
         </section>
 
-        <ServiceGrid eyebrow="OUR SERVICES" title={<>What We Bring to<br />the Table.</>}>End-to-end digital expertise, brought together around your goals.</ServiceGrid>
-        <Web3 />
         <Process />
-        <Industries />
-        <Journal />
+
+        <section className="paper block">
+          <div className="wrap">
+            <SplitHead eyebrow="UNDER EVERY SERVICE" title="The Foundations Behind Software That Lasts.">
+              <p>Technology choices matter, but the principles behind the build are what keep your product secure, adaptable and valuable over time.</p>
+            </SplitHead>
+            <Foundations />
+          </div>
+        </section>
+
         <Cta title="Let's Find the Right Way Forward." action="Start a conversation" second="Contact our team" secondHref="/contact"
           text="Whether you have a product idea, a complex challenge or a team that needs additional expertise, we're ready to help." />
       </main>

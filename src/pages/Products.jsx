@@ -1,6 +1,6 @@
 import PageTop from '../components/PageTop.jsx'
 import Cta from '../components/Cta.jsx'
-import { Footer, Web3 } from '../sections/Bottom.jsx'
+import { Footer } from '../sections/Bottom.jsx'
 import { SplitHead } from './parts.jsx'
 import AppShelf from './products/AppShelf.jsx'
 import Beginnings from './products/Beginnings.jsx'
@@ -21,9 +21,7 @@ export default function Products() {
           </div>
         </section>
 
-        <Web3 />
-
-        <section className="paper block">
+        <section className="dark block">
           <div className="wrap">
             <SplitHead eyebrow="SMALLER TOOLS. CLEARER WORK." title="Built to Make One Important Workflow Better.">
               <p>Each Product Begins With One Of These Three Things.</p>

@@ -18,14 +18,15 @@ export function Tools({ items, group, on }) {
 }
 
 // What we build in this area. The drawing beside the list acts out the line that is chosen.
-export default function Build({ slug, items }) {
+// `topics` are the lines to show, by their place in the full list, which is also their place in the drawing.
+export default function Build({ slug, items, topics = items.map((_, i) => i) }) {
   const Scene = scenes[slug]
   const stage = useRef(null)
   const list = useRef(null)
   const seen = useSeen(stage, 0.3)
   const [held, setHeld] = useState(false)
   const narrow = () => matchMedia('(max-width:900px)').matches
-  const [on, setOn, setPicked] = useTurns(items.length, 5200, seen && !held && !narrow())
+  const [on, setOn, setPicked] = useTurns(topics.length, 5200, seen && !held && !narrow())
 
   // On a phone the drawing stays in view and the lines pass under it, so the line being read is the one shown.
   useEffect(() => {
@@ -39,14 +40,15 @@ export default function Build({ slug, items }) {
   }, [])
 
   return (
-    <div className="td-make">
+    <div className={topics.length < items.length ? 'td-make td-few' : 'td-make'}>
       <div className={seen ? 'td-stage td-in td-run' : 'td-stage'} ref={stage} aria-hidden="true">
-        <svg className="td-art" viewBox="0 0 600 540"><Scene on={on} /></svg>
+        <svg className="td-art" viewBox="0 0 600 540"><Scene on={topics[on]} /></svg>
       </div>
-      <ul className="td-list" ref={list} style={{ '--on': on }}
+      <ul className="td-list" ref={list} style={{ '--on': on, '--rows': topics.length }}
         onPointerEnter={(e) => e.pointerType === 'mouse' && setHeld(true)} onPointerLeave={() => setHeld(false)}
         onFocus={(e) => e.target.matches(':focus-visible') && setHeld(true)} onBlur={() => setHeld(false)}>
-        {items.map(([title, text], i) => {
+        {topics.map((topic, i) => {
+          const [title, text] = items[topic]
           const pick = () => { setOn(i); setPicked(true) }
           return (
             <li key={title} className={i === on ? 'on' : ''} onClick={pick} onPointerEnter={(e) => e.pointerType === 'mouse' && setOn(i)}>

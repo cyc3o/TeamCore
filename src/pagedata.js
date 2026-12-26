@@ -265,9 +265,14 @@ export const techApproach = [
 // Industry pages: /industries/<slug>.
 export const industryDetails = {
   healthcare: {
-    buildTitle: 'Digital Solutions Across the Care Ecosystem.',
-    outcomeTitle: 'Technology That Supports Better Health Experiences.',
+    buildTitle: 'Tools That Meet Around One Patient.',
+    buildText: 'From the first appointment to the record behind it, for patients and the people who care for them.',
+    buildMark: 'PATIENT AND CLINIC',
+    uses: [['custom-software-development', 'custom software'], ['mobile-app-development', 'mobile apps'], ['ai-powered-software-solutions', 'AI']],
+    outcomeTitle: 'What Changes for Patients and Staff.',
+    outcomeMark: 'AFTER THE SWITCH',
     ctaTitle: 'Ready to Build a Healthier Digital Experience?',
+    ctaText: 'Tell us which part of care is hardest to reach today: for a patient, or for the team looking after them.',
     name: 'Healthcare',
     title: 'Better Technology for More Connected Care.',
     lead: 'Healthcare software that helps providers, teams and patients reach the information and services they need.',
@@ -294,7 +299,7 @@ export const industryDetails = {
       ['Ready to Evolve', 'A foundation that adapts as services, teams and needs change.'],
     ],
     care: {
-      eyebrow: 'BUILT WITH CARE',
+      eyebrow: 'PRIVACY COMES FIRST',
       title: 'Trust Is Part of the Product.',
       text: 'Security, accessibility and interoperability are not final checks. They shape how we plan, design and engineer healthcare software from the beginning.',
       points: [
@@ -306,9 +311,14 @@ export const industryDetails = {
     },
   },
   education: {
-    buildTitle: 'Digital Solutions Across the Learning Journey.',
-    outcomeTitle: 'Technology That Supports Better Learning.',
+    buildTitle: 'Everything Between Enrolment and Results.',
+    buildText: 'For the learner who wants to get on with it, and the staff who keep it running.',
+    buildMark: 'LEARNER AND STAFF',
+    uses: [['web-application-development', 'web applications'], ['mobile-app-development', 'mobile apps'], ['ai-powered-software-solutions', 'AI']],
+    outcomeTitle: 'What Gets Easier in the Classroom.',
+    outcomeMark: 'A LIGHTER SCHOOL DAY',
     ctaTitle: 'Ready to Build a Better Way to Learn?',
+    ctaText: 'Tell us who is learning, on which devices, and what your staff still do by hand.',
     name: 'Education',
     title: 'Learning Tools People Actually Want to Use.',
     lead: 'Platforms that are clear for students and simple for staff to run.',
@@ -335,7 +345,7 @@ export const industryDetails = {
       ['Room to Grow', 'New cohorts and courses without a rebuild.'],
     ],
     care: {
-      eyebrow: 'BUILT WITH CARE',
+      eyebrow: 'NO ONE LEFT OUT',
       title: 'Built for Everyone in the Room.',
       text: 'Accessibility, performance on older devices and clear data handling shape the work from the beginning.',
       points: [
@@ -347,9 +357,14 @@ export const industryDetails = {
     },
   },
   retail: {
-    buildTitle: 'Digital Solutions Across the Store.',
-    outcomeTitle: 'Technology That Supports Better Shopping.',
+    buildTitle: 'From the Shelf to the Checkout.',
+    buildText: 'One set of data behind the shop floor, the website and the support desk.',
+    buildMark: 'SHOP AND STOCK',
+    uses: [['web-application-development', 'web applications'], ['custom-software-development', 'custom software'], ['mobile-app-development', 'mobile apps']],
+    outcomeTitle: 'What Holds When Everyone Shops at Once.',
+    outcomeMark: 'READY FOR THE RUSH',
     ctaTitle: 'Ready to Build for Your Busiest Day?',
+    ctaText: 'Tell us what goes wrong first when the shop is full. That is a good place to begin.',
     name: 'Retail',
     title: 'Commerce That Holds Up at Peak.',
     lead: 'Commerce, inventory and customer experiences that stay reliable when demand spikes.',
@@ -376,7 +391,7 @@ export const industryDetails = {
       ['Teams in Control', 'Merchandising changes without engineering.'],
     ],
     care: {
-      eyebrow: 'BUILT WITH CARE',
+      eyebrow: 'CARE AT THE TILL',
       title: 'Payments Deserve Caution.',
       text: 'Payment handling, fraud and personal data shape the architecture rather than arriving as a late requirement.',
       points: [
@@ -388,9 +403,14 @@ export const industryDetails = {
     },
   },
   'real-estate': {
-    buildTitle: 'Digital Solutions Across the Property Journey.',
-    outcomeTitle: 'Technology That Supports Better Decisions.',
+    buildTitle: 'From First Viewing to Signed and Managed.',
+    buildText: 'For everyone a property passes through: agent, buyer, lender and manager.',
+    buildMark: 'LISTING TO KEYS',
+    uses: [['web-application-development', 'web applications'], ['custom-software-development', 'custom software'], ['ai-powered-software-solutions', 'AI']],
+    outcomeTitle: 'What Stops Falling Between the Gaps.',
+    outcomeMark: 'DEALS THAT KEEP MOVING',
     ctaTitle: 'Ready to Build a Clearer Property Experience?',
+    ctaText: 'Tell us where a deal usually waits, and who is waiting for whom. We will start from that gap.',
     name: 'Real Estate',
     title: 'Listings, Deals and Property Operations in One Flow.',
     lead: 'Bring listing, transaction and property operations into one reliable workflow.',
@@ -417,7 +437,7 @@ export const industryDetails = {
       ['Clearer Reporting', 'Numbers that match the records behind them.'],
     ],
     care: {
-      eyebrow: 'BUILT WITH CARE',
+      eyebrow: 'A TRAIL THAT LASTS',
       title: 'Records That Stand Up Later.',
       text: 'Property decisions get revisited months later, so the trail behind them has to survive.',
       points: [
