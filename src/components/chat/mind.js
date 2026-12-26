@@ -189,7 +189,6 @@ export function createMind() {
   }
 
   return {
-    hello: () => ({ mood: 'happy', say: ['Ask me anything about our work, or tell me what you’d like to build. Hinglish bhi chalegi.'] }),
     // quiet: a button was pressed, so its English says nothing about the language the visitor writes in.
     reply(text, quiet) {
       turn++

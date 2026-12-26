@@ -2,8 +2,8 @@ import { useEffect, useId, useRef } from 'react'
 import { a } from '../../data.js'
 import './robot.css'
 
-// The head alone is also the assistant's logo. Moods: calm, happy, think, sorry, wow, love.
-export function Head({ mood = 'calm' }) {
+// Moods: calm, happy, think, sorry, wow, love.
+function Head({ mood = 'calm' }) {
   const id = useId(), eyes = useRef(null)
   // It blinks when it feels like it. Nothing runs in between.
   useEffect(() => {
@@ -35,8 +35,6 @@ export function Head({ mood = 'calm' }) {
     </g>
   )
 }
-
-export const Face = ({ mood, size = 40 }) => <svg className="rb rb-face" width={size} height={size} viewBox="19 -2 122 122" aria-hidden="true"><g transform="translate(0 6)"><Head mood={mood} /></g></svg>
 
 // The whole robot, sitting with a notebook. Its legs are a picture of their own, so they can hang in front of the edge it sits on.
 export function Sitter({ mood }) {

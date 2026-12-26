@@ -8,6 +8,6 @@ export {
   ArrowsClockwise as RefreshCw, ArrowsHorizontal as MoveHorizontal, ArrowsOutSimple as Maximize2, MinusCircle as CircleMinus, PlusCircle as CirclePlus,
   Path as Spline, Pause, PencilSimpleLine as PenLine, Phone, Play, Pulse as Activity, PuzzlePiece as Blocks, Receipt as ReceiptText,
   Rectangle as RectangleHorizontal, Rocket, Shield, Signpost as Milestone, Sparkle as Sparkles, SquaresFour as LayoutGrid, Stack as Layers,
-  ArrowCounterClockwise, BellSimple, CurrencyCircleDollar, DotsThree, Moon, Plus, SpeakerHigh, Stop, Sun, TextAa,
+  ArrowCounterClockwise, BellSimple, CurrencyCircleDollar, DotsThree, Fire, HandsClapping, Moon, Plus, SpeakerHigh, Stop, Sun, TextAa, ThumbsUp,
   Target, Target as Goal, TrendUp as TrendingUp, User, UserPlus, Users, Wallet, WindowsLogo, Wrench, X,
 } from '@phosphor-icons/react'
