@@ -35,14 +35,10 @@ app.use('/downloads', express.static(here('../downloads'), {
 app.get('/downloads/:product/:file', (req, res) => res.status(404).type('text').send('This file is not available.'))
 
 app.use(express.static(here('../dist')))
-// A tab opened before the site was updated asks for scripts that are gone. It is given one that loads the new version instead,
-// at most once in 30 seconds. Any other missing file is a 404.
-const renew = `const old = +sessionStorage.fresh || 0
-if (Date.now() - old > 30000) { sessionStorage.fresh = Date.now(); location.reload() }
-throw new Error('This page was from an older version of the site')`
+// Scripts of an older version are gone: renew.js loads the new one instead. Any other missing file is a 404.
 app.use('/assets', (req, res) => {
   res.set('Cache-Control', 'no-store')
-  if (req.path.endsWith('.js')) return res.type('js').send(renew)
+  if (req.path.endsWith('.js')) return res.sendFile(here('../dist/renew.js'), { cacheControl: false })
   res.status(404).type('text').send('Not found')
 })
 // Every other address is a page of the site: hand back the app and let the router decide.

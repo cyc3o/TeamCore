@@ -1,5 +1,6 @@
 // Copies the latest release of every Ryvont product into downloads/ and writes src/downloads.json,
-// the list the site draws its download pages from. Run it again after a new release: npm run downloads
+// the list the site draws its download pages from. On Vercel, which has no downloads/ folder, vercel.json sends each
+// download to the same file in its release, so that is written here too. Run it again after a new release: npm run downloads
 import { createHash } from 'node:crypto'
 import { createReadStream, createWriteStream } from 'node:fs'
 import { mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
@@ -45,13 +46,15 @@ async function fetchFile({ url, path, size, digest }) {
   return 'saved'
 }
 
-const out = {}
+const vercel = fileURLToPath(new URL('../vercel.json', import.meta.url))
+const out = {}, tags = {}
 const jobs = []
 for (const [slug, repo] of Object.entries(products)) {
   const res = await fetch(`https://api.github.com/repos/TeamRyvont/${repo}/releases/latest`)
   if (!res.ok) throw new Error(`${repo}: ${res.status}`)
   const release = await res.json()
   await mkdir(`${root}${slug}`, { recursive: true })
+  tags[slug] = release.tag_name
   out[slug] = { version: release.tag_name.replace(/^v/, ''), files: [] }
   for (const asset of release.assets) {
     const about = describe(asset.name)
@@ -80,4 +83,7 @@ if (failed.length) { console.error(`${failed.length} failed; the list was not ch
 // The list only changes once every file it names is on disk.
 const next = JSON.stringify(out, null, 1) + '\n'
 if (next !== await readFile(list, 'utf8').catch(() => '')) await writeFile(list, next)
+const site = JSON.parse(await readFile(vercel, 'utf8'))
+site.redirects = Object.entries(products).map(([slug, repo]) => ({ source: `/downloads/${slug}/:file`, destination: `https://github.com/TeamRyvont/${repo}/releases/download/${tags[slug]}/:file`, permanent: false }))
+await writeFile(vercel, JSON.stringify(site, null, 2) + '\n')
 console.log('Done')

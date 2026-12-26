@@ -1,0 +1,40 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/assets/(.*)\\.js",
+      "destination": "/renew.js"
+    },
+    {
+      "source": "/((?!api/|assets/|downloads/.+/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/downloads/docqora/:file",
+      "destination": "https://github.com/TeamRyvont/Docqora/releases/download/v1.0.0/:file",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/mirrorforge/:file",
+      "destination": "https://github.com/TeamRyvont/MirrorForge/releases/download/v0.7.1/:file",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/qmetiooma/:file",
+      "destination": "https://github.com/TeamRyvont/Q-metiooma-Browser/releases/download/v1.0.0/:file",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/studioultra/:file",
+      "destination": "https://github.com/TeamRyvont/StudioUltra/releases/download/v0.21.2/:file",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/texelvane/:file",
+      "destination": "https://github.com/TeamRyvont/Texelvane/releases/download/v0.7.4/:file",
+      "permanent": false
+    }
+  ]
+}
