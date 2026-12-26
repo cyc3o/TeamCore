@@ -1,0 +1,66 @@
+/* The stage of Software Development Outsourcing. --u is one of the stage's 620 units. The base styles are the finished picture.
+   Everything stands in one space: x across the press, y down from the first roller, z towards the visitor. */
+.vo { --u:calc(100cqw / 620); --px:0; --py:0; position:absolute; inset:0; perspective:calc(var(--u) * 1700); color:var(--ink); font-size:calc(var(--u) * 21); font-weight:600; letter-spacing:-.03em; }
+.vo-lean,.vo-press { position:absolute; left:0; top:0; width:0; height:0; transform-style:preserve-3d; }
+.vo-lean { left:calc(var(--u) * 345); top:calc(var(--u) * 136); transform:rotateX(calc(-15deg - var(--py) * 3deg)) rotateY(calc(-24deg + var(--px) * 6deg)); }
+.vo-side { position:absolute; left:calc(var(--u) * -40); top:calc(var(--u) * -44); width:calc(var(--u) * 262); height:calc(var(--u) * 384); transform-origin:calc(var(--u) * 40) calc(var(--u) * 44); overflow:visible; max-width:none; }
+.vo-ground { position:absolute; left:calc(var(--u) * -330); top:calc(var(--u) * 334); width:calc(var(--u) * 660); height:calc(var(--u) * 460); margin-top:calc(var(--u) * -230); background:radial-gradient(50% 50%,#3f6a0a73,#3f6a0a40 45%,transparent); transform:translateZ(calc(var(--u) * 80)) rotateX(90deg); }
+.vo-back { position:absolute; left:calc(var(--u) * -186); top:calc(var(--u) * 196); width:calc(var(--u) * 372); height:calc(var(--u) * 138); background:linear-gradient(#a9cd74,#c4e096); transform:translateZ(calc(var(--u) * -24)); }
+
+/* Three planes the sheet runs through; each shows only its own part of the way. */
+.vo-plane { position:absolute; left:calc(var(--u) * -170); top:0; width:calc(var(--u) * 340); height:0; transform-origin:0 0; } .vo-plane > div { position:absolute; left:0; right:0; }
+.vo-in { transform:rotateX(17deg); } .vo-in > div { clip-path:inset(-400px -60px 0); height:0; }
+.vo-mid > div { top:0; height:calc(var(--u) * 172); overflow:hidden; }
+/* What comes out is drawn at twice its size and shown at half, so its small words stay sharp on the slope. */
+.vo-out { top:calc(var(--u) * 170); transform:rotateX(54deg) scale(.5); } .vo-out > div { --u:calc(100cqw / 310); right:-100%; height:0; font-size:calc(var(--u) * 21); clip-path:inset(0 -200px -900px); }
+.vo-tray { position:absolute; left:calc(var(--u) * -186); top:calc(var(--u) * 166); width:calc(var(--u) * 372); height:calc(var(--u) * 226); border-radius:0 0 calc(var(--u) * 10) calc(var(--u) * 10); background:linear-gradient(#5c8f1a,#86c23a 26%,#a2d65c); transform-origin:50% 0; transform:rotateX(54deg) translateZ(calc(var(--u) * -9)); box-shadow:0 calc(var(--u) * 8) 0 #5c8f1a; }
+
+.vo-sheet { position:absolute; left:0; top:0; width:100%; height:calc(var(--u) * 200); border-radius:calc(var(--u) * 18); background:#fff; } .vo-sheet > svg { display:block; width:100%; height:100%; }
+.vo-sheet text { font-size:21px; }
+.vo-b { font-weight:700; }
+.vo-brief { border-radius:calc(var(--u) * 8); background:linear-gradient(#fffdf6,#fff8e4); box-shadow:0 0 0 calc(var(--u) * 1) #6b5a1a1f; } .vo-brief text { font-size:25px; } .vo-brief path { stroke:#09143c1c; stroke-width:1.5; }
+.vo-plan { background:#eaf0ff; border-radius:calc(var(--u) * 12); } .vo-plan > svg { fill:none; stroke:#2f55e8; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; }
+.vo-made { box-shadow:0 calc(var(--u) * 7) 0 #c9d6c0,0 calc(var(--u) * 16) calc(var(--u) * 16) #2c4a0680; }
+/* Where the sheets stand: job 0 has come out, job 1 is under way. */
+.vo-job0 { opacity:0; } .vo-made.vo-job0 { opacity:1; transform:translateY(calc(var(--u) * 16)); } .vo-job1 { transform:translateY(calc(var(--u) * -114)); } .vo-made.vo-job1 { opacity:0; }
+
+.vo-key,.vo-swap,.vo-pick,.vo-lane { position:absolute; } .vo-key,.vo-key > b { display:flex; align-items:center; justify-content:center; gap:calc(var(--u) * 5); border-radius:calc(var(--u) * 12); background:#2f55e8; color:#fff; font-weight:650; white-space:nowrap; } .vo-key > b { position:absolute; inset:calc(var(--u) * -.6); background:#0c7f70; } .vo-key svg { width:calc(var(--u) * 20); height:calc(var(--u) * 20); }
+.vo-swap { display:flex; align-items:center; padding-left:calc(var(--u) * 6); background:#fff; font-style:normal; } .vo-pick { border:calc(var(--u) * 4) solid #12a594; border-radius:calc(var(--u) * 17); } .vo-lane { color:#fff; transform:translateX(calc(var(--u) * 148)); } .vo-lane svg { width:100%; height:100%; }
+
+/* Rollers lie in front of the sheet, over the line where it changes. The slanting grooves run along as they turn. */
+.vo-roller { --r:19px; position:absolute; left:calc(var(--u) * -186); width:calc(var(--u) * 372); height:calc(var(--u) * 40); overflow:hidden; background:var(--c); transform:translateZ(calc(var(--u) * 20)); }
+.vo-roller1 { --c:#4971ff; --deep:#1c3bb4; top:calc(var(--u) * -20); } .vo-roller2 { --c:#86c926; --deep:#3f6a0a; top:calc(var(--u) * 138); }
+.vo-roller i { position:absolute; inset:0 calc(var(--u) * -200) 0 calc(var(--u) * -200); background:repeating-linear-gradient(118deg,#fff0 0 calc(var(--u) * 20),#ffffff38 calc(var(--u) * 20) calc(var(--u) * 26)); }
+.vo-roller::after { content:''; position:absolute; inset:0; background:linear-gradient(color-mix(in srgb,var(--deep) 70%,transparent),transparent 22%,#ffffffa6 34%,transparent 50%,color-mix(in srgb,var(--deep) 60%,transparent) 80%,var(--deep)); }
+.vo-cap { position:absolute; left:calc(var(--u) * -21); width:calc(var(--u) * 42); height:calc(var(--u) * 42); border-radius:50%; background:var(--c); box-shadow:inset 0 0 0 calc(var(--u) * 5) var(--deep); transform:translateX(calc(var(--u) * 208)) translateZ(calc(var(--u) * 10)) rotateY(90deg); }
+.vo-cap1 { --c:#7d9bff; --deep:#2f55e8; top:calc(var(--u) * -21); } .vo-cap2 { --c:#a9dc58; --deep:#5c8f1a; top:calc(var(--u) * 137); }
+.vo-cap b { position:absolute; left:20%; right:20%; top:42%; height:16%; border-radius:9px; background:#fff; transform:rotate(-24deg); }
+
+/* ---------- Motion: every six seconds the press runs for 2.6; a sheet needs two runs to get through and a third to leave. ---------- */
+.vo-sheet { --at:.9s; animation-duration:12s; animation-iteration-count:infinite; animation-fill-mode:both; } .vo-job1 { --at:-5.1s; }
+.vo-brief { animation-name:vo-in,vo-new; animation-delay:calc(var(--at) - 6s); } .vo-plan { animation-name:vo-in; animation-delay:calc(var(--at) - 6s); } .vo-made { animation-name:vo-out,vo-gone; animation-delay:var(--at); }
+.vo-roller i { animation:vo-groove 6s .9s infinite both; } .vo-cap b { animation:vo-spin 6s .9s infinite both; }
+.vo-job1 > :is(.vo-key,.vo-lane) { --at:-5.1s; } .vo-key { animation:vo-press 12s var(--at) infinite both; } .vo-key > b { animation:vo-yes 12s var(--at) infinite both; } .vo-swap { animation:vo-yes 12s var(--at) infinite both; } .vo-pick { animation:vo-pick 12s var(--at) infinite both; } .vo-lane { animation:vo-swim 12s var(--at) infinite both; }
+.vo { animation:vo-show .4s both; } .vo-press { animation:vo-up 1.1s var(--spring) both; } .vo-ground { animation:vo-shade 1.1s both; }
+.vo:not(.on) * { animation-play-state:paused; }
+@keyframes vo-in { 0% { transform:translateY(calc(var(--u) * -250)); animation-timing-function:cubic-bezier(.5,0,.3,1); } 22%,50% { transform:translateY(calc(var(--u) * -114)); animation-timing-function:cubic-bezier(.5,0,.3,1); } 72%,100% { transform:translateY(calc(var(--u) * 186)); } }
+@keyframes vo-new { 0%,9% { opacity:0; } 14%,100% { opacity:1; } }
+@keyframes vo-out { 0% { transform:translateY(calc(var(--u) * -284)); animation-timing-function:cubic-bezier(.5,0,.3,1); } 22%,50% { transform:translateY(calc(var(--u) * 16)); animation-timing-function:cubic-bezier(.5,0,.3,1); } 72%,100% { transform:translateY(calc(var(--u) * 316)); } }
+@keyframes vo-gone { 0%,58% { opacity:1; } 64%,100% { opacity:0; } }
+@keyframes vo-groove { 0% { transform:none; animation-timing-function:cubic-bezier(.5,0,.3,1); } 44%,100% { transform:translateX(calc(var(--u) * 176.68)); } }
+@keyframes vo-spin { 0% { transform:rotate(-24deg); animation-timing-function:cubic-bezier(.5,0,.3,1); } 44%,100% { transform:rotate(876deg); } }
+@keyframes vo-press { 0%,28% { transform:none; } 29.5% { transform:scale(.9); } 32%,100% { transform:none; } }
+@keyframes vo-yes { 0%,29.5% { opacity:0; } 31%,100% { opacity:1; } }
+@keyframes vo-pick { 0%,23% { opacity:0; transform:scale(1.12); } 26%,100% { opacity:1; transform:none; } }
+@keyframes vo-swim { 0%,31% { transform:none; animation-timing-function:cubic-bezier(.4,0,.4,1); } 50%,100% { transform:translateX(calc(var(--u) * 148)); } }
+@keyframes vo-up { from { transform:translateY(calc(var(--u) * 46)) rotateY(-34deg) scale(.9); } }
+@keyframes vo-show { from { opacity:0; } }
+@keyframes vo-shade { from,40% { opacity:0; } }
+/* On a phone the press stands a little closer and its words are set larger. */
+@media (max-width:480px) { .vo-out > div { font-size:calc(var(--u) * 24); } .vo-lean { transform:rotateX(-15deg) rotateY(-24deg) scale3d(1.1,1.1,1.1); } .vo-sheet text { font-size:24px; } .vo-brief text { font-size:27px; } .vo-key,.vo-key > b { gap:calc(var(--u) * 3); } }
+@media (prefers-reduced-motion:reduce) { .vo,.vo * { animation:none !important; } }
+
+/* The two small pictures in the opening line (more/Outsourcing.jsx) move by the shared clock of .sd-m. */
+.sd-live .sd-m-vo-in { animation-name:vo-fig-in; } .sd-live .sd-m-vo-out { animation-name:vo-fig-out; }
+@keyframes vo-fig-in { 0% { transform:translateY(-52px); } 16%,52% { transform:none; } 70%,100% { transform:translateY(50px); } }
+@keyframes vo-fig-out { 0%,18% { transform:translateY(-56px); } 40%,82% { transform:none; } 100% { transform:translateY(46px); } }

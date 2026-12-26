@@ -95,6 +95,7 @@
 .sv-hire-software-developers { --side:path('M0 8L35 45Q40 52 31 52L0 52Z'); --down:path('M8 0L45 35Q52 40 52 31L52 0Z'); }
 .sv-mobile-app-development { --side:path('M0 10H14A22 22 0 0 1 14 54H0Z'); --down:path('M10 0V14A22 22 0 0 0 54 14V0Z'); }
 .sv-platform-modernization { --side:path('M0 14L31 3Q37 1 37 7V57Q37 63 31 61L0 50Z'); --down:path('M14 0L3 31Q1 37 7 37H57Q63 37 61 31L50 0Z'); } /* a dovetail: holds firm, and still comes apart */
+.sv-software-development-outsourcing { --side:path('M0 21H12V13Q12 6 18 11L37 28Q41 32 37 36L18 53Q12 58 12 51V43H0Z'); --down:path('M21 0V12H13Q6 12 11 18L28 37Q32 41 36 37L53 18Q58 12 51 12H43V0Z'); } /* an arrow: the work is handed over */
 .sd-gains,.sd-gains ul { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); } .sd-gains ul { grid-area:1/1/2/-1; grid-template-rows:minmax(310px,auto) minmax(270px,auto); }
 .sd-gains-head { grid-area:1/1/2/6; z-index:1; align-self:start; padding-right:40px; } .sd-gains-head h2 { font-size:clamp(30px,3.3vw,48px); }
 .sd-gains li { position:relative; z-index:calc(4 - var(--i)); display:grid; grid-template-rows:1fr auto minmax(80px,auto); padding:28px 30px 26px; background:var(--p); }

@@ -217,7 +217,7 @@ export const serviceDetails = {
       eyebrow: 'OUTSOURCING',
       scene: 'handover',
       point: 'You decide what it should do. We carry how it gets there.',
-      title: 'One Brief In. Working Software Out.',
+      title: 'One Brief\u00a0In. Working Software Out.',
       body: [
         'Some teams need extra hands. Others need the whole job taken care of: no hiring, no sprint boards to run, no five suppliers to keep in step.',
         'We take the project end to end. You talk to one person, look at working software along the way, and own everything we make.',
