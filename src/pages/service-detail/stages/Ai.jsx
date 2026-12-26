@@ -1,28 +1,8 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { ChatText, Check, Handshake, Package, Receipt, Scroll, Truck } from '@phosphor-icons/react'
-import { still, useSeen } from '../../../components/useSeen.js'
+import { useSeen } from '../../../components/useSeen.js'
+import { useLean } from '../../../components/useLean.js'
 import './ai.css'
-
-// Leans a stage towards the mouse: --tx and --ty go from -1 to 1, one write per frame, and rest when the mouse does.
-export function useLean(ref) {
-  useEffect(() => {
-    const el = ref.current, area = el.closest('header') || el
-    if (still() || !matchMedia('(hover:hover) and (pointer:fine)').matches) return
-    const now = [0, 0], goal = [0, 0]
-    let frame = 0
-    const step = () => {
-      let moving = false
-      for (const i of [0, 1]) { now[i] += (goal[i] - now[i]) * 0.1; if (Math.abs(goal[i] - now[i]) > 0.002) moving = true }
-      el.style.setProperty('--tx', now[0].toFixed(3)); el.style.setProperty('--ty', now[1].toFixed(3))
-      frame = moving ? requestAnimationFrame(step) : 0
-    }
-    const go = (x, y) => { goal[0] = x; goal[1] = y; frame ||= requestAnimationFrame(step) }
-    const move = (e) => { if (e.pointerType === 'mouse') { const b = area.getBoundingClientRect(); go(((e.clientX - b.left) / b.width) * 2 - 1, ((e.clientY - b.top) / b.height) * 2 - 1) } }
-    const leave = () => go(0, 0)
-    area.addEventListener('pointermove', move); area.addEventListener('pointerleave', leave)
-    return () => { cancelAnimationFrame(frame); area.removeEventListener('pointermove', move); area.removeEventListener('pointerleave', leave) }
-  }, [])
-}
 
 // Two decisions: the question, the answer, and the three papers it rests on: name, icon, how the paper is ruled, and the line that matters.
 const cases = [

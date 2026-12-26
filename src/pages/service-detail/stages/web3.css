@@ -1,6 +1,6 @@
 /* Web3's stage. --u is one of the stage's 620 units. Base styles are the finished picture; the loop starts from it and returns to it. */
 .vw { --u:calc(100cqw / 620); --px:0; --py:0; --t:12s; position:absolute; inset:0; perspective:calc(var(--u) * 1600); perspective-origin:50% 40%; }
-.vw-world { position:absolute; inset:0; transform-style:preserve-3d; transform:rotateX(calc(7deg - var(--py) * 4deg)) rotateY(calc(-20deg + var(--px) * 6deg)); transition:transform .5s cubic-bezier(.2,.7,.3,1); }
+.vw-world { position:absolute; inset:0; transform-style:preserve-3d; transform:rotateX(calc(7deg - var(--py) * 4deg)) rotateY(calc(-20deg + var(--px) * 6deg)); }
 .vw-sheet,.vw-card { position:absolute; background:#fff; } .vw-world svg { display:block; width:100%; height:100%; font:600 21px 'Inter Variable',system-ui,sans-serif; letter-spacing:-.4px; fill:#09143c; }
 .vw-sheet { left:calc(var(--u) * 12); top:calc(var(--u) * 14); width:calc(var(--u) * 340); height:calc(var(--u) * 352); border-radius:calc(var(--u) * 10); background:linear-gradient(120deg,#fff 55%,#eaf6fd); }
 .vw-world .vw-code { font:550 20px 'Cascadia Code','SF Mono',Menlo,Consolas,monospace; letter-spacing:-.4px; white-space:pre; } .vw-world .vw-head { font-size:24px; font-weight:720; }
@@ -8,7 +8,7 @@
 .vw-seal { position:absolute; left:calc(var(--u) * 536); top:calc(var(--u) * 296); width:calc(var(--u) * 84); height:calc(var(--u) * 84); transform:translateZ(calc(var(--u) * 92)); }
 .vw-line { fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1 2; } .vw-seal .vw-line { stroke-dasharray:none; }
 .vw-mark { transform-box:fill-box; transform-origin:0 50%; }
-.vw-chain { position:absolute; inset:0; transform:translate3d(calc(var(--px) * var(--u) * 5),calc(var(--py) * var(--u) * 3),0); transition:transform .5s cubic-bezier(.2,.7,.3,1); }
+.vw-chain { position:absolute; inset:0; transform:translate3d(calc(var(--px) * var(--u) * 5),calc(var(--py) * var(--u) * 3),0); }
 .vw-block { position:absolute; width:calc(var(--u) * 200); height:calc(var(--u) * 180); overflow:visible; } .vw-new { opacity:0; } .vw-defs { position:absolute; width:0; height:0; }
 
 /* ---------- Motion. 0 to 8%: signed and locked. Then a new contract is read, signed, and becomes the next block ---------- */

@@ -1,7 +1,7 @@
 /* The stage of AI-Powered Software Solutions. --u is one of the stage's 620 units. The base styles are the finished picture:
    the approved card in front of its folder, with the papers it rests on behind it. */
-.va { --u:calc(100cqw / 620); --tx:0; --ty:0; position:absolute; inset:0; perspective:calc(var(--u) * 1500); perspective-origin:50% 40%; color:var(--ink); }
-.va-world,.va-case { position:absolute; inset:0; transform-style:preserve-3d; } .va-world { transform:rotateX(calc(9deg - var(--ty) * 4deg)) rotateY(calc(-11deg + var(--tx) * 7deg)) rotateZ(.6deg); }
+.va { --u:calc(100cqw / 620); --px:0; --py:0; position:absolute; inset:0; perspective:calc(var(--u) * 1500); perspective-origin:50% 40%; color:var(--ink); }
+.va-world,.va-case { position:absolute; inset:0; transform-style:preserve-3d; } .va-world { transform:rotateX(calc(9deg - var(--py) * 4deg)) rotateY(calc(-11deg + var(--px) * 7deg)) rotateZ(.6deg); }
 .va-floor { position:absolute; left:calc(var(--u) * 10); top:calc(var(--u) * 470); width:calc(var(--u) * 620); height:calc(var(--u) * 120); background:radial-gradient(closest-side,#3b1f9a59,#3b1f9a1f 60%,transparent); transform:translateZ(calc(var(--u) * -60)); }
 .va-back,.va-pocket { position:absolute; left:calc(var(--u) * 28); width:calc(var(--u) * 564); } .va-back { top:calc(var(--u) * 124); height:calc(var(--u) * 410); transform:translateZ(calc(var(--u) * -34)); } .va-back svg { display:block; width:100%; height:100%; fill:#6438e0; }
 .va-pocket { top:calc(var(--u) * 226); height:calc(var(--u) * 308); border-radius:calc(var(--u) * 26) calc(var(--u) * 26) calc(var(--u) * 34) calc(var(--u) * 34); background:linear-gradient(168deg,#a98bff,#7e52f7 55%,#6a3fe0); box-shadow:inset 0 calc(var(--u) * 1.5) 0 #ffffff8c,inset 0 calc(var(--u) * -5) 0 #4f28bd,0 calc(var(--u) * -10) calc(var(--u) * 24) calc(var(--u) * -12) #2b0f7a80; transform:translateZ(calc(var(--u) * 8)); transform-origin:50% 100%; }

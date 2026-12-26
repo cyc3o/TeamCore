@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Bug, Check, Code, Database, FileText, GitPullRequest, Key, Lightning, PlugsConnected, TestTube } from '@phosphor-icons/react'
 import { useSeen } from '../../../components/useSeen.js'
-import { useLean } from './Ai.jsx'
+import { useLean } from '../../../components/useLean.js'
 import './hire.css'
 
 // The floor is drawn from above in its own units (x along the work, y across the strands) and laid down by this one matrix; hire.css moves the tiles by it too.

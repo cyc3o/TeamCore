@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useSeen } from '../../../components/useSeen.js'
-import { useLean } from './useLean.js'
+import { useLean } from '../../../components/useLean.js'
 import './docqora.css'
 
 /* A page sets itself line by line, then turns over onto the pile; its other side is the finished PDF. Two leaves

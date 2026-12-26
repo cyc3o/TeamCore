@@ -1,6 +1,6 @@
 /* The stage of Hire Software Developers. --u is one of the stage's 620 units. The base styles are the finished picture. */
-.vh { --u:calc(100cqw / 620); --tx:0; --ty:0; position:absolute; inset:0; perspective:calc(var(--u) * 1500); color:var(--ink); }
-.vh-floor { position:absolute; inset:0; transform:translate(calc(var(--tx) * calc(var(--u) * -5)),calc(var(--ty) * calc(var(--u) * -4))); }
+.vh { --u:calc(100cqw / 620); --px:0; --py:0; position:absolute; inset:0; perspective:calc(var(--u) * 1500); color:var(--ink); }
+.vh-floor { position:absolute; inset:0; transform:translate(calc(var(--px) * calc(var(--u) * -5)),calc(var(--py) * calc(var(--u) * -4))); }
 .vh-shade,.vh-strand { position:absolute; inset:0; width:100%; height:100%; overflow:visible; fill:none; } .vh-shade { stroke:#b0640010; }
 
 .vh-ride,.vh-new { position:absolute; left:0; top:0; width:0; height:0; }
@@ -19,7 +19,7 @@
 .vh-lane2[style*="turn: 5"],.vh-lane2[style*="turn:5"] { opacity:0; }
 .vh-post { position:absolute; left:calc(var(--u) * 389); top:calc(var(--u) * 262); width:calc(var(--u) * 9); height:calc(var(--u) * 150); border-radius:0 0 calc(var(--u) * 5) calc(var(--u) * 5); background:linear-gradient(90deg,#ffc04d,#c06a00); transform-origin:50% 100%; }
 
-.vh-air { position:absolute; left:0; top:0; width:calc(var(--u) * 444); height:calc(var(--u) * 266); transform-style:preserve-3d; transform:translate(calc(var(--tx) * calc(var(--u) * 6)),calc(var(--ty) * calc(var(--u) * 5))) rotateX(calc(3deg - var(--ty) * 4deg)) rotateY(calc(9deg + var(--tx) * 6deg)); }
+.vh-air { position:absolute; left:0; top:0; width:calc(var(--u) * 444); height:calc(var(--u) * 266); transform-style:preserve-3d; transform:translate(calc(var(--px) * calc(var(--u) * 6)),calc(var(--py) * calc(var(--u) * 5))) rotateX(calc(3deg - var(--py) * 4deg)) rotateY(calc(9deg + var(--px) * 6deg)); }
 .vh-card { position:absolute; inset:0; padding:calc(var(--u) * 18) calc(var(--u) * 20); border-radius:calc(var(--u) * 28); background:#fff; box-shadow:0 0 0 calc(var(--u) * .8) #7a3d001f,0 calc(var(--u) * 5) 0 #ffcf85,0 calc(var(--u) * 34) calc(var(--u) * 44) calc(var(--u) * -22) #7a3d00a6; backface-visibility:hidden; }
 .vh-card2 { transform:rotateX(180deg); }
 .vh-card h3 { display:flex; align-items:center; gap:calc(var(--u) * 9); font-size:calc(var(--u) * 24); line-height:calc(var(--u) * 36); font-weight:650; letter-spacing:-.035em; white-space:nowrap; } .vh-card h3 svg { width:calc(var(--u) * 26); height:calc(var(--u) * 26); color:#a85a00; }

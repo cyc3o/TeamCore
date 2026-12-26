@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { useSeen } from '../../../components/useSeen.js'
-import { edge, useLean } from './Custom.jsx'
+import { useLean } from '../../../components/useLean.js'
+import { edge } from './Custom.jsx'
 import './mobile.css'
 
 /* A phone lies in the light with one job half done. The signal goes, a call comes in over the top, and when both are

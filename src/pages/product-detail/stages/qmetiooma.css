@@ -2,7 +2,7 @@
 .sq { --gap:18cqw; --loop:10s; --ease:cubic-bezier(.6,0,.2,1); position:absolute; inset:0; perspective:190cqw; perspective-origin:50% 40%; }
 .sq *,.sq *::before,.sq *::after { animation-play-state:paused; } .sq.on *,.sq.on *::before,.sq.on *::after { animation-play-state:running; }
 .sq-scene,.sq-scene > div,.sq-send,.sq-box,.sq-pane,.sq-window,.sq-shield,.sq-far { transform-style:preserve-3d; }
-.sq-scene { position:absolute; left:7cqw; top:29cqw; width:55cqw; height:50cqw; transform:rotateX(calc(-14deg + var(--ty,0)*-4deg)) rotateY(calc(-37deg + var(--tx,0)*6deg)); }
+.sq-scene { position:absolute; left:7cqw; top:29cqw; width:55cqw; height:50cqw; transform:rotateX(calc(-14deg + var(--py,0)*-4deg)) rotateY(calc(-37deg + var(--px,0)*6deg)); }
 .sq-in { position:absolute; inset:0; transform:translateZ(calc(var(--n)*var(--gap)*-1)); animation:sq-in 1.05s var(--spring) calc(var(--n)*.05s) backwards; }
 @keyframes sq-in { from { transform:translateZ(0); } }
 .sq-floor { position:absolute; left:-6cqw; top:5cqw; width:68cqw; height:90cqw; transform:translateY(2cqw) translateZ(-35cqw) rotateX(90deg); background:radial-gradient(closest-side,#3f58106b,#48630a2e 58%,#48630a00); }

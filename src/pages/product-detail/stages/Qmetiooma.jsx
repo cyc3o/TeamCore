@@ -1,29 +1,8 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { Cookie, Eye, LockSimple, Megaphone } from '@phosphor-icons/react'
-import { still, useSeen } from '../../../components/useSeen.js'
+import { useSeen } from '../../../components/useSeen.js'
+import { useLean } from '../../../components/useLean.js'
 import './qmetiooma.css'
-
-// Leans an object towards the mouse, one write per frame, and settles when the mouse rests. It sets --tx and --ty, from -1 to 1.
-export function useTilt(ref) {
-  useEffect(() => {
-    const el = ref.current
-    if (still() || !matchMedia('(hover:hover) and (pointer:fine)').matches) return
-    const now = [0, 0], goal = [0, 0]
-    let frame = 0
-    const step = () => {
-      let moving = false
-      for (const i of [0, 1]) { now[i] += (goal[i] - now[i]) * 0.1; if (Math.abs(goal[i] - now[i]) > 0.002) moving = true }
-      el.style.setProperty('--tx', now[0].toFixed(4)); el.style.setProperty('--ty', now[1].toFixed(4))
-      frame = moving ? requestAnimationFrame(step) : 0
-    }
-    const go = (x, y) => { goal[0] = x; goal[1] = y; frame ||= requestAnimationFrame(step) }
-    const area = el.closest('header') || el
-    const move = (e) => { if (e.pointerType === 'mouse') go((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1) }
-    const leave = () => go(0, 0)
-    area.addEventListener('pointermove', move); area.addEventListener('pointerleave', leave)
-    return () => { cancelAnimationFrame(frame); area.removeEventListener('pointermove', move); area.removeEventListener('pointerleave', leave) }
-  }, [])
-}
 
 // The page that was asked for: the same one stands at the far end and, once it is back, in the window.
 const Page = () => (
@@ -42,7 +21,7 @@ const Box = ({ n }) => <div className={`sq-box sq-box${n}`}><i /><i /><i /></div
 // A request leaves the window in three wrappings. The opening in each pane of glass is one size smaller, so each keeps one back.
 export default function Qmetiooma() {
   const box = useRef(null), seen = useSeen(box, 0.1)
-  useTilt(box)
+  useLean(box)
   return (
     <div ref={box} className={seen ? 'sq on' : 'sq'}>
       <div className="sq-scene">

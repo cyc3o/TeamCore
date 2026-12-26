@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useSeen } from '../../../components/useSeen.js'
-import { useTilt } from './Qmetiooma.jsx'
+import { useLean } from '../../../components/useLean.js'
 import './studioultra.css'
 
 // The same numbers on every visit, so the drawings below never change.
@@ -85,7 +85,7 @@ const Wave = ({ x, w, kind }) => near(x, w).map((at) => <div key={at} className=
 
 export default function StudioUltra() {
   const box = useRef(null), seen = useSeen(box, 0.1)
-  useTilt(box)
+  useLean(box)
   return (
     <div ref={box} className={seen ? 'ss on' : 'ss'}>
       <div className="ss-scene">

@@ -1,6 +1,6 @@
 /* Custom software's stage. --u is one of the stage's 620 units. Base styles are the finished picture. */
 .vc { --u:calc(100cqw / 620); --px:0; --py:0; --t:12s; position:absolute; inset:0; perspective:calc(var(--u) * 1700); perspective-origin:50% 45%; }
-.vc-world { position:absolute; left:calc(var(--u) * 42); top:calc(var(--u) * 42); width:calc(var(--u) * 536); height:calc(var(--u) * 450); transform-style:preserve-3d; transform:rotateX(calc(15deg - var(--py) * 4deg)) rotateY(calc(-21deg + var(--px) * 5deg)) rotateZ(3deg); transition:transform .5s cubic-bezier(.2,.7,.3,1); }
+.vc-world { position:absolute; left:calc(var(--u) * 42); top:calc(var(--u) * 42); width:calc(var(--u) * 536); height:calc(var(--u) * 450); transform-style:preserve-3d; transform:rotateX(calc(15deg - var(--py) * 4deg)) rotateY(calc(-21deg + var(--px) * 5deg)) rotateZ(3deg); }
 .vc-plate { position:absolute; inset:calc(var(--u) * 6); border-radius:calc(var(--u) * 24); background:linear-gradient(135deg,#f4f7ff,#cfdcff); }
 /* the frame lies on one plane; its openings look through to the plate */
 .vc-ring { position:absolute; inset:0; border-radius:calc(var(--u) * 28); transform:translateZ(calc(var(--u) * 20)); }

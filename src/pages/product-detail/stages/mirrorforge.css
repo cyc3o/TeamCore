@@ -1,7 +1,7 @@
 /* MirrorForge's stage. --u is one of the stage's 620 units. Base styles are the finished picture; the loop starts from it and returns to it. */
 .sm { --u:calc(100cqw / 620); --px:0; --py:0; --t:11s; position:absolute; inset:0; perspective:calc(var(--u) * 1500); perspective-origin:50% 42%; }
 .sm-world,.sm-half,.sm-win { position:absolute; inset:0; transform-style:preserve-3d; }
-.sm-world { transform:rotateX(calc(-11deg - var(--py) * 4deg)) rotateY(calc(var(--px) * 7deg)); transition:transform .5s cubic-bezier(.2,.7,.3,1); }
+.sm-world { transform:rotateX(calc(-11deg - var(--py) * 4deg)) rotateY(calc(var(--px) * 7deg)); }
 .sm-win { left:calc(var(--u) * 2); top:calc(var(--u) * 60); right:auto; bottom:auto; width:calc(var(--u) * 296); height:calc(var(--u) * 376); transform-origin:calc(var(--u) * 308) 50%; transform:rotateY(24deg);
   --k1:#6d5bff; --k2:#41c3f5; --k3:#e6e4fd; --k4:#4a35c9; --k5:#1c1a58; }
 .sm-twin { left:calc(var(--u) * 322); transform-origin:calc(var(--u) * -12) 50%; transform:rotateY(-24deg); }

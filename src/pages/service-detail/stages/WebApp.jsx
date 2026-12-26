@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Boat, Check, Ticket, WifiSlash } from '@phosphor-icons/react'
 import { useSeen } from '../../../components/useSeen.js'
-import { useLean } from './Ai.jsx'
+import { useLean } from '../../../components/useLean.js'
 import './webapp.css'
 
 const live = { sea: '#46c3b3', deep: '#2aa99a', land: '#fff4d4', park: '#a8d977', road: '#f3d48e', roof: '#ff9a6b', way: '#ffffff' }

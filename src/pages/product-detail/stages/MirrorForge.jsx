@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { useSeen } from '../../../components/useSeen.js'
-import { useLean } from './useLean.js'
+import { useLean } from '../../../components/useLean.js'
 import './mirrorforge.css'
 
 /* One window and its twin, hinged on a mirror line like the two halves of a book. The original comes apart into

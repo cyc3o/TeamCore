@@ -1,6 +1,6 @@
 /* Docqora's stage. --u is one of the stage's 620 units. Base styles are the finished picture: a set page in front, the PDF on the pile. */
 .dq { --u:calc(100cqw / 620); --px:0; --py:0; --t:24s; --k:1; position:absolute; inset:0; perspective:calc(var(--u) * 1700); perspective-origin:50% 45%; }
-.dq-world { position:absolute; inset:0; transform-style:preserve-3d; transform:rotateX(calc(5deg - var(--py) * 4deg)) rotateY(calc(var(--px) * 7deg)); transition:transform .5s cubic-bezier(.2,.7,.3,1); }
+.dq-world { position:absolute; inset:0; transform-style:preserve-3d; transform:rotateX(calc(5deg - var(--py) * 4deg)) rotateY(calc(var(--px) * 7deg)); }
 .dq-leaf,.dq-sheet { position:absolute; left:calc(var(--u) * 242); top:calc(var(--u) * 24); width:calc(var(--u) * 352); height:calc(var(--u) * 492); transform-style:preserve-3d; }
 .dq-sheet,.dq-side { border-radius:calc(var(--u) * 14); background:#fff; }
 .dq { --front:translate3d(0,0,calc(var(--u) * 40)) rotateY(-15deg) rotateZ(0deg); --rest:translate3d(calc(var(--u) * -226),calc(var(--u) * -4),calc(var(--u) * -130)) rotateY(-164deg) rotateZ(2deg); }

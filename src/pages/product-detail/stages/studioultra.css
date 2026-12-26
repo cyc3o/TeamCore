@@ -1,7 +1,7 @@
 /* Studio Ultra's stage: a timeline lying in front of the picture it plays. One turn is 12 s and 96cqw; its cuts are at 20.83, 50 and 70.83 per cent. It starts just before the first of them. */
 .ss { --turn:12s; --lead:-1.5s; position:absolute; inset:0; perspective:200cqw; perspective-origin:50% 30%; }
 .ss * { animation-play-state:paused; } .ss.on * { animation-play-state:running; }
-.ss-scene { position:absolute; left:14.5cqw; top:3cqw; width:80cqw; height:47cqw; transform-style:preserve-3d; transform:rotateX(calc(-3deg + var(--ty,0)*-3deg)) rotateY(calc(-15deg + var(--tx,0)*6deg)); }
+.ss-scene { position:absolute; left:14.5cqw; top:3cqw; width:80cqw; height:47cqw; transform-style:preserve-3d; transform:rotateX(calc(-3deg + var(--py,0)*-3deg)) rotateY(calc(-15deg + var(--px,0)*6deg)); }
 
 /* The picture stands up at the back edge of the timeline */
 .ss-lid { position:absolute; inset:0; padding:1.3cqw; border-radius:3.2cqw; background:linear-gradient(160deg,#fff,#ffeae5); box-shadow:inset 0 0 0 .16cqw #fff,.9cqw .3cqw 0 -.1cqw #e9a99e,0 3cqw 5cqw -2.4cqw #8f22188c; transform-origin:50% 100%; animation:ss-lid 1.1s var(--spring) backwards; } @keyframes ss-lid { from { transform:rotateX(72deg); } }

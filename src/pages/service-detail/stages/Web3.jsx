@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { useSeen } from '../../../components/useSeen.js'
-import { edge, useLean } from './Custom.jsx'
+import { useLean } from '../../../components/useLean.js'
+import { edge } from './Custom.jsx'
 import './web3.css'
 
 /* A block of the chain is a real solid, cut like a gem: a box with every edge and corner bevelled, turned to the eye
