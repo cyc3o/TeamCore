@@ -13,7 +13,7 @@ export default function JoinUs() {
   const dealt = useSeen(hand, 0.3, true)
   return (
     <div className="jn">
-      <h2>An Engineer Yourself?<br />We Are Hiring.</h2>
+      <h2>Want to Join Us Instead?<br />We Are Hiring.</h2>
       <p>Pick the badge that is yours and apply.</p>
       <ul className={dealt ? 'jn-hand jn-dealt' : 'jn-hand'} ref={hand}>
         {roles.map((r, i) => (

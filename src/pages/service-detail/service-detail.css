@@ -1,6 +1,5 @@
 /* ---------- Service pages below the top (prefix sd-). --c1 --c2 --sv come from service-hero.css; --hi is the brighter side of --sv, for drawings only. ---------- */
 .sv-custom-software-development { --hi:#5b82ff; } .sv-ai-powered-software-solutions { --hi:#9a6bff; } .sv-blockchain-web3-development { --hi:#2fb0f2; } .sv-web-application-development { --hi:#1cc0a6; } .sv-hire-software-developers { --hi:#ff9d2e; } .sv-mobile-app-development { --hi:#ff5f9e; } .sv-software-development-outsourcing { --hi:#86c926; } .sv-platform-modernization { --hi:#d95cf0; }
-.sd-page.sv-hire-software-developers,.sd-near .sv-hire-software-developers { --sv:#c4520c; } /* the orange that stays bright over a large area */
 .sd-page { --mid:color-mix(in srgb,var(--c2) 62%,var(--hi)); }
 .sd-page .eb-mark { --m:var(--sv); }
 .sd-tint { background:linear-gradient(180deg,var(--c1),color-mix(in srgb,var(--c1) 45%,var(--paper))); }
